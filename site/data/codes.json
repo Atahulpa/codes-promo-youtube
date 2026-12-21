@@ -1,7 +1,33 @@
 {
- "updated_at": "2026-12-19T19:05:02+00:00",
+ "updated_at": "2026-12-21T12:07:13+00:00",
  "count": 103,
  "codes": [
+  {
+   "id": "e954072d8a",
+   "code": "GOTAGA",
+   "brand": "Scuf",
+   "brand_domain": "scuf.co",
+   "category": "Tech & gaming",
+   "discount": "-5%",
+   "link": "http://scuf.co/Gotaga",
+   "score": 12,
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-20",
+   "sources": [
+    {
+     "video_id": "_VFy9VL32i8",
+     "title": "ON OFFRE PLUS DE 10 000€ DE CADEAUX DE NOËL (avec Etoiles)",
+     "channel": "GOTAGA",
+     "published": "2026-12-20"
+    },
+    {
+     "video_id": "blnmkGWj0DQ",
+     "title": "je M'ÉLECTROCUTE en Live (100% nofake)",
+     "channel": "GOTAGA",
+     "published": "2026-12-14"
+    }
+   ]
+  },
   {
    "id": "dbf4833992",
    "code": "FISHOU5",
@@ -1417,26 +1443,6 @@
      "title": "L'erreur FATALE de la BOXE",
      "channel": "En tribune",
      "published": "2026-12-15"
-    }
-   ]
-  },
-  {
-   "id": "e954072d8a",
-   "code": "GOTAGA",
-   "brand": "Scuf",
-   "brand_domain": "scuf.co",
-   "category": "Tech & gaming",
-   "discount": "-5%",
-   "link": "http://scuf.co/Gotaga",
-   "score": 12,
-   "first_seen": "2026-12-14",
-   "last_seen": "2026-12-14",
-   "sources": [
-    {
-     "video_id": "blnmkGWj0DQ",
-     "title": "je M'ÉLECTROCUTE en Live (100% nofake)",
-     "channel": "GOTAGA",
-     "published": "2026-12-14"
     }
    ]
   },
