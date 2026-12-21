@@ -1,0 +1,707 @@
+{
+ "_comment": "domaine -> marque. 'aliases' = noms cherchés dans le texte quand il n'y a pas de lien. Ajoute des marques ici, l'algo apprend tout seul les autres domaines.",
+ "brands": {
+  "nordvpn.com": {
+   "name": "NordVPN",
+   "category": "VPN & sécurité",
+   "aliases": [
+    "nordvpn",
+    "nord vpn"
+   ]
+  },
+  "surfshark.com": {
+   "name": "Surfshark",
+   "category": "VPN & sécurité",
+   "aliases": [
+    "surfshark"
+   ]
+  },
+  "expressvpn.com": {
+   "name": "ExpressVPN",
+   "category": "VPN & sécurité",
+   "aliases": [
+    "expressvpn"
+   ]
+  },
+  "cyberghostvpn.com": {
+   "name": "CyberGhost",
+   "category": "VPN & sécurité",
+   "aliases": [
+    "cyberghost"
+   ]
+  },
+  "nordpass.com": {
+   "name": "NordPass",
+   "category": "VPN & sécurité",
+   "aliases": [
+    "nordpass"
+   ]
+  },
+  "incogni.com": {
+   "name": "Incogni",
+   "category": "VPN & sécurité",
+   "aliases": [
+    "incogni"
+   ]
+  },
+  "dashlane.com": {
+   "name": "Dashlane",
+   "category": "VPN & sécurité",
+   "aliases": [
+    "dashlane"
+   ]
+  },
+  "holy.gg": {
+   "name": "Holy",
+   "category": "Alimentation & boissons",
+   "aliases": [
+    "holy energy",
+    "holy"
+   ]
+  },
+  "hellofresh.fr": {
+   "name": "HelloFresh",
+   "category": "Alimentation & boissons",
+   "aliases": [
+    "hellofresh",
+    "hello fresh"
+   ]
+  },
+  "hellofresh.com": {
+   "name": "HelloFresh",
+   "category": "Alimentation & boissons",
+   "aliases": []
+  },
+  "quitoque.fr": {
+   "name": "Quitoque",
+   "category": "Alimentation & boissons",
+   "aliases": [
+    "quitoque"
+   ]
+  },
+  "foodspring.fr": {
+   "name": "Foodspring",
+   "category": "Sport & nutrition",
+   "aliases": [
+    "foodspring"
+   ]
+  },
+  "myprotein.com": {
+   "name": "Myprotein",
+   "category": "Sport & nutrition",
+   "aliases": [
+    "myprotein"
+   ]
+  },
+  "fr.myprotein.com": {
+   "name": "Myprotein",
+   "category": "Sport & nutrition",
+   "aliases": []
+  },
+  "nutripure.fr": {
+   "name": "Nutripure",
+   "category": "Sport & nutrition",
+   "aliases": [
+    "nutripure"
+   ]
+  },
+  "prozis.com": {
+   "name": "Prozis",
+   "category": "Sport & nutrition",
+   "aliases": [
+    "prozis"
+   ]
+  },
+  "gymshark.com": {
+   "name": "Gymshark",
+   "category": "Mode & vêtements",
+   "aliases": [
+    "gymshark"
+   ]
+  },
+  "shein.com": {
+   "name": "Shein",
+   "category": "Mode & vêtements",
+   "aliases": [
+    "shein"
+   ]
+  },
+  "asos.com": {
+   "name": "ASOS",
+   "category": "Mode & vêtements",
+   "aliases": [
+    "asos"
+   ]
+  },
+  "zalando.fr": {
+   "name": "Zalando",
+   "category": "Mode & vêtements",
+   "aliases": [
+    "zalando"
+   ]
+  },
+  "nike.com": {
+   "name": "Nike",
+   "category": "Mode & vêtements",
+   "aliases": [
+    "nike"
+   ]
+  },
+  "adidas.fr": {
+   "name": "Adidas",
+   "category": "Mode & vêtements",
+   "aliases": [
+    "adidas"
+   ]
+  },
+  "manscaped.com": {
+   "name": "Manscaped",
+   "category": "Beauté & soin",
+   "aliases": [
+    "manscaped"
+   ]
+  },
+  "sephora.fr": {
+   "name": "Sephora",
+   "category": "Beauté & soin",
+   "aliases": [
+    "sephora"
+   ]
+  },
+  "typology.com": {
+   "name": "Typology",
+   "category": "Beauté & soin",
+   "aliases": [
+    "typology"
+   ]
+  },
+  "raidshadowlegends.com": {
+   "name": "Raid: Shadow Legends",
+   "category": "Jeux vidéo",
+   "aliases": [
+    "raid shadow legends",
+    "raid: shadow legends"
+   ]
+  },
+  "instant-gaming.com": {
+   "name": "Instant Gaming",
+   "category": "Jeux vidéo",
+   "aliases": [
+    "instant gaming",
+    "instant-gaming"
+   ]
+  },
+  "eneba.com": {
+   "name": "Eneba",
+   "category": "Jeux vidéo",
+   "aliases": [
+    "eneba"
+   ]
+  },
+  "g2a.com": {
+   "name": "G2A",
+   "category": "Jeux vidéo",
+   "aliases": [
+    "g2a"
+   ]
+  },
+  "razer.com": {
+   "name": "Razer",
+   "category": "Tech & gaming",
+   "aliases": [
+    "razer"
+   ]
+  },
+  "logitechg.com": {
+   "name": "Logitech G",
+   "category": "Tech & gaming",
+   "aliases": [
+    "logitech"
+   ]
+  },
+  "secretlab.eu": {
+   "name": "Secretlab",
+   "category": "Tech & gaming",
+   "aliases": [
+    "secretlab"
+   ]
+  },
+  "secretlab.co": {
+   "name": "Secretlab",
+   "category": "Tech & gaming",
+   "aliases": []
+  },
+  "corsair.com": {
+   "name": "Corsair",
+   "category": "Tech & gaming",
+   "aliases": [
+    "corsair"
+   ]
+  },
+  "steelseries.com": {
+   "name": "SteelSeries",
+   "category": "Tech & gaming",
+   "aliases": [
+    "steelseries"
+   ]
+  },
+  "anker.com": {
+   "name": "Anker",
+   "category": "Tech & gaming",
+   "aliases": [
+    "anker"
+   ]
+  },
+  "backmarket.fr": {
+   "name": "Back Market",
+   "category": "Tech & gaming",
+   "aliases": [
+    "back market",
+    "backmarket"
+   ]
+  },
+  "squarespace.com": {
+   "name": "Squarespace",
+   "category": "Logiciels & services",
+   "aliases": [
+    "squarespace"
+   ]
+  },
+  "hostinger.fr": {
+   "name": "Hostinger",
+   "category": "Logiciels & services",
+   "aliases": [
+    "hostinger"
+   ]
+  },
+  "hostinger.com": {
+   "name": "Hostinger",
+   "category": "Logiciels & services",
+   "aliases": []
+  },
+  "skillshare.com": {
+   "name": "Skillshare",
+   "category": "Logiciels & services",
+   "aliases": [
+    "skillshare"
+   ]
+  },
+  "brilliant.org": {
+   "name": "Brilliant",
+   "category": "Logiciels & services",
+   "aliases": [
+    "brilliant"
+   ]
+  },
+  "babbel.com": {
+   "name": "Babbel",
+   "category": "Logiciels & services",
+   "aliases": [
+    "babbel"
+   ]
+  },
+  "audible.fr": {
+   "name": "Audible",
+   "category": "Logiciels & services",
+   "aliases": [
+    "audible"
+   ]
+  },
+  "ground.news": {
+   "name": "Ground News",
+   "category": "Logiciels & services",
+   "aliases": [
+    "ground news"
+   ]
+  },
+  "airalo.com": {
+   "name": "Airalo",
+   "category": "Voyage",
+   "aliases": [
+    "airalo"
+   ]
+  },
+  "holafly.com": {
+   "name": "Holafly",
+   "category": "Voyage",
+   "aliases": [
+    "holafly"
+   ]
+  },
+  "booking.com": {
+   "name": "Booking",
+   "category": "Voyage",
+   "aliases": []
+  },
+  "boursorama.com": {
+   "name": "Boursorama",
+   "category": "Banque & finance",
+   "aliases": [
+    "boursorama",
+    "boursobank"
+   ]
+  },
+  "boursobank.com": {
+   "name": "BoursoBank",
+   "category": "Banque & finance",
+   "aliases": []
+  },
+  "fortuneo.fr": {
+   "name": "Fortuneo",
+   "category": "Banque & finance",
+   "aliases": [
+    "fortuneo"
+   ]
+  },
+  "revolut.com": {
+   "name": "Revolut",
+   "category": "Banque & finance",
+   "aliases": [
+    "revolut"
+   ]
+  },
+  "trade-republic.com": {
+   "name": "Trade Republic",
+   "category": "Banque & finance",
+   "aliases": [
+    "trade republic"
+   ]
+  },
+  "traderepublic.com": {
+   "name": "Trade Republic",
+   "category": "Banque & finance",
+   "aliases": []
+  },
+  "amazon.fr": {
+   "name": "Amazon",
+   "category": "Généraliste",
+   "aliases": []
+  },
+  "amazon.com": {
+   "name": "Amazon",
+   "category": "Généraliste",
+   "aliases": []
+  },
+  "amzn.to": {
+   "name": "Amazon",
+   "category": "Généraliste",
+   "aliases": []
+  },
+  "temu.com": {
+   "name": "Temu",
+   "category": "Généraliste",
+   "aliases": [
+    "temu"
+   ]
+  },
+  "aliexpress.com": {
+   "name": "AliExpress",
+   "category": "Généraliste",
+   "aliases": [
+    "aliexpress"
+   ]
+  },
+  "uber.com": {
+   "name": "Uber",
+   "category": "Généraliste",
+   "aliases": []
+  },
+  "deliveroo.fr": {
+   "name": "Deliveroo",
+   "category": "Alimentation & boissons",
+   "aliases": [
+    "deliveroo"
+   ]
+  },
+  "weareholy.com": {
+   "name": "Holy",
+   "category": "Alimentation & boissons",
+   "aliases": []
+  },
+  "hostg.xyz": {
+   "name": "Hostinger",
+   "category": "Logiciels & services",
+   "aliases": []
+  },
+  "saily.com": {
+   "name": "Saily",
+   "category": "Voyage",
+   "aliases": [
+    "saily"
+   ]
+  },
+  "ubigi.com": {
+   "name": "Ubigi",
+   "category": "Voyage",
+   "aliases": [
+    "ubigi"
+   ]
+  },
+  "emma.fr": {
+   "name": "Emma",
+   "category": "Maison",
+   "aliases": [
+    "emma matelas"
+   ]
+  },
+  "scuf.co": {
+   "name": "Scuf",
+   "category": "Tech & gaming",
+   "aliases": [
+    "scuf"
+   ]
+  },
+  "scufgaming.com": {
+   "name": "Scuf",
+   "category": "Tech & gaming",
+   "aliases": []
+  },
+  "air-up.com": {
+   "name": "Air Up",
+   "category": "Alimentation & boissons",
+   "aliases": [
+    "air up"
+   ]
+  },
+  "hyperx.com": {
+   "name": "HyperX",
+   "category": "Tech & gaming",
+   "aliases": [
+    "hyperx"
+   ]
+  },
+  "logi.gg": {
+   "name": "Logitech G",
+   "category": "Tech & gaming",
+   "aliases": []
+  },
+  "n26.com": {
+   "name": "N26",
+   "category": "Banque & finance",
+   "aliases": [
+    "n26"
+   ]
+  },
+  "trade.re": {
+   "name": "Trade Republic",
+   "category": "Banque & finance",
+   "aliases": []
+  },
+  "ledger.com": {
+   "name": "Ledger",
+   "category": "Tech & gaming",
+   "aliases": [
+    "ledger"
+   ]
+  },
+  "shadow.tech": {
+   "name": "Shadow",
+   "category": "Tech & gaming",
+   "aliases": [
+    "shadow pc"
+   ]
+  }
+ },
+ "ignored_domains": [
+  "youtube.com",
+  "youtu.be",
+  "instagram.com",
+  "tiktok.com",
+  "twitter.com",
+  "x.com",
+  "twitch.tv",
+  "discord.gg",
+  "discord.com",
+  "snapchat.com",
+  "facebook.com",
+  "fb.com",
+  "threads.net",
+  "linktr.ee",
+  "spotify.com",
+  "open.spotify.com",
+  "deezer.com",
+  "music.apple.com",
+  "apple.co",
+  "patreon.com",
+  "tipeee.com",
+  "paypal.me",
+  "google.com",
+  "goo.gl",
+  "forms.gle",
+  "t.me",
+  "whatsapp.com",
+  "bit.ly",
+  "tinyurl.com",
+  "geni.us",
+  "lnk.to",
+  "smarturl.it",
+  "cutt.ly",
+  "rebrand.ly",
+  "shorturl.at",
+  "bio.link",
+  "beacons.ai",
+  "linkin.bio",
+  "msha.ke",
+  "streamelements.com",
+  "streamlabs.com",
+  "wikipedia.org",
+  "fr.wikipedia.org",
+  "en.wikipedia.org",
+  "reddit.com",
+  "github.com",
+  "epidemicsound.com",
+  "tkqlhce.com",
+  "anrdoezrs.net",
+  "jdoqocy.com",
+  "dpbolvw.net",
+  "kqzyfj.com",
+  "awin1.com",
+  "prf.hn",
+  "pxf.io",
+  "sjv.io",
+  "go.skimresources.com",
+  "linksynergy.com",
+  "shareasale.com",
+  "avantlink.com",
+  "impact.com",
+  "partnerize.com",
+  "c2nwa3.net",
+  "effiliation.com",
+  "tradedoubler.com",
+  "clk.tradedoubler.com",
+  "rakuten.com",
+  "linkr.bio",
+  "link.me",
+  "lnkd.in"
+ ],
+ "category_keywords": {
+  "VPN & sécurité": [
+   "vpn",
+   "antivirus",
+   "adblock",
+   "adguard",
+   "gestionnaire de mots de passe",
+   "password manager",
+   "cybers[ée]curit[ée]"
+  ],
+  "Voyage": [
+   "e-?sim",
+   "esims?",
+   "voyage",
+   "travel",
+   "h[ôo]tel",
+   "flights?",
+   "roaming"
+  ],
+  "Mode & vêtements": [
+   "v[êe]tements?",
+   "sneakers?",
+   "t-?shirts?",
+   "sweats?",
+   "hoodies?",
+   "clothing",
+   "fashion",
+   "chaussures?",
+   "montres?"
+  ],
+  "Beauté & soin": [
+   "skincare",
+   "soins?",
+   "cosm[ée]tiques?",
+   "parfums?",
+   "rasoirs?",
+   "maquillage",
+   "beaut[ée]",
+   "shampo+ing"
+  ],
+  "Sport & nutrition": [
+   "prot[ée]ines?",
+   "whey",
+   "cr[ée]atine",
+   "compl[ée]ments?",
+   "fitness",
+   "musculation",
+   "gym",
+   "nutrition"
+  ],
+  "Alimentation & boissons": [
+   "boissons?",
+   "energy drink",
+   "caf[ée]",
+   "snacks?",
+   "repas",
+   "food",
+   "gourde",
+   "[ée]nergisante"
+  ],
+  "Tech & gaming": [
+   "manettes?",
+   "casques?",
+   "claviers?",
+   "souris",
+   "gaming",
+   "pc",
+   "laptop",
+   "smartphone",
+   "[ée]crans?",
+   "chargeurs?",
+   "batteries?",
+   "power ?station",
+   "solar",
+   "solaire",
+   "[ée]lectrique"
+  ],
+  "Jeux vidéo": [
+   "jeux? vid[ée]o",
+   "steam",
+   "playstation",
+   "xbox",
+   "nintendo",
+   "mmo",
+   "rpg"
+  ],
+  "Logiciels & services": [
+   "h[ée]bergement",
+   "hosting",
+   "logiciels?",
+   "software",
+   "saas",
+   "site web",
+   "website",
+   "nom de domaine",
+   "abonnement",
+   "intelligence artificielle",
+   "\\bIA\\b"
+  ],
+  "Banque & finance": [
+   "banque",
+   "bank",
+   "trading",
+   "bourse",
+   "crypto",
+   "etf",
+   "investir",
+   "n[ée]obanque",
+   "cashback"
+  ],
+  "Maison": [
+   "matelas",
+   "literie",
+   "meubles?",
+   "d[ée]co",
+   "cuisine",
+   "aspirateur",
+   "maison",
+   "jardin"
+  ],
+  "Télécom": [
+   "forfait",
+   "mobile",
+   "box internet",
+   "fibre",
+   "4g",
+   "5g",
+   "op[ée]rateur"
+  ]
+ }
+}

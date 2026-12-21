@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codes promo des youtubeurs</title>
+  <meta name="description" content="Tous les codes promo donnés par les youtubeurs dans leurs vidéos, au même endroit. Cherche une marque, trouve un code.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏷️</text></svg>">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>Codes promo des youtubeurs</h1>
+      <p class="lead">On lit les descriptions des vidéos YouTube pour toi. Tape une marque ou ce que tu veux acheter.</p>
+      <form class="search" role="search" onsubmit="return false">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.39A8 8 0 1 1 10 2m0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12"/></svg>
+        <input id="q" type="search" autocomplete="off" placeholder="nordvpn, vêtements, esim, squeezie…" aria-label="Rechercher une marque, un produit ou un youtubeur" autofocus>
+      </form>
+      <div id="cats" class="cats" aria-label="Catégories"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <p id="status" aria-live="polite">Chargement…</p>
+      <label class="sort">Trier :
+        <select id="sort">
+          <option value="relevance">Pertinence</option>
+          <option value="recent">Plus récents</option>
+          <option value="discount">Plus grosse réduc</option>
+        </select>
+      </label>
+    </div>
+    <div id="results" class="grid"></div>
+    <button id="more" class="more" hidden>Voir plus</button>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Codes trouvés automatiquement dans les descriptions YouTube, mis à jour chaque jour. Un code peut avoir expiré : regarde la date de la vidéo. <span id="updated"></span></p>
+  </footer>
+
+  <template id="card">
+    <article class="card">
+      <div class="top">
+        <span class="logo" aria-hidden="true"></span>
+        <div class="brandbox">
+          <h2 class="brand"></h2>
+          <span class="cat"></span>
+        </div>
+        <span class="discount"></span>
+      </div>
+      <button class="code" type="button" title="Copier le code">
+        <span class="codetxt"></span><span class="copy">Copier</span>
+      </button>
+      <p class="meta"></p>
+      <div class="links">
+        <a class="site" target="_blank" rel="noopener nofollow">Aller sur le site ↗</a>
+        <a class="video" target="_blank" rel="noopener">Voir la vidéo ↗</a>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

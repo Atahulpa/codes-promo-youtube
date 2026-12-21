@@ -1,0 +1,43 @@
+{
+ "_comment": "channels : '@handle', ID 'UC...' ou URL de chaîne. queries : recherches YouTube (les plus récentes d'abord).",
+ "channels": [
+  "@Squeezie",
+  "@Amixem",
+  "@Michou",
+  "@Inoxtag",
+  "@Gotaga",
+  "@Cyprien",
+  "@Tibo_InShape",
+  "@LeBouseuh",
+  "@JoueurDuGrenier",
+  "@Lyonzon",
+  "@Micode",
+  "@HugoDecrypte"
+ ],
+ "queries": [
+  "\"code promo\"",
+  "\"avec le code\" réduction",
+  "\"code promo\" sponsor",
+  "\"-20% avec le code\"",
+  "\"use code\" discount"
+ ],
+ "search_per_query": 40,
+ "max_new_search_videos": 150,
+ "min_score": 6,
+ "max_age_days": 180,
+ "blocked_keywords": [
+  "1xbet",
+  "melbet",
+  "betwinner",
+  "casino",
+  "paris sportifs",
+  "sports betting",
+  "bookmaker",
+  "pari sportif",
+  "stake.com",
+  "linebet",
+  "parimatch",
+  "888starz",
+  "mostbet"
+ ]
+}

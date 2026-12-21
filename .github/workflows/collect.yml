@@ -1,0 +1,62 @@
+name: Collecte des codes promo
+
+on:
+  schedule:
+    - cron: "17 5 * * *"   # tous les jours vers 6h (heure de Paris)
+  workflow_dispatch:        # bouton "Run workflow" pour lancer à la main
+  push:
+    branches: [main]
+    paths: ["site/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+      - name: Collecte
+        env:
+          # Facultatif : clé GRATUITE YouTube Data API (plan B si YouTube bloque yt-dlp)
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python -m collector
+      - name: Enregistrer les nouveaux codes
+        run: |
+          git config user.name "codes-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/codes.json data/
+          git diff --cached --quiet || git commit -m "Mise à jour des codes promo ($(date -u +%F))"
+          git push
+
+  deploy:
+    needs: [collect]
+    if: always() && (needs.collect.result == 'success' || needs.collect.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: pages
+        uses: actions/deploy-pages@v4
