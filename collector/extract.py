@@ -25,45 +25,59 @@ SHORTENERS = {
     "lnk.to", "smarturl.it", "t.co", "ow.ly", "is.gd", "buff.ly", "tidd.ly",
     "go.magik.ly", "l.instagram.com", "fas.st", "rb.gy", "s.click.aliexpress.com",
     "urlz.fr", "urlr.me", "onelink.me", "app.link", "linktw.in", "shor.by", "mdsh.io", "kit.co", "glnk.io",
-    "howl.me", "shopmy.us", "liketk.it", "ltk.app", "amzlink.to", "a.co", "spoo.me", "dub.sh", "short.gy",
+    "filify.co", "urls.fr", "prz.io", "lk.gt", "c3po.link", "linkster.co", "urlgeni.us", "bitly.ws", "howl.me", "shopmy.us", "liketk.it", "ltk.app", "amzlink.to", "a.co", "spoo.me", "dub.sh", "short.gy",
 }
 
 # Déclencheurs, du plus long au plus court (l'alternance regex prend le 1er qui matche).
 TRIGGER_RE = re.compile(
     r"""(?ix)
-    (?<![\w])
+    (?<![\w])(?<!sans\s)(?<!no\s)
     (?:
-        code\s+(?:de\s+)?(?:promo(?:tion)?|r[ée]duc(?:tion)?|remise|parrainage|exclusif|sp[ée]cial)
-      | code\s+cr[ée]ateur | creator\s+code
-      | (?:promo|discount|coupon|voucher)\s+code
-      | (?:avec|utilise[zr]?|entre[zr]?|tape[zr]?|use|with|enter|apply)\s+(?:mon\s+|le\s+|my\s+|the\s+|ton\s+)?code
+        codes?\s+(?:de\s+)?(?:promos?|promotion(?:nel)?s?|r[ée]duc(?:tion)?s?|remise|parrainage|exclusif|sp[ée]cial|avantage|partenaire)
+      | codes?\s+cr[ée]ateur | creator\s+code
+      | (?:promo|discount|coupon|voucher)\s*codes?
+      | codes?
       | coupon | voucher
-      | code
     )
     (?![\w])
     (?:\s+(?:est|is|:|=|->|→))?
     """
 )
 
-TOKEN_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_\-]{1,24}")
-URL_RE = re.compile(r"(?i)\b((?:https?://|www\.)[^\s<>\"'()\[\]]+|[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|fr|gg|io|co|eu|net|org|shop|store|app|tv|me|be|ch|de|uk|ly|to|ai|news)(?:/[^\s<>\"'()\[\]]*)?)")
+# Un code peut contenir des lettres accentuées (NOËL20).
+TOKEN_RE = re.compile(r"[^\W_][\w\-]{1,40}")
+URL_RE = re.compile(
+    r"(?i)(?<![\w@.])((?:https?://|www\.)[^\s<>\"'()\[\]]+|[a-z0-9-]+(?:\.[a-z0-9-]+)*"
+    r"\.(?:com|fr|gg|io|co|eu|net|org|shop|store|app|tv|me|be|ch|de|uk|ly|to|ai|news|paris|pro|tech)(?![\w.])(?:/[^\s<>\"'()\[\]]*)?)"
+)
 
+# Réductions : (motif, mise en forme). Le plus précis d'abord.
+_UPTO = r"(?P<upto>jusqu.?\s?[àa]\s+|up\s+to\s+)?"
+_OFF = r"(?:de\s+)?(?:r[ée]duc\w*|remise|off\b|discount|en\s+moins|d'[ée]conomies?)"
+_GIFT = r"(?:offerts?|gratuits?|de\s+bonus|en\s+cadeau)"
 DISCOUNT_PATTERNS = [
-    re.compile(r"(?i)(?<![\w.])-\s?(\d{1,2})\s?%"),
-    re.compile(r"(?i)(\d{1,2})\s?%\s*(?:de\s+)?(?:r[ée]duc\w*|remise|off|discount|offert|en\s+moins|sur)"),
-    re.compile(r"(?i)(?:r[ée]duction|remise|discount|save)\s+(?:de\s+)?(\d{1,2})\s?%"),
-    re.compile(r"(?i)(\d{1,4})\s?(?:€|euros?|\$|£)\s*(?:offerts?|de\s+r[ée]duc\w*|de\s+remise|off|en\s+moins|de\s+bonus|gratuits?)"),
-    re.compile(r"(?i)(\d{1,2})\s+mois\s+(?:offerts?|gratuits?)"),
-    re.compile(r"(?i)(\d{1,2})\s+months?\s+free"),
-    re.compile(r"(?i)\b(\d{1,2})\s?%"),
+    (re.compile(rf"(?i){_UPTO}[-–−]?\s?(?P<n>\d{{1,2}})(?:[.,]\d+)?\s?%"), "pct"),
+    (re.compile(rf"(?i){_UPTO}(?P<n>\d{{1,4}})\s?(?P<u>€|euros?|\$|£)\s*{_GIFT}"), "gift"),
+    (re.compile(rf"(?i){_UPTO}(?P<u>[$£€])(?P<n>\d{{1,4}})\s*{_OFF}"), "off"),
+    (re.compile(rf"(?i){_UPTO}(?P<n>\d{{1,4}})\s?(?P<u>€|euros?|\$|£)\s*{_OFF}"), "off"),
+    (re.compile(rf"(?i){_UPTO}(?<![\w.,])[-–−]\s?(?P<n>\d{{1,4}})\s?(?P<u>€|euros?|\$|£)"), "off"),
+    (re.compile(r"(?i)(?P<n>\d{1,2})\s+mois\s+(?:suppl[ée]mentaires?\s+)?(?:offerts?|gratuits?)"), "months"),
+    (re.compile(r"(?i)(?P<n>\d{1,2})\s+(?:extra\s+)?months?\s+free"), "months"),
+    (re.compile(r"(?i)livraison\s+(?:gratuite|offerte)|free\s+shipping|frais\s+de\s+port\s+offerts"), "ship"),
 ]
-FREE_SHIPPING_RE = re.compile(r"(?i)livraison\s+(?:gratuite|offerte)|free\s+shipping|frais\s+de\s+port\s+offerts")
+# « 3 % par an », « taux de 2 % », « 100 % gratuit » ne sont pas des réductions.
+NOT_DISCOUNT_RE = re.compile(r"(?i)^\s*(?:par\s+an|/\s?an|brut|net\b|d'int[ée]r[êe]t|apy|of\s+(?:the|people)|des\s+(?:gens|fran))")
 
 CONTEXT_POSITIVE_RE = re.compile(
     r"(?i)%|€|\$|£|offert|r[ée]duc|remise|discount|\boff\b|gratuit|free|promo|[ée]conomis|save|bonus|exclusi|sponsor|partenaire|partner"
 )
 CREATOR_CODE_RE = re.compile(r"(?i)cr[ée]ateur|creator|fortnite|item\s*shop|boutique\s+d'objets|support[- ]a[- ]creator")
-NOISE_LINE_RE = re.compile(r"(?i)\bqr\s*code|code\s+source|source\s+code|code\s+de\s+la\s+route|code\s+civil|code\s+postal|\bcoder\b|\bcoding\b|code\s+couleur|dress\s*code")
+NOISE_LINE_RE = re.compile(
+    r"(?i)\bqr\s*codes?|codes?\s+source|source\s+code|code\s+(?:de\s+la\s+route|civil|p[ée]nal|du\s+travail|postal|couleur|wifi|morse)"
+    r"|\bcoder\b|\bcoding\b|dress\s*code|vibe\s*cod|licen[cs]e\s+code|code\s+(?:de\s+)?licen[cs]e|code\s+dot\b"
+    # Codes de jeux à échanger, codes amis, codes de map : rien à acheter.
+    r"|(?:code|codes)\s+(?:map|ami|ile|île|roblox|cadeaux?|gift|triche)\b|map\s+code|friend\s+code|gift\s*codes?|redeem\?code|/redeem\b"
+)
 
 # Mots qui ne sont jamais des codes (comparés en minuscules, sans accents).
 STOPWORDS = set("""
@@ -81,7 +95,11 @@ sponsor sponsorise sponsored partenaire partner partenariat collab collaboration
 exclusif exclusive special speciale createur creator parrainage referral bonus
 site boutique shop store app application commande order panier checkout achat achats
 jusqu jusqua until valable valid seulement only first premiers mois month months annee year jours days
-nouveau nouvelle new disponible dispo available maintenant now aujourd today
+nouveau nouvelle new disponible dispo disponibles available maintenant now aujourd today
+profite profitez obtenez obtiens beneficie beneficiez saisis saisissez entrez entre utilise utilisez utiliser rentre rentrez valide validez paiement moment
+suivant suivants unique personnel inclus automatiquement appliquer applique applied apply enter then puis pendant durant encore toujours comme sera donne donnant permet
+lors faire avoir avez mention ajoute ajoutez profiter compte inscription cadeau cadeaux gift save get-it all-in
+na none tba tutoriel tutoriels tuto domaine domaines esim esims hebergement vpn formation guide etape avis test
 """.split())
 
 
@@ -116,6 +134,43 @@ class PromoCode:
         return asdict(self)
 
 
+_WORD = r"[^\W_][\w'’&.+-]*"
+_HEAD_RE = re.compile(rf"^[^\w]*({_WORD}(?:\s+{_WORD}){{0,3}}?)\s*(?=[:(|=–—➜→]|[-–]?\s?\d{{1,3}}\s?[%€$]|\s-\s|\s(?:avec|with|code)\b|\s{{2}})", re.I)
+GENERIC = set("astuce aucun aucune campagne concernant questions question start sacs choose full lumiere machine chargeur refrigerateur robot ambassadeur ancien "
+              "wordpress roblox claude chatgpt beaucoup attention important rappel note nb ps produit produits article articles "
+              "internet france paris europe cameroun canada belgique black friday noel christmas lien liens link links site sites code codes promo reduction "
+              "shop boutique partenaire partenaires sponsor offre offres bon plan bons plans mes mon ma vos votre profitez profite jusqu le la les un une "
+              "avec pour sur tout tous toute recevez obtenez obtiens beneficiez economisez utilisez utilise use get save abonnez rejoignez decouvrez decouvre "
+              "decouvrir download telecharger telechargez commandez acheter nouveau instagram tiktok youtube twitter discord twitch facebook "
+              "video chapitres sommaire infos info contact email mail musique music materiel mise prix livraison frais commande achat "
+              "exclusif exclusive special speciale ici here my the your merci thanks reductions valable win windows mac iphone android ps ps5 pc "
+              "collaboration commerciale publicite pub ad affiliation affiliate affilie parrainage inscription application appli app "
+              "et ou de du des en ou puis option etape step best top gros grosse super ce cette voici mode vetements beaute makeup maquillage".split())
+
+
+def clean_name(name: str) -> str:
+    name = re.sub(r"[^A-Za-z0-9À-ɏ\s'’&.+:!-]", "", name).strip(" .:-–'’!+_")
+    return re.sub(r"\s+", " ", name)
+
+
+def _brand_from_head(line: str) -> Optional[str]:
+    """« TALIKA : -10% avec le code X », « Sihoo FR (-6 % ...) » : la marque ouvre la ligne."""
+    m = _HEAD_RE.match(line)
+    if not m:
+        return None
+    name = clean_name(m.group(1))
+    words = [w for w in re.split(r"[\s'’-]+", _strip_accents(name.lower())) if w]
+    if re.match(r"[A-Z]{1,3}\d", name):  # référence de produit (OT05), pas une marque
+        return None
+    if not words or len(_norm(name)) < 3 or not (name[0].isupper() or name[0].isdigit()) or name[0].isdigit() and len(words) > 1:
+        return None
+    if any(w in GENERIC or w in STOPWORDS for w in words) or _norm(name).isdigit() or len(name) > 32:
+        return None
+    if name.isupper() and len(name) > 5:
+        name = name.title()
+    return name
+
+
 class BrandBook:
     def __init__(self, path: Path = BRANDS_FILE):
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -139,6 +194,10 @@ class BrandBook:
             return None
         return host[4:] if host.startswith("www.") else host or None
 
+    def make(self, domain: str) -> Brand:
+        info = self.by_domain[domain]
+        return Brand(info["name"], domain, info.get("category", "Autre"))
+
     def _lookup(self, host: str) -> Optional[str]:
         parts = host.split(".")
         for i in range(len(parts) - 1):  # fr.shein.com -> shein.com
@@ -154,9 +213,8 @@ class BrandBook:
     def from_domain(self, host: str) -> Optional[Brand]:
         known = self._lookup(host)
         if known:
-            info = self.by_domain[known]
-            return Brand(info["name"], known, info.get("category", "Autre"))
-        if self.is_ignored(host) or host in SHORTENERS:
+            return self.make(known)
+        if self.is_ignored(host) or any(host == s or host.endswith("." + s) for s in SHORTENERS):
             return None
         # Domaine inconnu : on déduit un nom lisible (go.holy-energy.com -> Holy Energy).
         parts = host.split(".")
@@ -170,8 +228,7 @@ class BrandBook:
     def from_text(self, text: str) -> Optional[Brand]:
         for pat, domain in self.aliases:
             if pat.search(text):
-                info = self.by_domain[domain]
-                return Brand(info["name"], domain, info.get("category", "Autre"))
+                return self.make(domain)
         return None
 
 
@@ -189,24 +246,73 @@ def _clean_url(u: str) -> str:
     return u.rstrip(".,;:!?)»”’'\"")
 
 
-def find_discount(text: str) -> Optional[str]:
-    for i, pat in enumerate(DISCOUNT_PATTERNS):
-        m = pat.search(text)
-        if not m:
-            continue
-        val = m.group(1)
-        if i in (0, 1, 2, 6):
-            if not (1 <= int(val) <= 90):
+def find_discounts(text: str) -> list[tuple[int, int, str]]:
+    """Toutes les réductions d'une ligne : (début, fin, libellé), dans l'ordre."""
+    out: list[tuple[int, int, str]] = []
+    for pat, kind in DISCOUNT_PATTERNS:
+        for m in pat.finditer(text):
+            if any(m.start() < e and s < m.end() for s, e, _ in out):
                 continue
-            return f"-{int(val)}%"
-        if i == 3:
-            unit = "€" if re.search(r"€|euro", m.group(0), re.I) else ("$" if "$" in m.group(0) else "£")
-            return f"{val}{unit} offerts"
-        if i in (4, 5):
-            return f"{val} mois offerts"
-    if FREE_SHIPPING_RE.search(text):
-        return "Livraison offerte"
-    return None
+            g = m.groupdict()
+            n = int(g["n"]) if g.get("n") else 0
+            unit = g.get("u") or ""
+            unit = "€" if unit.lower().startswith(("€", "euro")) else unit
+            if kind == "pct":
+                if not 1 <= n <= 95 or NOT_DISCOUNT_RE.search(text[m.end():]):
+                    continue
+                label = f"-{n}%"
+            elif kind == "off":
+                label = f"-{n}{unit}"
+            elif kind == "gift":
+                label = f"{n}{unit} offerts"
+            elif kind == "months":
+                label = f"{n} mois offert" + ("s" if n > 1 else "")
+            else:
+                label = "Livraison offerte"
+            if kind != "ship" and n == 0:
+                continue
+            if g.get("upto"):
+                label = "Jusqu'à " + label
+            out.append((m.start(), m.end(), label))
+    return sorted(out)
+
+
+def find_discount(text: str) -> Optional[str]:
+    found = find_discounts(text)
+    return found[0][2] if found else None
+
+
+# Ce qui relie un code à la réduction qui le suit : « CODE pour -10% », « CODE : -10% », « CODE (-10%) ».
+_LINK_AFTER_RE = re.compile(
+    r"(?i)^[\s\"'»”’*`)\]]*(?:pour|for|to\s+get|=|:|->|→|➜|➡️?|\(|\||[-–—]|,)?\s*(?:avoir|obtenir|b[ée]n[ée]ficier\s+de|profiter\s+de|an?|get|save|une?|les?|vos|tes)?\s*(?:extra\s+)?$"
+)
+
+
+def discount_near(line: str, start: int, end: int) -> Optional[str]:
+    """Réduction qui va avec le code situé en line[start:end].
+
+    « -5€ avec JDG5 et -10% avec JDG » : chaque code doit garder la sienne.
+    """
+    found = find_discounts(line)
+
+    def joined(items: list[tuple[int, int, str]]) -> str:  # « -70% + 3 mois offerts »
+        parts = [items[0]]
+        for d in items[1:]:
+            if len(parts) == 2 or ("%" in d[2] and "%" in parts[-1][2]) or not re.fullmatch(r"(?i)\s*(?:\+|&|et|and|,)\s*", line[parts[-1][1]:d[0]]):
+                break
+            parts.append(d)
+        return " + ".join(d[2] for d in parts)
+
+    after = [d for d in found if d[0] >= end]
+    if after and _LINK_AFTER_RE.search(line[end:after[0][0]]):
+        return joined(after)
+    before = [d for d in found if d[1] <= start]
+    if len(before) >= 2:
+        pair = joined(before[-2:])
+        return pair if " + " in pair else before[-1][2]
+    if before:
+        return before[0][2]
+    return joined(after) if after else None
 
 
 def _brand_from_words(line: str) -> Optional[Brand]:
@@ -219,7 +325,8 @@ def _brand_from_words(line: str) -> Optional[Brand]:
     if not m:
         return None
     name = m.group(1).strip(" .,'")
-    if _norm(name) in STOPWORDS or len(_norm(name)) < 2:
+    name = clean_name(name)
+    if any(_strip_accents(w.lower()) in STOPWORDS | GENERIC for w in name.split()) or len(_norm(name)) < 3 or "." in name:
         return None
     return Brand(name, None, "Autre")
 
@@ -233,6 +340,8 @@ def _score_token(tok: str, *, position: int, quoted: bool, line: str, channel_no
         return -99, ["que des chiffres"]
     if re.fullmatch(r"\d{1,2}[:h]\d{2}", tok) or re.fullmatch(r"\d+(?:%|€)", tok):
         return -99, ["horaire/prix"]
+    if re.fullmatch(r"(?i)\d+(?:er|e|[èe]re|[èe]me|nde?|st|th|h|j|go|gb|ans?|mois|x)", tok):
+        return -99, ["nombre"]
     if after_url:
         return -99, ["morceau d'URL"]
     if len(tok) < 3:
@@ -270,7 +379,7 @@ def _score_token(tok: str, *, position: int, quoted: bool, line: str, channel_no
     if len(tok) == 3:
         score -= 1
     if len(tok) > 20:
-        score -= 2
+        score -= 4
     return score, reasons
 
 
@@ -283,50 +392,84 @@ def _links(ctx: str, bb: "BrandBook", resolve_url) -> list[tuple[str, str]]:
         host = bb.domain_of(url)
         if not host:
             continue
-        if host in SHORTENERS and resolve_url:
-            try:
-                host = bb.domain_of(resolve_url(url)) or host
-            except Exception:
-                pass
+        if resolve_url and not bb._lookup(host) and _is_shortener(host, url):
+            host = bb.domain_of(resolve_url(url)) or host
         out.append((url, host))
     return out
+
+
+def _is_shortener(host: str, url: str) -> bool:
+    if any(host == s or host.endswith("." + s) for s in SHORTENERS):
+        return True
+    # Inconnu mais typique : domaine très court + un seul morceau d'adresse (lfp.yt/sihoo).
+    path = urlparse(url).path.strip("/")
+    return len(host) <= 8 and bool(path) and "/" not in path and len(path) <= 14
 
 
 def _looks_like_tracker(host: str) -> bool:
     """Domaines d'affiliation illisibles (c2nwa3.net, hostg.xyz...)."""
     label = host.split(".")[-2] if "." in host else host
-    return bool(re.search(r"\d", label)) or host.endswith((".xyz", ".link", ".click")) or len(label) <= 3
+    return bool(re.search(r"\d{2}", label)) or host.endswith((".xyz", ".link", ".click")) or len(label) <= 3
 
 
-def _find_brand(lines: list[str], i: int, bb: "BrandBook", resolve_url, channel_norm: str = "", title_brand: Optional[Brand] = None):
+def pretty_name(brand: Brand, text: str) -> Brand:
+    """« wearejolies.com » -> « We Are Jolies » si la marque est écrite ainsi dans le texte."""
+    if not brand.domain:
+        return brand
+    target = _norm(brand.name)
+    words = [w for w in re.findall(r"[^\s,;:!?()\[\]\"«»|*]+", URL_RE.sub(" ", text)) if w[0] not in "@#"]
+    for i in range(len(words)):
+        joined = ""
+        for j in range(i, min(i + 4, len(words))):
+            joined += _norm(words[j])
+            if joined == target and _norm(words[i]):
+                name = clean_name(" ".join(words[i:j + 1]))
+                if name.isupper() and len(name) > 5:
+                    name = name.title()
+                elif name.islower():
+                    name = name.title() if " " in name else name.capitalize()
+                return Brand(name, brand.domain, brand.category)
+            if not target.startswith(joined):
+                break
+    return brand
+
+
+def _find_brand(ctxs: list[str], bb: "BrandBook", resolve_url, channel_norm: str = "", title_brand: Optional[Brand] = None):
     """Ordre de confiance : domaine connu > nom de marque connu dans le texte >
-    domaine inconnu lisible > nom propre après « chez/sur/par... »."""
-    ctxs = _neighbors(lines, i)
+    marque du titre > domaine inconnu lisible > nom propre après « chez/sur/par... »."""
     unknown: Optional[tuple[Brand, str]] = None
     for ctx in ctxs:
-        for url, host in _links(ctx, bb, resolve_url):
+        links = _links(ctx, bb, resolve_url)
+        for url, host in links:
             known = bb._lookup(host)
             if known:
-                info = bb.by_domain[known]
-                return Brand(info["name"], known, info.get("category", "Autre")), url
-            # La marque est parfois cachée dans le sous-domaine/chemin (n26-eu.tracker.net)
-            b = bb.from_text(url.replace("-", " ").replace(".", " ").replace("/", " "))
+                return bb.make(known), url
+            # La marque est parfois cachée dans le lien (n26-eu.tracker.net)
+            b = None if bb.is_ignored(host) and host not in SHORTENERS and "/" not in url[8:] else bb.from_text(re.sub(r"[-./_?=&]", " ", url))
             if b:
                 return b, url
-            own_site = channel_norm and len(channel_norm) >= 4 and (
-                channel_norm in _norm(host) or _norm(host.split(".")[-2 if "." in host else 0]) in channel_norm)
+            label = _norm(host.split(".")[-2 if "." in host else 0])
+            own_site = len(channel_norm) >= 4 and (channel_norm in _norm(host) or (len(label) >= 4 and label in channel_norm))
             if unknown is None and not own_site and not _looks_like_tracker(host):
                 ub = bb.from_domain(host)
                 if ub:
                     unknown = (ub, url)
         b = bb.from_text(ctx)
-        if b:
-            link = unknown[1] if unknown else next((u for u, h in _links(ctx, bb, None) if not bb.is_ignored(h)), None)
-            return b, link
+        if b and not (unknown and ctx is not ctxs[0]):
+            return b, next((u for u, h in links if not bb.is_ignored(h) or h in SHORTENERS), None)
+        if unknown:
+            break  # un lien lisible tout près vaut mieux qu'un nom plus loin
+    head = _brand_from_head(ctxs[0])
     if title_brand:
         return title_brand, (unknown[1] if unknown else None)
     if unknown:
-        return unknown
+        # Lien loin du code + nom clair en début de ligne : le nom gagne, sans le lien.
+        same_line = any(u == unknown[1] for u, _ in _links(ctxs[0], bb, resolve_url))
+        if not head or same_line or _norm(head)[:4] == _norm(unknown[0].name)[:4]:
+            return unknown
+    if head:
+        near = next((u for u, h in _links(ctxs[0], bb, None) if not bb.is_ignored(h) or h in SHORTENERS), None)
+        return Brand(head), near
     for ctx in ctxs[:3]:
         b = _brand_from_words(ctx)
         if b:
@@ -365,11 +508,17 @@ def brand_from_title(title: str) -> Optional[Brand]:
     return Brand(name, None, "Autre")
 
 
-def guess_category(text: str) -> str:
-    for cat, pat in category_patterns():
-        if pat.search(text):
-            return cat
-    return "Autre"
+def guess_category(near: str, whole: str = "") -> str:
+    """Catégorie d'après les mots proches du code, sinon d'après le thème de la vidéo."""
+    def best(text: str, minimum: int) -> str:
+        scores = {cat: len({m.group(0).lower() for m in pat.finditer(text)}) for cat, pat in category_patterns()}
+        top = sorted(scores.values(), reverse=True)
+        if not top or top[0] < minimum or (minimum > 1 and len(top) > 1 and top[0] < 2 * top[1]):
+            return "Autre"
+        return max(scores, key=scores.get)
+
+    cat = best(URL_RE.sub(" ", near), 1)
+    return cat if cat != "Autre" else best(URL_RE.sub(" ", whole), 3)
 
 
 _CAT_PATTERNS: Optional[list] = None
@@ -386,13 +535,140 @@ def category_patterns():
     return _CAT_PATTERNS
 
 
-def _neighbors(lines: list[str], i: int) -> list[str]:
-    """Ligne courante puis voisines, du plus proche au plus loin."""
+FR_WORDS = set("le la les des est et pour avec dans sur vous je une mon ma mes votre vos ce cette pas qui que du au nous plus tout sont ici chez lien vidéo abonne".split())
+EN_WORDS = set("the and for with you your this that is are my our of to in on from get here use link follow all more will have be it at".split())
+
+
+def detect_lang(text: str) -> str:
+    """« fr », « en » ou « xx » d'après les petits mots les plus fréquents."""
+    words = re.findall(r"[^\W\d_]+", URL_RE.sub(" ", text).lower())
+    fr, en = sum(w in FR_WORDS for w in words), sum(w in EN_WORDS for w in words)
+    if fr + en < 3 or (fr + en) < len(words) * 0.06:
+        return "xx"
+    return "fr" if fr >= en else "en"
+
+
+def _has_code(line: str) -> bool:
+    return bool(TRIGGER_RE.search(line)) and not NOISE_LINE_RE.search(line)
+
+
+def _contexts(lines: list[str], i: int) -> list[str]:
+    """La ligne du code puis ses voisines utiles, de la plus sûre à la moins sûre.
+
+    On reste dans le même paragraphe quand c'est possible, et on ignore les lignes
+    qui annoncent un autre code : elles parlent d'un autre sponsor.
+    """
+    lo, hi = i, i
+    while lo > 0 and lines[lo - 1]:
+        lo -= 1
+    while hi + 1 < len(lines) and lines[hi + 1]:
+        hi += 1
+    # « lien puis code » ou « code puis lien » : on suit l'ordre utilisé dans le paragraphe.
+    first_code = next((j for j in range(lo, hi + 1) if _has_code(lines[j])), i)
+    links_first = any(URL_RE.search(lines[j]) for j in range(lo, first_code))
+    order = (-1, 1) if links_first else (1, -1)
+
     out = [lines[i]]
-    for d in (1, -1, 2, -2):
-        j = i + d
-        if 0 <= j < len(lines) and lines[j].strip():
+    for side in order:
+        for d in (1, 2):
+            j = i + side * d
+            if not lo <= j <= hi or _has_code(lines[j]):
+                break
             out.append(lines[j])
+    if len(out) == 1:  # ligne isolée : on regarde juste de l'autre côté du blanc
+        for side in order:
+            j = i + side
+            while 0 <= j < len(lines) and abs(j - i) <= 2 and not lines[j]:
+                j += side
+            if 0 <= j < len(lines) and abs(j - i) <= 2 and j != i and not _has_code(lines[j]):
+                out.append(lines[j])
+    return out
+
+
+@dataclass
+class _Candidate:
+    token: str
+    position: int
+    quoted: bool
+    in_url: bool
+    line: str   # ligne où se trouve le code
+    start: int
+    end: int
+    brand: Optional[str] = None  # marque annoncée juste avant le code
+
+
+_OPEN, _CLOSE = "\"'«“‘*`[【", "\"'»”’*`]】"
+_ALSO_RE = re.compile(r"(?i)^[\s\"'»”’*`)\]]*(?:et|ou|and|or|/|\+|&|,)\s*(?:(?:avec\s+)?(?:le\s+)?code\s+)?[\"'«“‘*`\[]?\s*([A-Z0-9À-Þ][A-Z0-9À-Þ_-]{2,20})(?![\w.])")
+
+
+_SWAP_RE = re.compile(
+    r"^\s*([^\W\d][\w.+-]*(?:\s+[^\W\d][\w.+-]*)?)\s*[=:]?\s*(?:de\s+)?[-–]?\s?\d{1,3}\s?[%€$]\s*(?::|avec|=)\s*(?:le\s+code\s*:?\s*)?([A-Z0-9][A-Z0-9_-]{2,20})(?![\w.])"
+)
+
+
+def _is_codelike(tok: str) -> bool:
+    return any(c.isdigit() for c in tok) and any(c.isalpha() for c in tok) or tok.isupper()
+
+
+def _candidates(lines: list[str], i: int) -> list[_Candidate]:
+    # Les liens sont masqués (même longueur) pour ne pas y piocher de faux codes.
+    masked = [URL_RE.sub(lambda m: " " * len(m.group(0)), lines[j]) if j < len(lines) else "" for j in (i, i + 1)]
+    out: list[_Candidate] = []
+
+    def is_stop(tok: str) -> bool:
+        low = _strip_accents(tok.lower())
+        return low in STOPWORDS and not (tok.isupper() and len(tok) > 3 and low in {"noel", "bonus", "gift", "special", "profite"})
+
+    for m in TRIGGER_RE.finditer(masked[0]):
+        src, base = lines[i], m.end()
+        tail = masked[0][base: base + 60]
+        # « Code promo Hansshow -20% : APARTE » : la marque d'abord, le vrai code ensuite.
+        swap = _SWAP_RE.match(tail)
+        if swap and _is_codelike(swap.group(2)) and not is_stop(swap.group(2)):
+            hint = _brand_from_head(swap.group(1) + " :")
+            out.append(_Candidate(swap.group(2), 0, False, False, src, base + swap.start(2), base + swap.end(2), hint))
+            continue
+        stop = re.search(r"\w\W*[.!?]\s", tail)
+        if stop:  # la phrase est finie : ce qui suit ne concerne plus le code
+            tail = tail[: stop.end()]
+        if all(is_stop(t.group(0)) for t in TOKEN_RE.finditer(tail)):
+            # Code seul sur la ligne suivante : « Code promo : \n SQUEEZIE »
+            if i + 1 >= len(lines) or tail.strip(" :!👇⬇️➡️→-").count(" ") > 6:
+                continue
+            src, base, tail = lines[i + 1], 0, masked[1][:60]
+        pos = 0
+        for tm in TOKEN_RE.finditer(tail):
+            if pos > 2:
+                break
+            tok = tm.group(0).rstrip("-_")
+            before, rest = tail[max(0, tm.start() - 1): tm.start()], tail[tm.end():]
+            quoted = bool(before and before in _OPEN and rest[:1] and rest[:1] in _CLOSE)
+            in_url = bool(before and before in "/.@#") or rest[:1] in ("/", "@") or bool(re.match(r"\.[a-zA-Z]{2,}", rest))
+            cand = _Candidate(tok, pos, quoted, in_url, src, base + tm.start(), base + tm.start() + len(tok))
+            if is_stop(tok):
+                continue
+            out.append(cand)
+            pos += 1
+            if _is_codelike(tok) or quoted:
+                # « code "JDG" pour 10% et "JDG5" pour 5€ » : on continue tant que ça s'enchaîne.
+                end = cand.end
+                while True:
+                    rest = src[end:]
+                    d = next((x for x in find_discounts(rest) if _LINK_AFTER_RE.search(rest[:x[0]])), None)
+                    skip = d[1] if d else 0
+                    tail2 = re.sub(r"(?i)^\s*(?:de\s+r[ée]duc\w*|off)", lambda k: " " * len(k.group(0)), rest[skip:])
+                    also = _ALSO_RE.match(tail2)
+                    if not also or not _is_codelike(also.group(1)) or is_stop(also.group(1)):
+                        break
+                    st = end + skip + also.start(1)
+                    out.append(_Candidate(also.group(1), pos - 1, False, False, src, st, st + len(also.group(1))))
+                    end = st + len(also.group(1))
+                break
+
+    # Codes « sans déclencheur » : ABC20 sur une ligne avec un % et un lien.
+    if not out and "%" in lines[i] and URL_RE.search(lines[i]):
+        for tm in re.finditer(r"(?<![\w/.@#-])([A-Z][A-Z0-9]{2,15}\d{1,3})(?![\w.])", masked[0]):
+            out.append(_Candidate(tm.group(1), 3, False, False, lines[i], tm.start(1), tm.end(1)))
     return out
 
 
@@ -403,99 +679,95 @@ def extract_codes(
     min_score: int = DEFAULT_MIN_SCORE,
     resolve_url: Optional[Callable[[str], str]] = None,
     title: str = "",
+    blocked: Optional[re.Pattern] = None,
 ) -> list[PromoCode]:
-    if not description:
+    """Codes promo d'une description. `blocked` écarte des thèmes entiers (paris, casino...)."""
+    if not description or (blocked and blocked.search(title)):
         return []
     title_brand = brand_from_title(title)
     bb = brandbook()
     channel_norm = _norm(channel)
     lines = [l.strip() for l in description.replace("\r", "").split("\n")]
-    found: dict[str, PromoCode] = {}
+    found: dict[tuple[str, str], PromoCode] = {}
 
     for i, line in enumerate(lines):
         if not line or NOISE_LINE_RE.search(line):
             continue
-        candidates: list[tuple[str, int, bool, int]] = []  # token, position, quoted, start
-
-        for m in TRIGGER_RE.finditer(line):
-            tail = line[m.end(): m.end() + 60]
-            # Code tout seul sur la ligne suivante : "Code promo :\nSQUEEZIE"
-            if not TOKEN_RE.search(tail) and i + 1 < len(lines):
-                tail = lines[i + 1][:60]
-            pos = 0
-            for tm in TOKEN_RE.finditer(tail):
-                if pos > 2:
-                    break
-                tok = tm.group(0).strip("-_")
-                before = tail[max(0, tm.start() - 1): tm.start()]
-                after = tail[tm.end(): tm.end() + 1]
-                quoted = bool(before and before in "\"'«“‘*`[") or bool(after and after in "\"'»”’*`]")
-                url_ctx = bool(before and before in "/.@#") or bool(
-                    after in ("/", "@") or re.match(r"\.[a-zA-Z]{2,}", tail[tm.end():])
-                )
-                candidates.append((tok, pos, quoted, url_ctx))
-                low = _strip_accents(tok.lower())
-                if low not in STOPWORDS:
-                    pos += 1
-                # On s'arrête au premier mot qui a l'air d'un code.
-                if low not in STOPWORDS and (any(c.isdigit() for c in tok) or tok.isupper()):
-                    break
-
-        # Codes "sans déclencheur" : ABC20 sur une ligne avec un % et un lien.
-        if not candidates and re.search(r"%", line) and URL_RE.search(line):
-            for tm in re.finditer(r"(?<![\w/.@#-])([A-Z][A-Z0-9]{2,15}\d{1,3})(?![\w.])", line):
-                candidates.append((tm.group(1), 3, False, False))
-
-        if not candidates:
+        cands = _candidates(lines, i)
+        if not cands:
+            continue
+        ctxs = _contexts(lines, i)
+        around = " ".join(ctxs)
+        if blocked and blocked.search(around):
             continue
         creator_line = bool(CREATOR_CODE_RE.search(line)) and not re.search(r"%|€", line)
+        brand_link = None  # calculé seulement si un candidat tient la route
 
-        for tok, pos, quoted, url_ctx in candidates:
+        for c in cands:
             score, reasons = _score_token(
-                tok, position=pos, quoted=quoted, line=line, channel_norm=channel_norm, after_url=url_ctx
+                c.token, position=c.position, quoted=c.quoted, line=line + " " + c.line,
+                channel_norm=channel_norm, after_url=c.in_url,
             )
-            if pos == 3:
+            if re.match(r"(?:\s+[A-ZÀ-Þ&]{2,})+\s*:|\s*:\s*\d{5,}", c.line[c.end:]):
+                score -= 5  # « CODE PARRAINAGE COUDRE ET BRODER : 1234 » : c'est un nom
+                reasons.append("suivi d'autres mots")
+            if c.position == 3:
                 score += 1
                 reasons.append("format code (sans déclencheur)")
             if creator_line:
-                score -= 4
+                score -= 6
                 reasons.append("code créateur (pas une réduc)")
+            if score + 3 < min_score:
+                continue  # même avec tous les bonus restants, il ne passera pas
 
-            # Marque + lien : ligne courante puis voisines.
-            brand, link = _find_brand(lines, i, bb, resolve_url, channel_norm, title_brand)
+            if brand_link is None:
+                brand_link = _find_brand(ctxs, bb, resolve_url, channel_norm, title_brand)
+            brand, link = brand_link
+            if c.brand and not (brand and brand.domain):
+                brand = Brand(c.brand)
+            tok_norm = _norm(c.token)
+            names = [b.name for b in (title_brand, brand) if b]
+            if any(tok_norm in (_norm(n), _norm(n.split()[0])) for n in names):
+                if brand and brand.domain and brand.domain in bb.by_domain or title_brand:
+                    score -= 6  # « code promo NordVPN » : c'est la marque, pas le code
+                    reasons.append("= nom de marque")
+                elif brand and not brand.domain:
+                    brand = None  # le « nom de marque » trouvé dans le texte était le code
             if brand:
                 score += 1
-                reasons.append(f"marque: {brand.name}")
+                reasons.append(f"marque : {brand.name}")
             else:
                 score -= 2
                 reasons.append("pas de marque")
-            if title_brand and _norm(tok) in (_norm(title_brand.name), _norm(title_brand.name.split()[0])):
-                score -= 5
-                reasons.append("= marque du titre")
-            elif brand and _norm(tok) == _norm(brand.name):
-                score -= 5  # "code NORDVPN" est souvent le nom de la marque, pas le code
-                reasons.append("= nom de marque")
-
+            if link and len(tok_norm) >= 4 and tok_norm in _norm(link):
+                score += 2
+                reasons.append("repris dans le lien")
             if score < min_score:
                 continue
 
-            discount = None
-            for ctx in _neighbors(lines, i):
-                discount = find_discount(ctx)
-                if discount:
-                    break
-            if not brand and not discount:
-                continue  # ni marque ni réduction : inutilisable (codes de jeux, etc.)
+            discount = discount_near(c.line, c.start, c.end)
+            if not discount:
+                discount = next((d for d in map(find_discount, ctxs) if d), None)
+            if brand and tok_norm in _norm(brand.name) and brand.domain is None:
+                brand = None  # « Reflare.io JOHN10 » : le code a été avalé par le nom
+            if not brand:
+                continue  # sans marque, un code ne sert à personne
+            if blocked and blocked.search(f"{brand.name} {link or ''}"):
+                continue
 
-            key = tok.upper()
+            if brand.domain not in bb.by_domain:
+                brand = pretty_name(brand, title + " " + description)
+            category = brand.category if brand.category != "Autre" else guess_category(
+                around + " " + brand.name + (" " + title if title_brand else ""), title + " " + description
+            )
+            key = (c.token.upper(), _norm(brand.name))
             prev = found.get(key)
             if prev is None or score > prev.score:
                 found[key] = PromoCode(
-                    code=tok,
-                    brand=brand.name if brand else None,
-                    brand_domain=brand.domain if brand else None,
-                    category=(brand.category if brand and brand.category != "Autre" else None)
-                    or guess_category(" ".join(_neighbors(lines, i)) + " " + title + " " + (brand.name if brand else "")),
+                    code=c.token,
+                    brand=brand.name,
+                    brand_domain=brand.domain,
+                    category=category,
                     discount=discount,
                     link=link,
                     score=score,

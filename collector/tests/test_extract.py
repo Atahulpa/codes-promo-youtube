@@ -1,7 +1,7 @@
 """Descriptions types (FR/EN) -> codes attendus. Lancer : pytest collector/tests"""
 import pytest
 
-from collector.extract import extract_codes, find_discount
+from collector.extract import detect_lang, extract_codes, find_discount
 
 
 def codes(desc, channel=""):
@@ -15,7 +15,7 @@ Mon Instagram : https://instagram.com/squeezie"""
     got = codes(desc, "Squeezie")
     assert "SQUEEZIE" in got
     assert got["SQUEEZIE"].brand == "NordVPN"
-    assert got["SQUEEZIE"].discount == "-70%"
+    assert got["SQUEEZIE"].discount == "-70% + 3 mois offerts"
 
 
 def test_code_promo_colon_and_brand_from_domain():
@@ -124,3 +124,64 @@ def test_title_brand_is_not_a_code():
         "Code promo eSIM4Travel : -10% avec le code MPF10", title="Code promo eSIM4Travel : -10% sur les eSIM")}
     assert "eSIM4Travel" not in got
     assert got["MPF10"].brand == "eSIM4Travel"
+
+
+# ------------------------------------------------ cas tirés de vraies descriptions
+
+def test_each_code_keeps_its_own_discount():
+    got = codes('Découvrez HOLY https://fr.weareholy.com/JDG - Utilisez mon code "JDG" pour 10% de réduction '
+                'et "JDG5" pour 5€ de réduction', "Joueur Du Grenier")
+    assert (got["JDG"].discount, got["JDG5"].discount) == ("-10%", "-5€")
+    assert got["JDG5"].brand == "Holy"
+
+
+def test_extra_discount_beats_site_wide_sale():
+    got = codes("jusqu’à -50 % sur le site emma.fr et 10 % supplémentaires avec le code INOXTAG", "Inoxtag")
+    assert got["INOXTAG"].discount == "-10%"
+
+
+def test_brand_at_start_of_line():
+    assert codes("✴︎ TALIKA : -10% avec le code COLINE10")["COLINE10"].brand == "Talika"
+    assert codes("• Zenparko 5€ offerts code 9F8DCD")["9F8DCD"].brand == "Zenparko"
+
+
+def test_brand_then_discount_then_code():
+    got = codes("✅ Code promo YESLAK = -15% avec PAPAENTESLA")
+    assert list(got) == ["PAPAENTESLA"]
+
+
+def test_spelling_of_unknown_brand_comes_from_text():
+    got = codes("Merci à Super Desk Chairs !\nCode LEO15 : -15% https://superdeskchairs.com/leo")
+    assert got["LEO15"].brand == "Super Desk Chairs"
+
+
+def test_neighbour_sponsor_does_not_leak():
+    got = codes("https://nordvpn.com/leo\n-70% avec le code LEOVPN\nhttps://www.zalando.fr/leo\n-10% avec le code LEOMODE")
+    assert (got["LEOVPN"].brand, got["LEOVPN"].discount) == ("NordVPN", "-70%")
+    assert (got["LEOMODE"].brand, got["LEOMODE"].discount) == ("Zalando", "-10%")
+
+
+def test_code_without_brand_is_dropped():
+    assert codes("-15% avec le code NATH15") == {}
+
+
+def test_blocked_topics():
+    import re
+    desc = "Winamax : 100€ offerts avec le code MOMO10 https://winamax.fr\n\nHoly : -10% code MOMO https://holy.com"
+    found = extract_codes(desc, blocked=re.compile(r"(?i)winamax"))
+    assert [p.code for p in found] == ["MOMO"]
+
+
+@pytest.mark.parametrize("text,lang", [
+    ("Merci à tous pour vos messages, le lien est dans la description", "fr"),
+    ("Thanks for watching, get your discount with the link in the description", "en"),
+    ("🎮🔥 12:34", "xx"),
+])
+def test_language(text, lang):
+    assert detect_lang(text) == lang
+
+
+def test_affiliate_platform_is_not_the_brand():
+    got = codes("♡ jusqu’à -85€ sur hellofresh avec le code DESSERT-HFX468 : https://www.filify.co/SHrgN")
+    assert got["DESSERT-HFX468"].brand == "HelloFresh"
+    assert got["DESSERT-HFX468"].discount == "Jusqu'à -85€"

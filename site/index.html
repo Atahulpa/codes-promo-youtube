@@ -4,63 +4,100 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Codes promo des youtubeurs</title>
-  <meta name="description" content="Tous les codes promo donnés par les youtubeurs dans leurs vidéos, au même endroit. Cherche une marque, trouve un code.">
-  <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏷️</text></svg>">
+  <meta name="description" content="Tous les codes promo que les youtubeurs donnent dans leurs vidéos, réunis au même endroit et mis à jour chaque jour. Cherche une marque, copie le code.">
+  <link rel="canonical" href="https://atahulpa.github.io/codes-promo-youtube/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Codes promo des youtubeurs">
+  <meta property="og:description" content="Cherche une marque, copie le code. Mis à jour chaque jour.">
+  <meta property="og:url" content="https://atahulpa.github.io/codes-promo-youtube/">
+  <meta name="theme-color" content="#ffd21f" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1524" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="preload" href="data/codes.json" as="fetch" crossorigin>
 </head>
 <body>
+  <a class="skip" href="#codes">Aller aux codes</a>
+
   <header class="hero">
-    <div class="wrap">
-      <h1>Codes promo des youtubeurs</h1>
-      <p class="lead">On lit les descriptions des vidéos YouTube pour toi. Tape une marque ou ce que tu veux acheter.</p>
-      <form class="search" role="search" onsubmit="return false">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.39A8 8 0 1 1 10 2m0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12"/></svg>
-        <input id="q" type="search" autocomplete="off" placeholder="nordvpn, vêtements, esim, squeezie…" aria-label="Rechercher une marque, un produit ou un youtubeur" autofocus>
-      </form>
-      <div id="cats" class="cats" aria-label="Catégories"></div>
+    <nav class="nav" aria-label="Navigation">
+      <a class="logo" href="./">
+        <svg viewBox="0 0 40 28" width="40" height="28" aria-hidden="true"><path class="tk" d="M4 0h32a4 4 0 0 1 4 4v6a4 4 0 0 0 0 8v6a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-6a4 4 0 0 0 0-8V4a4 4 0 0 1 4-4z"/><path class="pl" d="M16 8l10 6-10 6z"/></svg>
+        <span>Codes des youtubeurs</span>
+      </a>
+      <a href="#youtubeurs">Youtubeurs</a>
+      <a href="#marques">Marques</a>
+      <a href="#comment">Comment ça marche</a>
+    </nav>
+
+    <div class="hero-in">
+      <div class="pitch">
+        <h1>Tu vas acheter&nbsp;? Un youtubeur a peut-être un code.</h1>
+        <p id="stats">On lit les descriptions des vidéos YouTube et on range tous les codes promo ici.</p>
+        <form id="form" class="search" role="search">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zm5-1.5L21 21"/></svg>
+          <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Une marque, un produit, un youtubeur" aria-label="Rechercher une marque, un produit ou un youtubeur">
+          <button type="submit">Chercher</button>
+        </form>
+        <div id="popular" class="popular" aria-label="Marques populaires"></div>
+      </div>
+      <div id="fan" class="fan" aria-label="Codes à la une"></div>
     </div>
   </header>
 
-  <main class="wrap">
-    <div class="toolbar">
-      <p id="status" aria-live="polite">Chargement…</p>
-      <label class="sort">Trier :
-        <select id="sort">
-          <option value="relevance">Pertinence</option>
-          <option value="recent">Plus récents</option>
-          <option value="discount">Plus grosse réduc</option>
-        </select>
-      </label>
-    </div>
-    <div id="results" class="grid"></div>
-    <button id="more" class="more" hidden>Voir plus</button>
+  <main>
+    <section id="codes" class="band" aria-label="Codes promo">
+      <div id="cats" class="cats" role="group" aria-label="Catégories"></div>
+      <div class="bar">
+        <h2 id="status" aria-live="polite">Chargement des codes…</h2>
+        <button id="clear" class="clear" type="button" hidden>Tout effacer</button>
+        <span class="grow"></span>
+        <button id="favs" class="toggle" type="button" aria-pressed="false">Mes codes gardés</button>
+        <label class="toggle"><input id="english" type="checkbox"> Vidéos en anglais</label>
+        <label class="sort"><span>Trier par</span>
+          <select id="sort">
+            <option value="best">Meilleurs</option>
+            <option value="recent">Plus récents</option>
+            <option value="discount">Plus grosse réduction</option>
+            <option value="az">Marque A–Z</option>
+          </select>
+        </label>
+      </div>
+      <div id="results" class="grid"></div>
+      <button id="more" class="more" type="button" hidden>Voir plus de marques</button>
+      <noscript>Active JavaScript pour chercher dans les codes promo.</noscript>
+    </section>
+
+    <section id="youtubeurs" class="band people">
+      <h2>Les youtubeurs qui donnent le plus de codes</h2>
+      <div id="people" class="people-list"></div>
+    </section>
+
+    <section id="marques" class="band">
+      <h2>Toutes les marques</h2>
+      <div id="brands" class="brands"></div>
+    </section>
+
+    <section id="comment" class="band how">
+      <h2>Comment ça marche</h2>
+      <ol>
+        <li><strong>On lit YouTube chaque matin.</strong> Un robot parcourt les dernières vidéos de centaines de chaînes francophones et cherche celles qui parlent de codes promo.</li>
+        <li><strong>On repère les vrais codes.</strong> Un algorithme trouve le code, la marque et la réduction dans la description. Les codes de jeux et les sites de paris sont écartés.</li>
+        <li><strong>Tu copies, tu payes moins.</strong> Colle le code dans le panier de la marque. Il a été publié par le youtubeur, pas par nous.</li>
+      </ol>
+      <p class="note">Un code peut avoir expiré ou être réservé aux nouveaux clients : fie-toi à la date de la vidéo et vérifie le prix avant de payer. Certains liens sont ceux du youtubeur, qui peut toucher une commission. Nous n'en touchons aucune. Un code disparaît du site quand il n'a plus été vu depuis 6 mois.</p>
+    </section>
   </main>
 
-  <footer class="wrap foot">
-    <p>Codes trouvés automatiquement dans les descriptions YouTube, mis à jour chaque jour. Un code peut avoir expiré : regarde la date de la vidéo. <span id="updated"></span></p>
+  <footer class="foot">
+    <p><span id="updated"></span> Site indépendant, sans lien avec YouTube ni avec les marques citées.</p>
+    <a href="https://github.com/Atahulpa/codes-promo-youtube">Code source</a>
   </footer>
 
-  <template id="card">
-    <article class="card">
-      <div class="top">
-        <span class="logo" aria-hidden="true"></span>
-        <div class="brandbox">
-          <h2 class="brand"></h2>
-          <span class="cat"></span>
-        </div>
-        <span class="discount"></span>
-      </div>
-      <button class="code" type="button" title="Copier le code">
-        <span class="codetxt"></span><span class="copy">Copier</span>
-      </button>
-      <p class="meta"></p>
-      <div class="links">
-        <a class="site" target="_blank" rel="noopener nofollow">Aller sur le site ↗</a>
-        <a class="video" target="_blank" rel="noopener">Voir la vidéo ↗</a>
-      </div>
-    </article>
-  </template>
-
-  <script src="app.js"></script>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

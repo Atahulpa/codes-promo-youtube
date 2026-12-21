@@ -1,38 +1,52 @@
 # Codes promo des youtubeurs
 
-Site qui lit les descriptions des vidéos YouTube, en extrait les codes promo
-des influenceurs et les rend cherchables. **100 % gratuit** : pas d'IA, pas d'API payante.
+**Site : https://atahulpa.github.io/codes-promo-youtube/**
 
-## Comment ça marche
-1. `collector/fetch.py` récupère les vidéos récentes :
-   - des chaînes listées dans `collector/config.json` (flux RSS public de YouTube),
-   - d'une recherche par mots-clés (`"code promo"`, `"avec le code"`…) via yt-dlp.
-2. `collector/extract.py` trouve les codes : regex + score (proximité de « code »,
-   majuscules/chiffres, %/€ sur la ligne, nom de la chaîne dans le code…). La marque
-   vient du lien le plus proche (les liens raccourcis bit.ly & co sont suivis), du
-   dictionnaire `collector/brands.json`, du titre de la vidéo ou du texte.
-   Codes créateur Fortnite, QR codes, « code source », sites de paris… sont exclus.
-3. `collector/merge.py` fusionne avec la base `site/data/codes.json` et retire les codes
-   non revus depuis 180 jours.
-4. `site/` est un site statique (HTML/CSS/JS, recherche floue maison, sans librairie).
-5. `.github/workflows/collect.yml` relance tout chaque jour et publie sur GitHub Pages.
+Les youtubeurs donnent des codes promo dans la description de leurs vidéos. Ce projet lit ces
+descriptions chaque jour, en extrait les codes et les range sur un site avec une recherche.
+Tout est gratuit : ni clé API, ni IA payante, ni serveur.
 
-## En local
-```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/pytest                      # tests de l'extracteur
-.venv/bin/python -m collector         # collecte (--no-search / --no-channels / --max-search 30)
-python3 -m http.server -d site 8000   # puis http://localhost:8000
-```
+## Ce que fait le projet
 
-## Mise en ligne (GitHub Pages)
-1. Crée un dépôt GitHub et pousse ce dossier sur la branche `main`.
-2. Settings → Pages → Source : **GitHub Actions**.
-3. Actions → « Collecte des codes promo » → **Run workflow**.
-4. (Facultatif) Si YouTube bloque yt-dlp depuis GitHub, crée une clé **gratuite**
-   YouTube Data API v3 sur console.cloud.google.com et ajoute-la en secret `YOUTUBE_API_KEY`.
+1. **Trouver des vidéos** ([fetch.py](collector/fetch.py)). Trois sources de chaînes :
+   - celles que tu suis, dans [config.json](collector/config.json) ;
+   - celles que la recherche YouTube (« code promo », « avec le code »…) fait remonter ;
+   - celles qui ont déjà donné un code : si elles sont francophones, elles sont relues chaque jour.
+
+   Les vidéos sont lues dans le flux public de chaque chaîne (15 dernières vidéos, description complète).
+2. **Extraire les codes** ([extract.py](collector/extract.py)). Chaque mot placé après « code », « coupon »…
+   reçoit une note selon sa forme, sa place et ce qui l'entoure. Puis l'algorithme cherche la réduction
+   qui va avec *ce* code et la marque (lien, dictionnaire [brands.json](collector/brands.json), titre, début de ligne).
+   Sont écartés : codes créateur Fortnite, codes de jeux, QR codes, paris, casino, codes sans marque.
+3. **Ranger** ([merge.py](collector/merge.py)). Un code par marque, avec les vidéos qui le citent.
+   Les orthographes d'une même marque sont fusionnées. Un code disparaît après 180 jours sans être revu.
+4. **Afficher** ([site/](site/)). Page statique sans librairie : recherche qui tolère les fautes, catégories,
+   marques, youtubeurs, tri, codes gardés (enregistrés sur l'appareil), mode sombre.
+5. **Recommencer chaque matin** ([collect.yml](.github/workflows/collect.yml)). GitHub lance les tests,
+   la collecte, puis publie le site.
 
 ## Régler
-- Ajouter des youtubeurs / recherches : `collector/config.json`.
-- Ajouter des marques (nom + catégorie) : `collector/brands.json`.
-- Trop de faux positifs : monter `min_score` dans la config ; pas assez : le baisser.
+
+| Je veux… | Où |
+|---|---|
+| suivre un youtubeur | `channels` dans `collector/config.json` |
+| exclure un thème | `blocked_keywords` dans `collector/config.json` |
+| corriger le nom ou la catégorie d'une marque | `collector/brands.json` |
+| être plus strict sur les codes | monter `min_score` dans `collector/config.json` |
+
+## Lancer sur son ordinateur
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/pytest                          # tests
+.venv/bin/python -m collector             # collecte complète (--no-search : sans la recherche, --rescan : tout réanalyser)
+python3 -m http.server -d site 8000       # puis http://localhost:8000
+```
+
+Lancer une collecte à la main sur GitHub : onglet **Actions** → *Collecte des codes promo* → **Run workflow**.
+
+## Limites
+
+- Personne ne teste les codes : le site montre la date de la vidéo, pas une garantie.
+- Les codes montrés à l'écran ou dits à l'oral, sans être écrits dans la description, sont invisibles.
+- Une marque inconnue du dictionnaire peut avoir un nom approximatif ou tomber dans « Autre ».
