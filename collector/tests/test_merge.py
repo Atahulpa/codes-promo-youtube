@@ -1,6 +1,5 @@
 from datetime import datetime, timedelta, timezone
 
-from collector.__main__ import remember_channels
 from collector.merge import merge
 
 
@@ -32,13 +31,21 @@ def test_rerun_is_stable_and_old_codes_expire():
     assert merge([], [pair(ago=200)], 180) == []
 
 
-def test_only_french_channels_are_remembered():
-    assert list(remember_channels({}, [pair()], set(), 10)) == ["UC1"]
-    assert remember_channels({}, [pair(lang="en")], set(), 10) == {}
-    assert remember_channels({}, [pair()], {"UC1"}, 10) == {}
-
-
 def test_brand_spellings_are_harmonized():
     out = merge([], [pair(code="AAA1", brand="HOLY DRINK"), pair(code="BBB1", brand="Holy Drink"),
                      pair(code="CCC1", brand="Holy Drink")], 180)
     assert {c["brand"] for c in out} == {"Holy Drink"}
+
+
+def test_dictionary_fixes_reach_old_codes():
+    import re
+    from collector.extract import BrandBook
+    from collector.merge import refresh
+
+    def old(brand, domain, code="LEO10", video="v1"):
+        return {"id": "x", "code": code, "brand": brand, "brand_domain": domain, "category": "Voyage", "first_seen": "2026-12-01",
+                "last_seen": "2026-12-01", "sources": [{"video_id": video, "published": "2026-12-01"}]}
+
+    out = refresh([old("Elgato", "elgato.com"), old("elgato", "elgato.com", video="v2"), old("Shrsl", "shrsl.com"), old("I've", None),
+                   old("Casehug", None), old("Petite Marque", "petitemarque.fr")], BrandBook(), re.compile("casehug", re.I))
+    assert [(c["brand"], c["category"], len(c["sources"])) for c in out] == [("Elgato", "Tech & gaming", 2), ("Petite Marque", "Voyage", 1)]

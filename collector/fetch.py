@@ -7,9 +7,11 @@ ne sert donc qu'à découvrir des chaînes ; leurs vidéos sont ensuite lues en 
 """
 from __future__ import annotations
 
+import gzip
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -25,8 +27,10 @@ NS = {
     "yt": "http://www.youtube.com/xml/schemas/2015",
     "media": "http://search.yahoo.com/mrss/",
 }
-# Filtres de la page de résultats YouTube : tri par date, puis « ce mois-ci » par pertinence.
-SEARCH_FILTERS = ("CAI%3D", "EgIIBA%3D%3D")
+# Filtres de la page de résultats YouTube : tri par date, « ce mois-ci » par pertinence,
+# et « ce mois-ci » par nombre de vues (les gros youtubeurs).
+SEARCH_FILTERS = ("CAI%3D", "EgIIBA%3D%3D", "CAMSBAgEEAE%3D")
+CHANNEL_FILTER = "EgIQAg%3D%3D"  # seulement des chaînes
 
 
 @dataclass
@@ -48,11 +52,12 @@ def log(*a) -> None:
 
 def http_get(url: str, timeout: int = 15, retries: int = 2) -> str:
     """GET avec nouvelle tentative : les flux de YouTube échouent parfois au hasard."""
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "fr-FR,fr;q=0.9"})
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
     for attempt in range(retries + 1):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read().decode("utf-8", "replace")
+                raw = r.read()
+            return (gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw).decode("utf-8", "replace")
         except (urllib.error.URLError, TimeoutError, ConnectionError):
             if attempt == retries:
                 raise
@@ -118,27 +123,72 @@ def fetch_channels(channel_ids: Iterable[str]) -> list[Video]:
 
 # ---------------------------------------------------------------- découverte par recherche
 
-def search_channels(queries: Iterable[str], per_query: int) -> list[str]:
-    """Identifiants des chaînes dont une vidéo récente répond aux recherches."""
+def _search(query: str, sp: str, limit: int, country: str, lang: str) -> list[dict]:
+    """Une page de résultats YouTube, vue depuis un pays donné."""
     import yt_dlp
 
-    opts = {"quiet": True, "no_warnings": True, "extract_flat": True, "playlistend": per_query}
+    params = urllib.parse.urlencode({"search_query": query, "gl": country, "hl": lang, "persist_gl": 1, "persist_hl": 1})
+    opts = {"quiet": True, "no_warnings": True, "extract_flat": True, "playlistend": limit}
+    try:
+        with yt_dlp.YoutubeDL(opts) as ydl:
+            info = ydl.extract_info(f"https://www.youtube.com/results?{params}&sp={sp}", download=False)
+        return [e for e in (info or {}).get("entries") or [] if e and e.get("channel_id")]
+    except Exception as e:
+        log(f"recherche {query} échouée : {e}")
+        return []
 
-    def one(job: tuple[str, str]) -> list[str]:
-        q, sp = job
-        url = "https://www.youtube.com/results?" + urllib.parse.urlencode({"search_query": q}) + "&sp=" + sp
-        try:
-            with yt_dlp.YoutubeDL(opts) as ydl:
-                entries = (ydl.extract_info(url, download=False) or {}).get("entries") or []
-            return [e["channel_id"] for e in entries if e and e.get("channel_id")]
-        except Exception as e:
-            log(f"recherche {q} échouée : {e}")
-            return []
 
-    jobs = [(q, sp) for q in queries for sp in SEARCH_FILTERS]
-    with ThreadPoolExecutor(4) as pool:
-        found = [cid for ids in pool.map(one, jobs) for cid in ids]
+def search_channels(jobs: Iterable[tuple[str, str, str]], per_query: int, filters=SEARCH_FILTERS) -> list[str]:
+    """jobs = [(recherche, pays, langue)]. Identifiants des chaînes dont une vidéo récente répond."""
+    todo = [(q, sp, per_query, country, lang) for q, country, lang in jobs for sp in filters]
+    with ThreadPoolExecutor(WORKERS) as pool:
+        found = [e["channel_id"] for entries in pool.map(lambda j: _search(*j), todo) for e in entries]
     return list(dict.fromkeys(found))
+
+
+def find_channel(name: str, country: str = "FR", lang: str = "fr") -> Optional[dict]:
+    """La chaîne qui porte ce nom (la plus suivie en cas d'homonymes), ou None."""
+    def plain(s: str) -> str:
+        s = unicodedata.normalize("NFKD", (s or "").lower())
+        return re.sub(r"[^a-z0-9]", "", s)
+
+    same = [e for e in _search(name, CHANNEL_FILTER, 10, country, lang)
+            if plain(name) and plain(name) in (plain(e.get("channel") or e.get("title")), plain(e.get("uploader_id")))]
+    best = max(same, key=lambda e: e.get("channel_follower_count") or 0, default=None)
+    return best and {"id": best["channel_id"], "name": best.get("channel") or best.get("title"),
+                     "subs": best.get("channel_follower_count") or 0}
+
+
+# ---------------------------------------------------------------- abonnés et pays d'une chaîne
+
+def parse_count(text: str) -> int:
+    """« 2.61M subscribers » -> 2610000."""
+    m = re.match(r"([\d.,]+)\s*([KMB]?)", text)
+    return round(float(m.group(1).replace(",", "")) * {"": 1, "K": 1e3, "M": 1e6, "B": 1e9}[m.group(2)]) if m else 0
+
+
+def channel_info(channel_id: str) -> Optional[dict]:
+    """{"subs": 392000, "country": "France", "avatar": "https://yt3..."} d'après la page « À propos ». None si illisible."""
+    try:
+        html = http_get(f"https://www.youtube.com/channel/{channel_id}/about?hl=en&gl=US", retries=1)
+    except Exception:
+        return None
+    subs = re.search(r'"subscriberCountText":"([^"]+)"', html)
+    country = re.search(r'"country":"([^"]+)"', html)
+    avatar = re.search(r'<meta property="og:image" content="(https://yt3\.[^"=]+)', html)
+    if not subs:
+        return None
+    return {"subs": parse_count(subs.group(1)), "country": country.group(1) if country else None,
+            "avatar": avatar.group(1) if avatar else None}
+
+
+def channel_infos(channel_ids: Iterable[str], seconds: float = 600) -> dict[str, dict]:
+    """Fiches des chaînes. S'arrête au bout de `seconds` : YouTube ralentit parfois, le reste attendra demain."""
+    ids = list(dict.fromkeys(channel_ids))
+    end = time.monotonic() + seconds
+    with ThreadPoolExecutor(WORKERS) as pool:
+        infos = pool.map(lambda cid: channel_info(cid) if time.monotonic() < end else None, ids)
+        return {cid: info for cid, info in zip(ids, infos) if info}
 
 
 # ---------------------------------------------------------------- liens raccourcis

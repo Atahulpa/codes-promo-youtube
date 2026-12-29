@@ -4,26 +4,37 @@
 
 Les youtubeurs donnent des codes promo dans la description de leurs vidéos. Ce projet lit ces
 descriptions chaque jour, en extrait les codes et les range sur un site avec une recherche.
-Tout est gratuit : ni clé API, ni IA payante, ni serveur.
+Tout est gratuit : ni clé API, ni IA payante.
 
 ## Ce que fait le projet
 
-1. **Trouver des vidéos** ([fetch.py](collector/fetch.py)). Trois sources de chaînes :
-   - celles que tu suis, dans [config.json](collector/config.json) ;
-   - celles que la recherche YouTube (« code promo », « avec le code »…) fait remonter ;
-   - celles qui ont déjà donné un code : si elles sont francophones, elles sont relues chaque jour.
+1. **Trouver des vidéos** ([fetch.py](collector/fetch.py)). Quatre sources de chaînes :
+   - celles que tu choisis, dans [config.json](collector/config.json) ;
+   - celles que la recherche YouTube fait remonter, dans 8 langues (français, anglais, allemand, espagnol,
+     italien, portugais, néerlandais, polonais) ;
+   - celles qui ont déjà donné un code et qui ont **au moins 50 000 abonnés ou 3 codes** : relues chaque jour ;
+   - celles que les visiteurs du site ont cherchées (voir plus bas).
 
    Les vidéos sont lues dans le flux public de chaque chaîne (15 dernières vidéos, description complète).
 2. **Extraire les codes** ([extract.py](collector/extract.py)). Chaque mot placé après « code », « coupon »…
-   reçoit une note selon sa forme, sa place et ce qui l'entoure. Puis l'algorithme cherche la réduction
-   qui va avec *ce* code et la marque (lien, dictionnaire [brands.json](collector/brands.json), titre, début de ligne).
-   Sont écartés : codes créateur Fortnite, codes de jeux, QR codes, paris, casino, codes sans marque.
-3. **Ranger** ([merge.py](collector/merge.py)). Un code par marque, avec les vidéos qui le citent.
-   Les orthographes d'une même marque sont fusionnées. Un code disparaît après 180 jours sans être revu.
-4. **Afficher** ([site/](site/)). Page statique sans librairie : recherche qui tolère les fautes, catégories,
-   marques, youtubeurs, tri, codes gardés (enregistrés sur l'appareil), mode sombre.
+   reçoit une note selon sa forme, sa place et ce qui l'entoure. Puis l'algorithme cherche la réduction,
+   sa condition (« dès 50 € d'achat »), sa date de fin et la marque (lien, dictionnaire
+   [brands.json](collector/brands.json), titre, début de ligne). Sont écartés : codes de jeux, QR codes, paris,
+   casino, trading, mots ordinaires ([words.txt](collector/words.txt)), codes sans marque.
+3. **Ranger** ([merge.py](collector/merge.py), [channels.py](collector/channels.py)). Un code par marque, avec les
+   vidéos qui le citent et le pays du youtubeur. Un code disparaît à sa date de fin, ou après 180 jours sans être revu.
+4. **Afficher** ([export.py](collector/export.py), [pages.py](collector/pages.py), [site/](site/)). Site statique sans
+   librairie : choix du pays, recherche qui tolère les fautes, une page par marque et par youtubeur, codes gardés
+   sur l'appareil, mode sombre. Les chaînes de moins de 5 000 abonnés ne sont pas montrées (beaucoup de fermes à codes).
 5. **Recommencer chaque matin** ([collect.yml](.github/workflows/collect.yml)). GitHub lance les tests,
    la collecte, puis publie le site.
+
+## Ce que cherchent les visiteurs
+
+Le dossier [serveur/](serveur/) contient un petit serveur gratuit (Cloudflare) qui compte les recherches et les copies
+de codes, sans rien garder sur les personnes. Chaque matin, la collecte lit cette liste, cherche ces marques et ces
+youtubeurs sur YouTube, et les ajoute à `data/demandes.json`. Tant qu'il n'est pas installé, le site marche sans,
+et rien n'est envoyé. Installation : [serveur/README.md](serveur/README.md).
 
 ## Régler
 
@@ -32,6 +43,8 @@ Tout est gratuit : ni clé API, ni IA payante, ni serveur.
 | suivre un youtubeur | `channels` dans `collector/config.json` |
 | exclure un thème | `blocked_keywords` dans `collector/config.json` |
 | corriger le nom ou la catégorie d'une marque | `collector/brands.json` |
+| ajouter une recherche ou un pays | `markets` dans `collector/config.json` |
+| changer le nombre d'abonnés demandé | `follow` dans `collector/config.json` |
 | être plus strict sur les codes | monter `min_score` dans `collector/config.json` |
 
 ## Lancer sur son ordinateur
@@ -39,8 +52,10 @@ Tout est gratuit : ni clé API, ni IA payante, ni serveur.
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/pytest                          # tests
-.venv/bin/python -m collector             # collecte complète (--no-search : sans la recherche, --rescan : tout réanalyser)
-python3 -m http.server -d site 8000       # puis http://localhost:8000
+.venv/bin/python -m collector                 # collecte (--no-search : sans recherche, --full-search : toutes les recherches)
+.venv/bin/python -m collector --export-only   # refaire les données du site
+.venv/bin/python -m collector.pages           # refaire les pages des marques et des youtubeurs
+node serveur/essai.mjs                        # puis http://localhost:8791
 ```
 
 Lancer une collecte à la main sur GitHub : onglet **Actions** → *Collecte des codes promo* → **Run workflow**.

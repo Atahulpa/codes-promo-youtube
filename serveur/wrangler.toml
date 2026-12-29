@@ -1,0 +1,17 @@
+name = "codes-promo-recherches"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+SITES = "https://atahulpa.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "codes-promo-recherches"
+database_id = "a-remplir-a-l-installation"
+
+# 20 envois par minute et par visiteur, pour éviter les abus.
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "1001"
+simple = { limit = 20, period = 60 }

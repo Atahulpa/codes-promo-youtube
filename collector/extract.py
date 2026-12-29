@@ -11,6 +11,7 @@ import json
 import re
 import unicodedata
 from dataclasses import dataclass, asdict, field
+from datetime import date
 from pathlib import Path
 from typing import Callable, Optional
 from urllib.parse import urlparse
@@ -26,21 +27,29 @@ SHORTENERS = {
     "go.magik.ly", "l.instagram.com", "fas.st", "rb.gy", "s.click.aliexpress.com",
     "urlz.fr", "urlr.me", "onelink.me", "app.link", "linktw.in", "shor.by", "mdsh.io", "kit.co", "glnk.io",
     "filify.co", "urls.fr", "prz.io", "lk.gt", "c3po.link", "linkster.co", "urlgeni.us", "bitly.ws", "howl.me", "shopmy.us", "liketk.it", "ltk.app", "amzlink.to", "a.co", "spoo.me", "dub.sh", "short.gy",
+    "shrsl.com", "fbrq.com", "myntr.in", "goaff.pro", "refr.cc", "rfrl.co", "amzn.eu", "amzn.to", "snwbl.io", "reurl.cc", "urly.it", "endlss.io", "clnmy.com", "woto.ink", "fany.us", "desen.io", "lfp.yt",
 }
 
 # Déclencheurs, du plus long au plus court (l'alternance regex prend le 1er qui matche).
 TRIGGER_RE = re.compile(
     r"""(?ix)
-    (?<![\w])(?<!sans\s)(?<!no\s)
+    (?<![\w])(?<!sans\s)(?<!no\s)(?<!ohne\s)(?<!sin\s)(?<!senza\s)(?<!sem\s)(?<!bez\s)
     (?:
         codes?\s+(?:de\s+)?(?:promos?|promotion(?:nel)?s?|r[ée]duc(?:tion)?s?|remise|parrainage|exclusif|sp[ée]cial|avantage|partenaire)
       | codes?\s+cr[ée]ateur | creator\s+code
-      | (?:promo|discount|coupon|voucher)\s*codes?
+      | (?:promo|discount|coupon|voucher|referral)\s*codes?
+      | (?:gutschein|rabatt|aktions|vorteils|korting(?:s)?|actie|promo)[-\s]?codes?                      # de, nl
+      | c[óo]digos?\s+(?:de\s+|del\s+)?(?:descuentos?|descontos?|promo(?:cional|cionales|ci[óo]n|[çc][ãa]o)?|cup[óo]n|cupom|invitaci[óo]n|convite|referidos?)   # es, pt
+      | c[óo]digos? | cup[óo]n(?:es)? | cupom | cupons | cup[ãa]o
+      | codic[ei]\s+(?:di\s+)?(?:sconto|promo(?:zionale)?|coupon|invito|amico|referral)                   # it
+      | codic[ei]
+      | kod(?:u|em|y)?\s+(?:rabatow\w+|promocyjn\w+|zni[żz]kow\w+|polecaj[ąa]c\w+|zapros\w+)             # pl
+      | kod(?:u|em|y)?
       | codes?
       | coupon | voucher
     )
     (?![\w])
-    (?:\s+(?:est|is|:|=|->|→))?
+    (?:\s+(?:est|is|ist|es|[èe]|é|to|:|=|->|→)(?!\w))?
     """
 )
 
@@ -48,35 +57,41 @@ TRIGGER_RE = re.compile(
 TOKEN_RE = re.compile(r"[^\W_][\w\-]{1,40}")
 URL_RE = re.compile(
     r"(?i)(?<![\w@.])((?:https?://|www\.)[^\s<>\"'()\[\]]+|[a-z0-9-]+(?:\.[a-z0-9-]+)*"
-    r"\.(?:com|fr|gg|io|co|eu|net|org|shop|store|app|tv|me|be|ch|de|uk|ly|to|ai|news|paris|pro|tech)(?![\w.])(?:/[^\s<>\"'()\[\]]*)?)"
+    r"\.(?:com|fr|gg|io|co|eu|net|org|shop|store|app|tv|me|be|ch|de|at|uk|ly|to|ai|news|paris|pro|tech|es|it|pt|br|mx|ar|cl|nl|pl|ca|au|us|ie|club|online|link|xyz|health|fit|life|world)(?![\w.])(?:/[^\s<>\"'()\[\]]*)?)"
 )
 
 # Réductions : (motif, mise en forme). Le plus précis d'abord.
-_UPTO = r"(?P<upto>jusqu.?\s?[àa]\s+|up\s+to\s+)?"
-_OFF = r"(?:de\s+)?(?:r[ée]duc\w*|remise|off\b|discount|en\s+moins|d'[ée]conomies?)"
-_GIFT = r"(?:offerts?|gratuits?|de\s+bonus|en\s+cadeau)"
+_UPTO = r"(?P<upto>jusqu.?\s?[àa]\s+|up\s+to\s+|bis\s+zu\s+|hasta\s+(?:un\s+)?|fino\s+al?\s+|at[ée]\s+|tot\s+(?:wel\s+)?|nawet\s+(?:do\s+)?)?"
+_OFF = (r"(?:de\s+|di\s+)?(?:r[ée]duc\w*|remise|off\b|discount|en\s+moins|d'[ée]conomies?|rabatt\b|descuento|dto\b|menos\b|sconto"
+        r"|desconto|korting|zni[żz]ki|rabatu|taniej|g[üu]nstiger|sparen)")
+_GIFT = r"(?:offerte?s?|gratuits?|de\s+bonus|en\s+cadeau|gratis|geschenkt|guthaben|de\s+regalo|in\s+omaggio|gr[áa]tis|gratis\s+tegoed)"
+_CUR = r"€|euros?\b|R\$|\$|£|z[łl]\b|CHF\b"
+_MONTHS = r"(?:mois|months?|monate?|meses|mes|mesi|maanden|miesi[ąa]ce|miesi[ęe]cy)"
+_FREE = r"(?:offerts?|gratuits?|free|gratis|kostenlos|gr[áa]tis|extra\s+gratis)"
 DISCOUNT_PATTERNS = [
     (re.compile(rf"(?i){_UPTO}[-–−]?\s?(?P<n>\d{{1,2}})(?:[.,]\d+)?\s?%"), "pct"),
-    (re.compile(rf"(?i){_UPTO}(?P<n>\d{{1,4}})\s?(?P<u>€|euros?|\$|£)\s*{_GIFT}"), "gift"),
-    (re.compile(rf"(?i){_UPTO}(?P<u>[$£€])(?P<n>\d{{1,4}})\s*{_OFF}"), "off"),
-    (re.compile(rf"(?i){_UPTO}(?P<n>\d{{1,4}})\s?(?P<u>€|euros?|\$|£)\s*{_OFF}"), "off"),
-    (re.compile(rf"(?i){_UPTO}(?<![\w.,])[-–−]\s?(?P<n>\d{{1,4}})\s?(?P<u>€|euros?|\$|£)"), "off"),
-    (re.compile(r"(?i)(?P<n>\d{1,2})\s+mois\s+(?:suppl[ée]mentaires?\s+)?(?:offerts?|gratuits?)"), "months"),
-    (re.compile(r"(?i)(?P<n>\d{1,2})\s+(?:extra\s+)?months?\s+free"), "months"),
-    (re.compile(r"(?i)livraison\s+(?:gratuite|offerte)|free\s+shipping|frais\s+de\s+port\s+offerts"), "ship"),
+    (re.compile(rf"(?i){_UPTO}(?P<n>\d{{1,4}})\s?(?P<u>{_CUR})\s*{_GIFT}"), "gift"),
+    (re.compile(rf"(?i){_UPTO}(?P<u>R\$|[$£€])\s?(?P<n>\d{{1,4}})(?:[.,]00)?\s*{_OFF}"), "off"),
+    (re.compile(rf"(?i){_UPTO}(?P<n>\d{{1,4}})\s?(?P<u>{_CUR})\s*{_OFF}"), "off"),
+    (re.compile(rf"(?i){_UPTO}(?<![\w.,])[-–−]\s?(?P<n>\d{{1,4}})\s?(?P<u>{_CUR})"), "off"),
+    (re.compile(r"(?i)\bsave\s+(?P<u>[$£€])(?P<n>\d{1,4})\b"), "off"),
+    (re.compile(rf"(?i)(?P<n>\d{{1,2}})\s+(?:extra\s+)?{_MONTHS}\s+(?:suppl[ée]mentaires?\s+|adicionales\s+|extra\s+)?{_FREE}"), "months"),
+    (re.compile(r"(?i)livraison\s+(?:gratuite|offerte)|free\s+shipping|frais\s+de\s+port\s+offerts|(?:kostenlose[rn]?|gratis)\s*versand"
+                r"|env[íi]o\s+gratis|spedizione\s+gratuita|frete\s+gr[áa]tis|portes\s+gr[áa]tis|gratis\s+verzending|darmow[aą]\s+dostaw[aę]"), "ship"),
 ]
 # « 3 % par an », « taux de 2 % », « 100 % gratuit » ne sont pas des réductions.
-NOT_DISCOUNT_RE = re.compile(r"(?i)^\s*(?:par\s+an|/\s?an|brut|net\b|d'int[ée]r[êe]t|apy|of\s+(?:the|people)|des\s+(?:gens|fran))")
+NOT_DISCOUNT_RE = re.compile(r"(?i)^\s*(?:par\s+an|/\s?an|brut|net\b|d'int[ée]r[êe]t|apy|of\s+(?:the|people)|des\s+(?:gens|fran)|natural|cotton|coton|vegan|gratuit|free\b|gratis|jaar|rente|zinsen)")
 
 CONTEXT_POSITIVE_RE = re.compile(
-    r"(?i)%|€|\$|£|offert|r[ée]duc|remise|discount|\boff\b|gratuit|free|promo|[ée]conomis|save|bonus|exclusi|sponsor|partenaire|partner"
+    r"(?i)%|€|\$|£|offert|r[ée]duc|remise|discount|\boff\b|gratuit|free|promo|[ée]conomis|save|bonus|exclusi|sponsor|partenaire|partner|rabatt|spar(?:en|t|st)\b|gutschein|werbung|anzeige|descuento|ahorr|gratis|sconto|risparmi|desconto|economiz|korting|zni[żz]k|rabat|taniej|reklama|\bdto\b"
 )
-CREATOR_CODE_RE = re.compile(r"(?i)cr[ée]ateur|creator|fortnite|item\s*shop|boutique\s+d'objets|support[- ]a[- ]creator")
+CREATOR_CODE_RE = re.compile(r"(?i)cr[ée]ateur|creator|creador|criador|creatore|tw[óo]rcy|fortnite|item\s*shop|boutique\s+d'objets|support[- ]a[- ]creator|tienda\s+de\s+(?:objetos|fortnite)|loja\s+(?:de\s+itens|do\s+fortnite)|sklep\w*\s+fortnite")
 NOISE_LINE_RE = re.compile(
     r"(?i)\bqr\s*codes?|codes?\s+source|source\s+code|code\s+(?:de\s+la\s+route|civil|p[ée]nal|du\s+travail|postal|couleur|wifi|morse)"
-    r"|\bcoder\b|\bcoding\b|dress\s*code|vibe\s*cod|licen[cs]e\s+code|code\s+(?:de\s+)?licen[cs]e|code\s+dot\b"
+    r"|\bqr\b.{0,12}(?:code|c[óo]digo|codice|kod)|(?:c[óo]digo|codice|kod)\s*qr|quell?code|c[óo]digo\s+(?:fuente|fonte|penal|postal|civil|de\s+barras|vin|abierto|aberto|secreto)|codice\s+(?:sorgente|fiscale|civile|penale|della\s+strada|a\s+barre|segreto)"
+    r"|kod\w*\s+(?:[źz]r[óo]d[łl]ow\w+|pocztow\w+|kreskow\w+|pin)|desaf[íi]os?\s+de\s+c[óo]digo|claude\s+code|vs\s+code|\bcoder\b|\bcoding\b|dress\s*code|vibe\s*cod|licen[cs]e\s+code|code\s+(?:de\s+)?licen[cs]e|code\s+dot\b"
     # Codes de jeux à échanger, codes amis, codes de map : rien à acheter.
-    r"|(?:code|codes)\s+(?:map|ami|ile|île|roblox|cadeaux?|gift|triche)\b|map\s+code|friend\s+code|gift\s*codes?|redeem\?code|/redeem\b"
+    r"|(?:code|codes)\s+(?:map|ami|ile|île|roblox|cadeaux?|gift|triche)\b|map\s+code|friend\s+code|c[óo]digos?\s+(?:de\s+)?(?:amigo|mapa|isla|ilha|roblox|regalos?)|gift\s*codes?|redeem\?code|/redeem\b"
 )
 
 # Mots qui ne sont jamais des codes (comparés en minuscules, sans accents).
@@ -99,12 +114,32 @@ nouveau nouvelle new disponible dispo disponibles available maintenant now aujou
 profite profitez obtenez obtiens beneficie beneficiez saisis saisissez entrez entre utilise utilisez utiliser rentre rentrez valide validez paiement moment
 suivant suivants unique personnel inclus automatiquement appliquer applique applied apply enter then puis pendant durant encore toujours comme sera donne donnant permet
 lors faire avoir avez mention ajoute ajoutez profiter compte inscription cadeau cadeaux gift save get-it all-in
+vps hosting partenariat partenariats exceptionnel exceptionnels invitation collabs
+bei mit dem den der die das und oder fur auf zum zur im am ist sind ihr euch dein deine mein meine meinem einen einem eine rabatt rabattcode gutschein gutscheincode sparen sparst spart bekommt erhaltet gratis kostenlos hier werbung anzeige beschreibung einkauf bestellung erste ersten nur jetzt neukunden
+el los las un una unos unas con para por del al mi tu su sus nuestro codigo codigos descuento descuentos cupon cupones promocional gratis envio compra compras primera primer aqui enlace descripcion usa usando utiliza introduce obtener obten consigue tienes tendras adicional extra todo toda tienda web
+il lo gli uno di da del della dello dei con per nel nella sul sulla mio tuo nostro codice codici sconto sconti promo gratis spedizione acquisto acquisti primo prima qui descrizione usa usate utilizza ottenere ottieni avere avrete subito esclusivo esclusiva tutto tutti sito
+o os um uma do da dos das no na nos nas com seu sua meu minha nosso cupom cupons cupao desconto descontos frete compra compras primeira aqui descricao link usando garanta ganhe ganhar tenha loja todo todos toda
+het een van voor met op mijn jouw onze deze code korting kortingscode actiecode gratis verzending bestelling eerste hier beschrijving gebruik krijg krijgt ontvang alles alle bij en
+z ze i w we na do od przy kod kodem kodu kody rabatowy rabatowe promocyjny rabat rabatu znizka znizki znizke znizkowy darmowa dostawa zakupy zakupow pierwsze tutaj opis opisie otrzymasz otrzymacie moim moj nasz wszystko caly asortyment sklepie sklep reklama
 na none tba tutoriel tutoriels tuto domaine domaines esim esims hebergement vpn formation guide etape avis test
 """.split())
 
 
+WORDS_FILE = Path(__file__).with_name("words.txt")
+# Mots ordinaires de 8 langues, relevés dans 60 000 descriptions (écrits en minuscules par au moins 7 chaînes).
+COMMON = frozenset(WORDS_FILE.read_text(encoding="utf-8").split())
+
+
 def _strip_accents(s: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
+
+
+_FANCY_RE = re.compile("[\U0001d400-\U0001d7ff\uff21-\uff5a\uff10-\uff19]")
+
+
+def plain_letters(s: str) -> str:
+    """Lettres décoratives (gras, italique mathématique...) remises en lettres normales."""
+    return _FANCY_RE.sub(lambda m: unicodedata.normalize("NFKC", m.group(0)), s)
 
 
 def _norm(s: str) -> str:
@@ -128,6 +163,8 @@ class PromoCode:
     link: Optional[str]
     score: int
     context: str
+    detail: Optional[str] = None   # « sur ta première commande », « dès 50€ d'achat »
+    expires: Optional[str] = None  # AAAA-MM-JJ
     reasons: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict:
@@ -136,7 +173,7 @@ class PromoCode:
 
 _WORD = r"[^\W_][\w'’&.+-]*"
 _HEAD_RE = re.compile(rf"^[^\w]*({_WORD}(?:\s+{_WORD}){{0,3}}?)\s*(?=[:(|=–—➜→]|[-–]?\s?\d{{1,3}}\s?[%€$]|\s-\s|\s(?:avec|with|code)\b|\s{{2}})", re.I)
-GENERIC = set("astuce aucun aucune campagne concernant questions question start sacs choose full lumiere machine chargeur refrigerateur robot ambassadeur ancien "
+GENERIC = set("produkten produkte rabatten aktionen artikeln warenkorb schatze vorschlagen angebote gesamtbetrag anleitung verwendung hasło haslo handleiding atencao chile argentina colombia peru sasu eurl gouv collabs referral portable trading soft disclosure pix ml mais natal dezembro novembro junho julho maio funcionando exclusivo promocode promocodes invitation chat suisse schweiz deutschland osterreich espana mexico italia brasil portugal nederland polska usa uk rabattcode rabattcodes gutschein gutscheine werbung anzeige descuento descuentos codigo cupon cupom sconto codice korting kortingscode rabat kod reklama tienda loja negozio sklep winkel partner partners sponsors supplements merch gear camera setup kamera ausrustung musik musica muzyka astuce aucun aucune campagne concernant questions question start sacs choose full lumiere machine chargeur refrigerateur robot ambassadeur ancien "
               "wordpress roblox claude chatgpt beaucoup attention important rappel note nb ps produit produits article articles "
               "internet france paris europe cameroun canada belgique black friday noel christmas lien liens link links site sites code codes promo reduction "
               "shop boutique partenaire partenaires sponsor offre offres bon plan bons plans mes mon ma vos votre profitez profite jusqu le la les un une "
@@ -148,7 +185,11 @@ GENERIC = set("astuce aucun aucune campagne concernant questions question start 
               "et ou de du des en ou puis option etape step best top gros grosse super ce cette voici mode vetements beaute makeup maquillage".split())
 
 
+_LEAD_RE = re.compile(r"(?i)^(?:discover|get|try|shop|visit|check\s+out|download|buy|d[ée]couvrez?|essayez|nutze|entdecke|teste|prueba|descubre|prova|scopri|conhe[çc]a|compre|bestel|zam[óo]w|sprawd[źz])\s+(?=[A-Z0-9])")
+
+
 def clean_name(name: str) -> str:
+    name = _LEAD_RE.sub("", name.strip())
     name = re.sub(r"[^A-Za-z0-9À-ɏ\s'’&.+:!-]", "", name).strip(" .:-–'’!+_")
     return re.sub(r"\s+", " ", name)
 
@@ -164,6 +205,10 @@ def _brand_from_head(line: str) -> Optional[str]:
         return None
     if not words or len(_norm(name)) < 3 or not (name[0].isupper() or name[0].isdigit()) or name[0].isdigit() and len(words) > 1:
         return None
+    if not re.search(r"[^\W\d_]", name):  # « 25 »
+        return None
+    if len(words) == 1 and words[0] in COMMON:  # « Invitation : », « Chat : » : un mot, pas une marque
+        return None
     if any(w in GENERIC or w in STOPWORDS for w in words) or _norm(name).isdigit() or len(name) > 32:
         return None
     if name.isupper() and len(name) > 5:
@@ -171,16 +216,28 @@ def _brand_from_head(line: str) -> Optional[str]:
     return name
 
 
+def split_words(label: str) -> list[str]:
+    """« simplyseattle » -> simply + seattle, seulement si tout le nom est fait de mots connus."""
+    if label in COMMON or len(label) < 8:
+        return [label]
+    for size in range(len(label) - 4, 3, -1):
+        if label[:size] in COMMON and label[size:] in COMMON:
+            return [label[:size], label[size:]]
+    return [label]
+
+
 class BrandBook:
     def __init__(self, path: Path = BRANDS_FILE):
         data = json.loads(path.read_text(encoding="utf-8"))
         self.by_domain: dict[str, dict] = data["brands"]
         self.ignored = set(data.get("ignored_domains", []))
+        self.not_brands = {re.sub(r"[^a-z0-9]", "", w.lower()) for w in data.get("not_brands", [])}
         self.aliases: list[tuple[re.Pattern, str]] = []
         for domain, info in self.by_domain.items():
             for alias in info.get("aliases", []):
                 pat = re.compile(r"(?i)(?<![\w])" + re.escape(alias) + r"(?![\w])")
                 self.aliases.append((pat, domain))
+        self.names = {_norm(a) for info in self.by_domain.values() for a in [info["name"], *info.get("aliases", [])]}
         # Alias les plus longs d'abord ("holy energy" avant "holy").
         self.aliases.sort(key=lambda x: -len(x[0].pattern))
 
@@ -221,7 +278,7 @@ class BrandBook:
         label = parts[-2] if len(parts) >= 2 else parts[0]
         if len(parts) >= 3 and parts[-2] in {"co", "com"}:  # xxx.co.uk
             label = parts[-3]
-        name = " ".join(w.capitalize() for w in re.split(r"[-_]", label) if w)
+        name = " ".join(w.capitalize() for part in re.split(r"[-_]", label) if part for w in split_words(part))
         registrable = ".".join(parts[-2:])
         return Brand(name, registrable, "Autre")
 
@@ -256,7 +313,7 @@ def find_discounts(text: str) -> list[tuple[int, int, str]]:
             g = m.groupdict()
             n = int(g["n"]) if g.get("n") else 0
             unit = g.get("u") or ""
-            unit = "€" if unit.lower().startswith(("€", "euro")) else unit
+            unit = "€" if unit.lower().startswith(("€", "euro")) else {"zl": "zł", "r$": "R$"}.get(unit.lower(), unit)
             if kind == "pct":
                 if not 1 <= n <= 95 or NOT_DISCOUNT_RE.search(text[m.end():]):
                     continue
@@ -284,7 +341,7 @@ def find_discount(text: str) -> Optional[str]:
 
 # Ce qui relie un code à la réduction qui le suit : « CODE pour -10% », « CODE : -10% », « CODE (-10%) ».
 _LINK_AFTER_RE = re.compile(
-    r"(?i)^[\s\"'»”’*`)\]]*(?:pour|for|to\s+get|=|:|->|→|➜|➡️?|\(|\||[-–—]|,)?\s*(?:avoir|obtenir|b[ée]n[ée]ficier\s+de|profiter\s+de|an?|get|save|une?|les?|vos|tes)?\s*(?:extra\s+)?$"
+    r"(?i)^[\s\"'»”’*`)\]]*(?:pour|for|to\s+get|f[üu]r|para|por|per|voor|na|spart\s+ihr|sparst\s+du|=|:|->|→|➜|➡️?|\(|\||[-–—]|,)?\s*(?:avoir|obtenir|obtener|avere|ter|b[ée]n[ée]ficier\s+de|profiter\s+de|an?|get|save|une?|les?|vos|tes|einen?|un|uno|il|lo|el|o|a)?\s*(?:extra\s+)?$"
 )
 
 
@@ -315,10 +372,87 @@ def discount_near(line: str, start: int, end: int) -> Optional[str]:
     return joined(after) if after else None
 
 
+# ---------------------------------------------------------------- conditions et date de fin
+
+_DETAIL_RE = re.compile(
+    r"(?i)^[\s\"'»”*)]*(?:de\s+(?:r[ée]duc\w*|remise|descuento|desconto)|r[ée]duc\w*|rabatt|di\s+sconto|korting|zni[żz]ki|rabatu|off|discount|offerte?s?|gratis)?[\s*]*"
+    r"(?P<d>(?:suppl[ée]mentaires?\s+)?(?:sur|d[èe]s|[àa]\s+partir\s+d|pour\s+(?:toute?|ta|ton|votre|une?|les?)|on|your|the\s+entire|when|orders?|auf|f[üu]r\s+(?:deine|eure|alle)|ab|en\s+(?:tu|toda|todo|tus|la|el)|sobre|sul(?:la|l)?|su|na|no|em|op|bij|od|przy)\b[^.;:!?|()\n👉➡→⬇🔗]{4,90})"
+)
+_DETAIL_STOP_RE = re.compile(
+    r"(?i)\s*(?:[,–—-]\s|\+|\b(?:avec|gr[âa]ce|en\s+utilisant|en\s+cliquant|via|ici|here|with|using|by\s+using|when\s+you\s+use|if\s+you|use|mit|[üu]ber|con\s+(?:el|mi|il)|usando|utilizando|com\s+o|met|z\s+(?:moim\s+)?kodem|jusqu|valable|until|and|et\s+(?:de|la|une?|les)|und|y|e|en)\b|https?:|www\.|\bcode\b).*$"
+)
+_DETAIL_KEY_RE = re.compile(
+    r"(?i)\b(?:site|sites?wide|boutique|commandes?|achats?|panier|abonnements?|premi[èe]re?s?|tout|toute|tous|toutes|produits?|articles?|collection|formules?|plans?|orders?|purchases?|"
+    r"subscriptions?|first|everything|entire|store|membership|month|bestellung\w*|einkauf\w*|sortiment|alles?|gesamte\w*|shop|pedidos?|compras?|todos?|todas?|tienda|web|ordin[ei]|acquist[oi]|"
+    r"tutt[oi]|loja|bestelling|zakupy|zam[óo]wieni\w*|asortyment|wszystko|ca[łl]\w*)\b|\d\s?(?:€|\$|£|z[łl])"
+)
+
+
+def find_detail(line: str, code_at: int) -> Optional[str]:
+    """La condition écrite juste après la réduction : « sur tout le site », « dès 50€ d'achat »."""
+    found = sorted(find_discounts(line), key=lambda d: abs(d[0] - code_at))
+    for _, end, _ in found[:2]:
+        m = _DETAIL_RE.match(line[end:])
+        if not m:
+            continue
+        text = re.sub(r"(?i)\s*(?:\b(?:at|on|in|chez|bei|su|en|na|bij)\s+)?https?\b.*$", "", URL_RE.sub("", m.group("d")))
+        first, rest = text.split(" ", 1) if " " in text else (text, "")
+        text = (first + " " + _DETAIL_STOP_RE.sub("", rest)).strip(" *_\"'«»“”,-–—&/")
+        text = re.sub(r"\s+", " ", re.sub(r"[^\w\s'’€$£%&/.,+-]", "", text)).strip()
+        if 8 <= len(text) <= 70 and _DETAIL_KEY_RE.search(text):
+            return text
+    return None
+
+
+_MONTHS_BY_NAME = {name: i + 1 for i, names in enumerate((
+    "janvier january januar enero gennaio janeiro januari stycznia jan janv", "février fevrier february februar febrero febbraio fevereiro februari lutego feb fév",
+    "mars march märz marz marzo março marco maart marca mar", "avril april abril aprile kwietnia avr apr", "mai may mayo maggio maio mei maja",
+    "juin june juni junio giugno junho czerwca jun", "juillet july juli julio luglio julho lipca jul juil", "août aout august agosto augustus sierpnia aug",
+    "septembre september septiembre settembre setembro września wrzesnia sep sept", "octobre october oktober octubre ottobre outubro października pazdziernika oct okt",
+    "novembre november noviembre novembro listopada nov", "décembre decembre december dezember diciembre dicembre dezembro grudnia dec déc dez")) for name in names.split()}
+_UNTIL = (r"(?:jusqu.?\s?au|valable\s+(?:jusqu.?\s?)?au|expire\s+le|avant\s+le|(?:valid\s+)?(?:until|through|thru)|ends?(?:\s+on)?|expires?(?:\s+on)?|bis(?:\s+zum)?|hasta(?:\s+el)?|v[áa]lido\s+(?:hasta|at[ée])"
+          r"|fino\s+al|entro\s+il|at[ée](?:\s+o\s+dia)?|t/m|tot(?:\s+en\s+met)?|(?:wa[żz]n[ye]\s+)?do)")
+_EXPIRY_RE = re.compile(
+    rf"(?i)(?<!\w){_UNTIL}\s+(?:le\s+)?(?:[^\W\d_]{{4,10}}\s+)?(?:(?P<d>\d{{1,2}})(?:er|st|nd|rd|th|º|\.)?(?:(?P<sep>[/.-])(?P<m>\d{{1,2}})(?:(?P=sep)(?P<y>\d{{4}}|\d{{2}}))?(?!\d)|\s+(?:de\s+)?(?P<mn>[^\W\d_]{{3,12}})\.?(?:\s+(?:de\s+)?(?P<y2>20\d\d))?)"
+    rf"|(?P<mn2>[^\W\d_]{{3,12}})\.?\s+(?P<d2>\d{{1,2}})(?:st|nd|rd|th)?(?!\d)(?:,?\s+(?P<y3>20\d\d))?)"
+)
+
+
+def find_expiry(text: str, published: str, lang: str = "") -> Optional[str]:
+    """Date de fin annoncée (« jusqu'au 31/12/2026 », « bis zum 5. Januar ») ou None."""
+    try:
+        start = date.fromisoformat(published[:10])
+    except ValueError:
+        return None
+    for m in _EXPIRY_RE.finditer(text):
+        g = m.groupdict()
+        day = int(g["d"] or g["d2"])
+        if g["m"]:
+            month = int(g["m"])
+            if lang == "en" and day <= 12 and month != day:
+                if month <= 12:
+                    continue  # 05/06 : 5 juin ou 6 mai ? On ne devine pas.
+                day, month = month, day
+        else:
+            month = _MONTHS_BY_NAME.get((g["mn"] or g["mn2"]).lower(), 0)
+        year = g["y"] or g["y2"] or g["y3"]
+        try:
+            if year:
+                end = date(int(year) + (2000 if len(year) == 2 else 0), month, day)
+            else:
+                end = date(start.year, month, day)
+                end = end if end >= start else date(start.year + 1, month, day)
+        except ValueError:
+            continue
+        if 0 <= (end - start).days <= (500 if year else 120):
+            return end.isoformat()
+    return None
+
+
 def _brand_from_words(line: str) -> Optional[Brand]:
     """« chez Holy », « sur Raid », « sponsorisé par Squarespace »..."""
     m = re.search(
-        r"(?:chez|sur|on|at|avec|by|from|par|merci\s+[àa]|thanks\s+to|sponsoris[ée]e?\s+par|sponsored\s+by|partenaire\s*:?|d[ée]couvr\w*(?:\s+l'offre)?(?:\s+de)?|offre\s+de)(?:\s+|\s+d'|\s+l')"
+        r"(?:chez|sur|on|at|avec|by|from|par|bei|bij|presso|su|na|da|no|en|w|merci\s+[àa]|thanks\s+to|sponsoris[ée]e?\s+par|sponsored\s+by|partenaire\s*:?|d[ée]couvr\w*(?:\s+l'offre)?(?:\s+de)?|offre\s+de)(?:\s+|\s+d'|\s+l')"
         r"([A-Z][\w'&.-]{1,30}(?:\s+[A-Z][\w'&-]{1,30}){0,2})",
         line,
     )
@@ -326,7 +460,7 @@ def _brand_from_words(line: str) -> Optional[Brand]:
         return None
     name = m.group(1).strip(" .,'")
     name = clean_name(name)
-    if any(_strip_accents(w.lower()) in STOPWORDS | GENERIC for w in name.split()) or len(_norm(name)) < 3 or "." in name:
+    if any(_strip_accents(w.lower()) in STOPWORDS | GENERIC for w in name.split()) or len(_norm(name)) < 3 or "." in name or _norm(name) in COMMON:
         return None
     return Brand(name, None, "Autre")
 
@@ -338,6 +472,8 @@ def _score_token(tok: str, *, position: int, quoted: bool, line: str, channel_no
         return -99, ["mot courant"]
     if tok.isdigit():
         return -99, ["que des chiffres"]
+    if re.fullmatch(r"(?i)\d+[-_]?(?:years?|months?|days?|weeks?|hours?|jahre?|monate?|tage?|jours?|mois|d[íi]as?|mes(?:es|i)?|anni|anos|off|er|pack|in-1)", tok):
+        return -99, ["durée"]
     if re.fullmatch(r"\d{1,2}[:h]\d{2}", tok) or re.fullmatch(r"\d+(?:%|€)", tok):
         return -99, ["horaire/prix"]
     if re.fullmatch(r"(?i)\d+(?:er|e|[èe]re|[èe]me|nde?|st|th|h|j|go|gb|ans?|mois|x)", tok):
@@ -478,7 +614,8 @@ def _find_brand(ctxs: list[str], bb: "BrandBook", resolve_url, channel_norm: str
 
 
 TITLE_BRAND_RE = re.compile(
-    r"(?i)(?:code\s+promo|promo\s*code|coupon\s+code|code\s+de\s+r[ée]duction|coupon|discount\s+code)\s+"
+    r"(?i)(?:code\s+promo|promo\s*code|coupon\s+code|code\s+de\s+r[ée]duction|coupon|discount\s+code|rabattcode|gutscheincode|gutschein"
+    r"|c[óo]digo\s+(?:de\s+)?(?:descuento|promocional|desconto)|cup[óo]n|cupom(?:\s+de\s+desconto)?|codice\s+(?:sconto|promo)|kortingscode|kod\s+(?:rabatowy|promocyjny))\s+"
     r"(?-i:((?:[A-Z0-9]|[a-z]{1,3}[A-Z])[\w.+&'-]*(?:\s+(?!Code|Promo|Coupon)[A-Z][\w.+&'-]*){0,2}))"
 )
 
@@ -499,7 +636,9 @@ def brand_from_title(title: str) -> Optional[Brand]:
         return None
     name = re.split(r"\s*[(:|\-–—]\s*", m.group(1))[0].strip(" .")
     words = [_strip_accents(w.lower()) for w in name.split()]
-    if any(w in TITLE_NOISE for w in words):
+    if any(w in TITLE_NOISE for w in words) or all(w in GENERIC or w in STOPWORDS or w in COMMON for w in words):
+        return known
+    if not re.search(r"[^\W\d_]{2}", name):  # « cupom 35% »
         return known
     if known and _norm(known.name).startswith(_norm(name)[:4]):
         return known
@@ -535,17 +674,24 @@ def category_patterns():
     return _CAT_PATTERNS
 
 
-FR_WORDS = set("le la les des est et pour avec dans sur vous je une mon ma mes votre vos ce cette pas qui que du au nous plus tout sont ici chez lien vidéo abonne".split())
-EN_WORDS = set("the and for with you your this that is are my our of to in on from get here use link follow all more will have be it at".split())
+LANG_WORDS = {lang: frozenset(words.split()) for lang, words in {
+    "fr": "le la les des est et pour avec dans sur vous je une mon ma mes votre vos ce cette pas qui que du au nous plus tout sont ici chez lien vidéo abonne",
+    "en": "the and for with you your this that is are my our of to in on from get here use link follow all more will have be it at",
+    "de": "der die das und ist mit für auf euch ihr ich nicht ein eine einen den dem im zum zur auch hier mein meine wir von bei oder werden sind mehr",
+    "es": "el la los las y es con para en por que una un mi tu del al más este esta aquí se lo su nos como todo gracias código",
+    "it": "il la gli di e è con per che una un mio del della nel sul questo questa qui sono più come non anche le da si video codice",
+    "pt": "o a os as e é com para em por que uma um meu seu do da no na mais este esta aqui se não como você nos dos das cupom vídeo",
+    "nl": "de het een en is met voor op van je ik niet mijn jullie ook hier deze naar bij wij zijn dit dat meer te aan jouw",
+    "pl": "i w z na do jest się to nie że jak dla od po za moje moim oraz tutaj mnie ale czy tego film kanał kodem przy",
+}.items()}
 
 
 def detect_lang(text: str) -> str:
-    """« fr », « en » ou « xx » d'après les petits mots les plus fréquents."""
+    """« fr », « en », « de »... d'après les petits mots les plus fréquents, « xx » si on ne sait pas."""
     words = re.findall(r"[^\W\d_]+", URL_RE.sub(" ", text).lower())
-    fr, en = sum(w in FR_WORDS for w in words), sum(w in EN_WORDS for w in words)
-    if fr + en < 3 or (fr + en) < len(words) * 0.06:
-        return "xx"
-    return "fr" if fr >= en else "en"
+    scores = {lang: sum(w in known for w in words) for lang, known in LANG_WORDS.items()}
+    best = max(scores, key=scores.get)
+    return best if scores[best] >= max(3, len(words) * 0.06) else "xx"
 
 
 def _has_code(line: str) -> bool:
@@ -615,6 +761,21 @@ def _candidates(lines: list[str], i: int) -> list[_Candidate]:
     masked = [URL_RE.sub(lambda m: " " * len(m.group(0)), lines[j]) if j < len(lines) else "" for j in (i, i + 1)]
     out: list[_Candidate] = []
 
+    def shouting(line: str) -> bool:  # ligne tout en majuscules : elles ne signalent plus un code
+        letters = [c for c in URL_RE.sub(" ", line) if c.isalpha()]
+        return len(letters) > 12 and sum(c.isupper() for c in letters) > .8 * len(letters)
+
+    def is_word(tok: str, src: str, quoted: bool, gap: str, trigger: str) -> bool:
+        """Mot ordinaire (« tutoriel », « PARTENARIATS » dans un titre en majuscules), pas un code.
+
+        « avec le code CITRON » reste un code : en majuscules et collé au déclencheur.
+        """
+        if quoted or tok.lower() not in COMMON:
+            return False
+        if not tok.isupper() or shouting(src.replace(tok, "", 1)) or re.search(r"\w", gap):
+            return True
+        return trigger.isupper() and not gap.strip()  # « CÓDIGO IMPORTANTE »
+
     def is_stop(tok: str) -> bool:
         low = _strip_accents(tok.lower())
         return low in STOPWORDS and not (tok.isupper() and len(tok) > 3 and low in {"noel", "bonus", "gift", "special", "profite"})
@@ -646,6 +807,11 @@ def _candidates(lines: list[str], i: int) -> list[_Candidate]:
             in_url = bool(before and before in "/.@#") or rest[:1] in ("/", "@") or bool(re.match(r"\.[a-zA-Z]{2,}", rest))
             cand = _Candidate(tok, pos, quoted, in_url, src, base + tm.start(), base + tm.start() + len(tok))
             if is_stop(tok):
+                continue
+            same_line = src is lines[i]
+            alone = not same_line and tok.isupper() and tok == src.strip(" *\"'")
+            if not alone and is_word(tok, src, quoted, tail[:tm.start()] if same_line else "", m.group(0)):
+                pos += 1
                 continue
             out.append(cand)
             pos += 1
@@ -680,6 +846,7 @@ def extract_codes(
     resolve_url: Optional[Callable[[str], str]] = None,
     title: str = "",
     blocked: Optional[re.Pattern] = None,
+    published: str = "",
 ) -> list[PromoCode]:
     """Codes promo d'une description. `blocked` écarte des thèmes entiers (paris, casino...)."""
     if not description or (blocked and blocked.search(title)):
@@ -687,8 +854,10 @@ def extract_codes(
     title_brand = brand_from_title(title)
     bb = brandbook()
     channel_norm = _norm(channel)
+    description = plain_letters(description)
     lines = [l.strip() for l in description.replace("\r", "").split("\n")]
     found: dict[tuple[str, str], PromoCode] = {}
+    lang = detect_lang(title + " " + description)
 
     for i, line in enumerate(lines):
         if not line or NOISE_LINE_RE.search(line):
@@ -727,6 +896,9 @@ def extract_codes(
                 brand = Brand(c.brand)
             tok_norm = _norm(c.token)
             names = [b.name for b in (title_brand, brand) if b]
+            if (tok_norm in bb.names and not c.quoted) or (brand and tok_norm.isalpha() and tok_norm == _norm(brand.name)
+                                                           and (brand.domain or title_brand)):
+                continue  # « code promo NordVPN » : une marque, pas un code
             if any(tok_norm in (_norm(n), _norm(n.split()[0])) for n in names):
                 if brand and brand.domain and brand.domain in bb.by_domain or title_brand:
                     score -= 6  # « code promo NordVPN » : c'est la marque, pas le code
@@ -772,6 +944,8 @@ def extract_codes(
                     link=link,
                     score=score,
                     context=line[:200],
+                    detail=next((d for d in (find_detail(c.line, c.start), *(find_detail(x, 0) for x in ctxs[:2])) if d), None),
+                    expires=find_expiry(" \n ".join([c.line, *ctxs[:2]]), published, lang) if published else None,
                     reasons=reasons,
                 )
     return sorted(found.values(), key=lambda p: -p.score)

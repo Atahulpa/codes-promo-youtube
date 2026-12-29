@@ -5,24 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Codes promo des youtubeurs</title>
   <meta name="description" content="Tous les codes promo que les youtubeurs donnent dans leurs vidéos, réunis au même endroit et mis à jour chaque jour. Cherche une marque, copie le code.">
-  <link rel="canonical" href="https://atahulpa.github.io/codes-promo-youtube/">
+  <!--tete--><link rel="canonical" href="https://atahulpa.github.io/codes-promo-youtube/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Codes promo des youtubeurs">
   <meta property="og:description" content="Cherche une marque, copie le code. Mis à jour chaque jour.">
   <meta property="og:url" content="https://atahulpa.github.io/codes-promo-youtube/">
+  <!--/tete-->
   <meta name="theme-color" content="#ffd21f" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1b1524" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
-  <link rel="stylesheet" href="style.css?v=2">
-  <link rel="preload" href="data/codes.json" as="fetch" crossorigin>
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="preload" href="data/index.json" as="fetch" crossorigin>
+  <!-- Adresse du petit serveur qui compte les recherches (dossier serveur/). Vide = rien n'est envoyé. -->
+  <meta name="serveur" content="">
 </head>
 <body>
   <a class="skip" href="#codes">Aller aux codes</a>
 
-  <header class="hero">
+  <header id="hero" class="hero">
     <nav class="nav" aria-label="Navigation">
       <a class="logo" href="./">
         <svg viewBox="0 0 40 28" width="40" height="28" aria-hidden="true"><path class="tk" d="M4 0h32a4 4 0 0 1 4 4v6a4 4 0 0 0 0 8v6a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-6a4 4 0 0 0 0-8V4a4 4 0 0 1 4-4z"/><path class="pl" d="M16 8l10 6-10 6z"/></svg>
@@ -35,13 +38,16 @@
 
     <div class="hero-in">
       <div class="pitch">
-        <h1>Tu vas acheter&nbsp;? Un youtubeur a peut-être un code.</h1>
+        <div id="face" class="face" hidden></div>
+        <p id="counter" class="counter"><span class="digits" aria-hidden="true"></span> <span class="what">codes promo suivis</span></p>
+        <h1 id="title">Tu vas acheter&nbsp;? Un youtubeur a peut-être un code.</h1>
         <p id="stats">On lit les descriptions des vidéos YouTube et on range tous les codes promo ici.</p>
         <form id="form" class="search" role="search">
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zm5-1.5L21 21"/></svg>
           <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Une marque, un produit, un youtubeur" aria-label="Rechercher une marque, un produit ou un youtubeur">
           <button type="submit">Chercher</button>
         </form>
+        <label class="country"><span>Youtubeurs de</span> <select id="country" aria-label="Pays des youtubeurs"><option value="FR">France</option></select></label>
         <div id="popular" class="popular" aria-label="Marques populaires"></div>
       </div>
       <div id="fan" class="fan" aria-label="Codes à la une"></div>
@@ -56,17 +62,18 @@
         <button id="clear" class="clear" type="button" hidden>Tout effacer</button>
         <span class="grow"></span>
         <button id="favs" class="toggle" type="button" aria-pressed="false">Mes codes gardés</button>
-        <label class="toggle"><input id="english" type="checkbox"> Vidéos en anglais</label>
         <label class="sort"><span>Trier par</span>
           <select id="sort">
             <option value="best">Meilleurs</option>
             <option value="recent">Plus récents</option>
+            <option value="copied" hidden>Plus copiés</option>
             <option value="discount">Plus grosse réduction</option>
             <option value="az">Marque A–Z</option>
           </select>
         </label>
       </div>
       <div id="results" class="grid"></div>
+      <p id="elsewhere" class="elsewhere" hidden></p>
       <button id="more" class="more" type="button" hidden>Voir plus de marques</button>
       <noscript>Active JavaScript pour chercher dans les codes promo.</noscript>
     </section>
@@ -74,21 +81,24 @@
     <section id="youtubeurs" class="band people">
       <h2>Les youtubeurs qui donnent le plus de codes</h2>
       <div id="people" class="people-list"></div>
+      <button id="all-people" class="clear" type="button" hidden></button>
     </section>
 
     <section id="marques" class="band">
       <h2>Toutes les marques</h2>
+      <div id="letters" class="letters" role="group" aria-label="Aller à une lettre"></div>
       <div id="brands" class="brands"></div>
     </section>
 
     <section id="comment" class="band how">
       <h2>Comment ça marche</h2>
       <ol>
-        <li><strong>On lit YouTube chaque matin.</strong> Un robot parcourt les dernières vidéos de centaines de chaînes francophones et cherche celles qui parlent de codes promo.</li>
-        <li><strong>On repère les vrais codes.</strong> Un algorithme trouve le code, la marque et la réduction dans la description. Les codes de jeux et les sites de paris sont écartés.</li>
+        <li><strong>On lit YouTube chaque matin.</strong> Un robot parcourt les dernières vidéos de milliers de chaînes, dans 8 langues, et garde les youtubeurs suivis ou ceux qui donnent beaucoup de codes.</li>
+        <li><strong>On repère les vrais codes.</strong> Un algorithme trouve le code, la marque, la réduction et la date de fin dans la description. Les sites de paris et les faux codes sont écartés.</li>
         <li><strong>Tu copies, tu payes moins.</strong> Colle le code dans le panier de la marque. Il a été publié par le youtubeur, pas par nous.</li>
       </ol>
-      <p class="note">Un code peut avoir expiré ou être réservé aux nouveaux clients : fie-toi à la date de la vidéo et vérifie le prix avant de payer. Certains liens sont ceux du youtubeur, qui peut toucher une commission. Nous n'en touchons aucune. Un code disparaît du site quand il n'a plus été vu depuis 6 mois.</p>
+      <p class="note">Un code peut avoir expiré ou être réservé aux nouveaux clients : fie-toi à la date de la vidéo et vérifie le prix avant de payer. Certains liens sont ceux du youtubeur, qui peut toucher une commission. Nous n'en touchons aucune. Un code disparaît du site à sa date de fin, ou quand il n'a plus été vu depuis 6 mois.</p>
+      <p id="privacy" class="note" hidden>Les mots cherchés ici sont comptés pour savoir quelles marques et quels youtubeurs ajouter. On garde le mot, le pays choisi et le jour, jamais ton nom ni ton adresse IP. Si ton navigateur demande à ne pas être suivi, rien n'est envoyé.</p>
     </section>
   </main>
 
@@ -98,6 +108,6 @@
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

@@ -1,0 +1,109 @@
+"""Une vraie page par marque et par youtubeur (pour les moteurs de recherche et les liens partagés).
+
+python -m collector.pages : à lancer après la collecte, juste avant de publier. Ces pages ne sont pas gardées dans git.
+Elles reprennent site/index.html : app.js s'y branche ensuite et les rend interactives.
+"""
+from __future__ import annotations
+
+import json
+import re
+import shutil
+from collections import defaultdict
+from datetime import date
+from html import escape
+
+from .__main__ import CONFIG, ROOT, load
+from .export import slug
+
+SITE = ROOT / "site"
+MONTHS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
+
+
+def discount(c: dict) -> str:
+    return re.sub(r"(\d)\s?(?=[%€])", "\\1\u00a0", re.sub(r"-(?=\d)", "−", c.get("discount") or ""))
+
+
+def strength(c: dict) -> tuple:
+    """Pour choisir la réduction du titre : un pourcentage net d'abord, le plus grand."""
+    d = c["discount"]
+    m = re.fullmatch(r"-(\d+)\s?(%|€)", d)
+    return (bool(m), "FR" in c["countries"], int(m.group(1)) if m else 0)
+
+
+def row(c: dict, with_brand: bool) -> str:
+    who = ", ".join(dict.fromkeys(s["c"] for s in c["sources"]))
+    parts = [escape(c["brand"]) if with_brand else "", escape(discount(c)), escape(c.get("detail") or ""), f"donné par {escape(who)}"]
+    return f'<li><strong>{escape(c["code"])}</strong> : {", ".join(p for p in parts if p)}</li>'
+
+
+def page(template: str, base: str, url: str, title: str, text: str, heading: str, body: str) -> str:
+    head = (f'<link rel="canonical" href="{escape(url)}">\n  <meta property="og:type" content="website">\n  <meta property="og:locale" content="fr_FR">\n'
+            f'  <meta property="og:title" content="{escape(title)}">\n  <meta property="og:description" content="{escape(text)}">\n'
+            f'  <meta property="og:url" content="{escape(url)}">\n')
+    out = re.sub(r"<!--tete-->.*?<!--/tete-->\n", lambda _: head, template, flags=re.S)
+    out = re.sub(r"<title>.*?</title>", lambda _: f"<title>{escape(title)}</title>", out)
+    out = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + escape(text), out)
+    out = out.replace('<html lang="fr">', f'<html lang="fr" data-base="{base}">')
+    out = re.sub(r'(href|src)="(style\.css|app\.js|favicon\.svg|data/index\.json)', rf'\1="{base}\2', out).replace('href="./"', f'href="{base}"')
+    out = re.sub(r'(<h1 id="title">).*?(</h1>)', lambda m: m.group(1) + heading + m.group(2), out)
+    out = out.replace('<header id="hero" class="hero">', '<header id="hero" class="hero mini">')
+    return out.replace('<div id="results" class="grid"></div>', f'<div id="results" class="grid"><ul class="plain">{body}</ul></div>')
+
+
+def main() -> None:
+    cfg = load(CONFIG, {})
+    home = cfg["site_url"].rstrip("/") + "/"
+    template = (SITE / "index.html").read_text(encoding="utf-8")
+    codes = {c["id"]: c for lang in cfg["markets"] for c in json.loads((SITE / "data" / f"codes-{lang}.json").read_text(encoding="utf-8"))["codes"]}
+    brands, people, cats = defaultdict(list), defaultdict(list), defaultdict(list)
+    newest = sorted(codes.values(), key=lambda c: c["last_seen"], reverse=True)
+    for c in sorted(newest, key=lambda c: "FR" not in c["countries"]):  # les codes français d'abord
+        brands[c["brand"]].append(c)
+        cats[c["category"]].append(c)
+        for name in dict.fromkeys(s["c"] for s in c["sources"]):
+            people[name].append(c)
+
+    today = date.today()
+    month = f"{MONTHS[today.month - 1]} {today.year}"
+    urls = [home]
+    for folder, groups in (("marque", brands), ("youtubeur", people), ("categorie", cats)):
+        shutil.rmtree(SITE / folder, ignore_errors=True)
+        done = set()
+        for name, items in groups.items():
+            s = slug(name)
+            if not s or s in done:
+                continue
+            done.add(s)
+            url = f"{home}{folder}/{s}/"
+            n = f'{len(items)} code{"s" if len(items) > 1 else ""}'
+            if folder == "marque":
+                best = max((c for c in items if c.get("discount")), key=strength, default={})
+                best = discount(best)
+                title = f"Code promo {name}{' : ' + best if best else ''} ({month})"
+                text = f"{n} {name} donné{'s' if len(items) > 1 else ''} par des youtubeurs, relevé{'s' if len(items) > 1 else ''} dans leurs vidéos. Copie le code et vérifie le prix dans ton panier."
+                heading = f"Code promo <mark>{escape(name)}</mark>"
+            elif folder == "categorie":
+                shops = ", ".join(list(dict.fromkeys(c["brand"] for c in items))[:4])
+                title = f"Codes promo {name} : {shops} ({month})"
+                text = f"{n} donné{'s' if len(items) > 1 else ''} par des youtubeurs dans la catégorie {name} : {shops}..."
+                heading = f"Codes promo <mark>{escape(name)}</mark>"
+            else:
+                shops = ", ".join(list(dict.fromkeys(c["brand"] for c in items))[:4])
+                title = f"Codes promo de {name} : {shops} ({month})"
+                text = f"{n} donné{'s' if len(items) > 1 else ''} par {name} dans ses vidéos YouTube : {shops}."
+                heading = f"Les codes promo de <mark>{escape(name)}</mark>"
+            body = "".join(row(c, folder != "marque") for c in items[:60])
+            path = SITE / folder / s / "index.html"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(page(template, "../../", url, title, text, heading, body), encoding="utf-8")
+            urls.append(url)
+    root = "/" + home.split("/", 3)[3]
+    lost = page(template, root, home, "Codes promo des youtubeurs", "Tous les codes promo que les youtubeurs donnent dans leurs vidéos.", "Codes promo des youtubeurs", "")
+    (SITE / "404.html").write_text(lost.replace("<head>", '<head>\n  <meta name="robots" content="noindex">', 1), encoding="utf-8")
+    lines = "".join(f"<url><loc>{escape(u)}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
+    (SITE / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{lines}</urlset>\n', encoding="utf-8")
+    print(f"{len(urls) - 1} pages écrites")
+
+
+if __name__ == "__main__":
+    main()

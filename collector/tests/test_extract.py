@@ -1,7 +1,7 @@
 """Descriptions types (FR/EN) -> codes attendus. Lancer : pytest collector/tests"""
 import pytest
 
-from collector.extract import detect_lang, extract_codes, find_discount
+from collector.extract import find_expiry, detect_lang, extract_codes, find_discount
 
 
 def codes(desc, channel=""):
@@ -185,3 +185,69 @@ def test_affiliate_platform_is_not_the_brand():
     got = codes("♡ jusqu’à -85€ sur hellofresh avec le code DESSERT-HFX468 : https://www.filify.co/SHrgN")
     assert got["DESSERT-HFX468"].brand == "HelloFresh"
     assert got["DESSERT-HFX468"].discount == "Jusqu'à -85€"
+
+
+@pytest.mark.parametrize("text, code, brand, discount", [
+    ("Mit meinem Code SIEGISMUND kriegt ihr 10% Rabatt bei Holy", "SIEGISMUND", "Holy", "-10%"),
+    ("Usa mi código de descuento MAYA15 en Prozis: 15% de descuento", "MAYA15", "Prozis", "-15%"),
+    ("Codice sconto Holafly VIAGGIA5 : 5% di sconto", "VIAGGIA5", "Holafly", "-5%"),
+    ("Use o cupom JOYBOY na Growth: https://www.gsuplementos.com.br", "JOYBOY", "Growth Suplementos", None),
+    ("Met de code FLOOR20 krijg je 20% korting op https://3bears.nl", "FLOOR20", "3Bears", "-20%"),
+    ("Z kodem STALOWY 5% zniżki: https://sklep.kfd.pl", "STALOWY", "KFD", "-5%"),
+    ("Use code LEONI10 for 10% off at https://gymshark.com", "LEONI10", "Gymshark", "-10%"),
+])
+def test_other_languages(text, code, brand, discount):
+    got = codes(text)
+    assert (got[code].brand, got[code].discount) == (brand, discount)
+
+
+@pytest.mark.parametrize("text", [
+    "MES CODES PROMO PARTENARIATS NORDVPN EMMA HOLY",          # mot ordinaire dans un titre en majuscules
+    "Code promo tutoriel : https://www.hostinger.fr",
+    "🔑 CÓDIGO IMPORTANTE https://shein.com",
+    "Kod promocyjny Yesim https://yesim.app",                   # la marque n'est pas un code
+    "Escanea el código QR para Temu https://temu.com",
+])
+def test_ordinary_words_are_not_codes(text):
+    assert codes(text) == {}
+
+
+def test_uppercase_word_next_to_trigger_is_a_code():
+    assert "GARBAGE" in codes("Use code GARBAGE for $5 off https://auraframes.com")
+
+
+def test_fancy_letters_are_read():
+    assert "ILMONDO20" in codes("Usa il codice 𝗜𝗟𝗠𝗢𝗡𝗗𝗢𝟮𝟬 per il 20% di sconto https://www.nuvolazero.it")
+
+
+def test_glued_domain_is_split():
+    assert codes("Code HAWK15 : -15% https://www.healthyhome.com")["HAWK15"].brand == "Healthy Home"
+
+
+@pytest.mark.parametrize("text, detail", [
+    ("-20% sur tout le site avec le code LEO20 https://holy.com", "sur tout le site"),
+    ("10€ de réduction dès 50€ d'achat avec le code LEO10 https://holy.com", "dès 50€ d'achat"),
+    ("Code LEO10 : 10% off your first order https://holy.com", "your first order"),
+    ("Code LEO10 : -10% https://holy.com", None),
+])
+def test_detail(text, detail):
+    assert next(iter(codes(text).values())).detail == detail
+
+
+@pytest.mark.parametrize("text, lang, end", [
+    ("jusqu'au 31/12/2026", "fr", "2026-12-31"), ("valable jusqu'au 5 janvier", "fr", "2027-01-05"),
+    ("bis zum 31.12.26", "de", "2026-12-31"), ("until December 31st", "en", "2026-12-31"),
+    ("until 05/06/2027", "en", None), ("hasta el 6 de enero", "es", "2027-01-06"), ("jusqu'au 3 mars 2020", "fr", None),
+    ("jusqu'au bout", "fr", None),
+])
+def test_expiry(text, lang, end):
+    assert find_expiry(text, "2026-12-20", lang) == end
+
+
+@pytest.mark.parametrize("text, lang", [
+    ("Der Link ist in der Beschreibung und ihr spart mit dem Code", "de"), ("El enlace está en la descripción con mi código para ti", "es"),
+    ("Il link è nella descrizione con il codice per te", "it"), ("O link está na descrição com o cupom para você", "pt"),
+    ("De link staat in de beschrijving met een code voor jullie", "nl"), ("Link jest w opisie, z kodem macie zniżkę na zakupy", "pl"),
+])
+def test_eight_languages(text, lang):
+    assert detect_lang(text) == lang

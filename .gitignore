@@ -3,3 +3,15 @@ __pycache__/
 .pytest_cache/
 *.pyc
 .DS_Store
+
+# Fabriqués à la publication (python -m collector --export-only, puis python -m collector.pages)
+site/data/
+site/marque/
+site/youtubeur/
+site/categorie/
+site/404.html
+site/sitemap.xml
+
+# Clés du petit serveur, en local
+serveur/.dev.vars
+serveur/.wrangler/

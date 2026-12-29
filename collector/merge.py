@@ -1,4 +1,4 @@
-"""Fusion des nouveaux codes avec la base existante (site/data/codes.json)."""
+"""Fusion des nouveaux codes avec la base existante (data/codes.json)."""
 from __future__ import annotations
 
 import hashlib
@@ -8,13 +8,16 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 
 MAX_SOURCES = 5
-LATEST_FIELDS = ("discount", "link", "category", "brand", "brand_domain")
+LATEST_FIELDS = ("discount", "detail", "link", "category", "brand", "brand_domain")
+
+
+def _plain(name: str) -> str:
+    return re.sub(r"[^a-z0-9?]", "", unicodedata.normalize("NFKD", name.lower()))
 
 
 def _key(code: str, brand: str | None) -> str:
     """Un code est unique par marque (« MICODE » existe chez Hostinger et chez Ubigi)."""
-    plain = unicodedata.normalize("NFKD", (brand or "?").lower())
-    return re.sub(r"[^a-z0-9?]", "", plain) + "|" + code.upper()
+    return _plain(brand or "?") + "|" + code.upper()
 
 
 def _id(key: str) -> str:
@@ -51,6 +54,34 @@ def harmonize(codes: list[dict]) -> None:
             c["category"] = cats.most_common(1)[0][0] if cats else "Autre"
 
 
+def refresh(codes: list[dict], book, blocked=None) -> list[dict]:
+    """Repasse le dictionnaire des marques et les thèmes exclus sur les codes déjà enregistrés.
+
+    Corriger brands.json ou config.json suffit donc à corriger toute la base, sans relire les vidéos.
+    """
+    db: dict[str, dict] = {}
+    for c in codes:
+        domain = c.get("brand_domain")
+        if blocked and blocked.search(f'{c["brand"]} {domain or ""}'):
+            continue
+        if domain:
+            brand = book.from_domain(domain)
+            if brand is None or "." not in domain:
+                continue  # raccourcisseur ou réseau social : on ne connaît pas la vraie marque
+            if domain in book.by_domain:
+                c.update(brand=brand.name, category=brand.category)
+        elif _plain(c["brand"]) in book.not_brands:
+            continue
+        twin = db.setdefault(_key(c["code"], c["brand"]), c)
+        if twin is not c:
+            known = {s["video_id"] for s in twin["sources"]}
+            twin["sources"] = sorted(twin["sources"] + [s for s in c["sources"] if s["video_id"] not in known],
+                                     key=lambda s: s["published"], reverse=True)[:MAX_SOURCES]
+            twin["first_seen"] = min(twin["first_seen"], c["first_seen"])
+            twin["last_seen"] = max(twin["last_seen"], c["last_seen"])
+    return list(db.values())
+
+
 def merge(existing: list[dict], found: list[tuple[dict, dict]], max_age_days: int) -> list[dict]:
     """found = [(code, vidéo), ...]. Les infos de la vidéo la plus récente gagnent."""
     db = {_key(c["code"], c.get("brand")): c for c in existing}
@@ -63,7 +94,7 @@ def merge(existing: list[dict], found: list[tuple[dict, dict]], max_age_days: in
         if entry is None:
             entry = db[k] = {
                 "id": _id(k), "code": promo["code"],
-                **{f: promo.get(f) for f in LATEST_FIELDS},
+                **{f: promo.get(f) for f in LATEST_FIELDS}, "expires": promo.get("expires"),
                 "lang": video.get("lang", "xx"), "score": promo["score"],
                 "first_seen": seen, "last_seen": seen, "sources": [],
             }
@@ -71,19 +102,20 @@ def merge(existing: list[dict], found: list[tuple[dict, dict]], max_age_days: in
             entry["score"] = max(entry["score"], promo["score"])
             entry["first_seen"] = min(entry["first_seen"], seen)
             newer = seen >= entry["last_seen"]
+            if newer:
+                entry["expires"] = promo.get("expires")
+                if promo.get("discount") and promo["discount"] != entry.get("discount"):
+                    entry["detail"] = None  # la condition allait avec l'ancienne réduction
             for f in LATEST_FIELDS:
                 if promo.get(f) and (newer or not entry.get(f)) and not (f == "category" and promo[f] == "Autre"):
                     entry[f] = promo[f]
             entry["last_seen"] = max(entry["last_seen"], seen)
-            if video.get("lang") == "fr":
-                entry["lang"] = "fr"
-        if all(s["video_id"] != video["video_id"] for s in entry["sources"]):
-            entry["sources"].append({
-                "video_id": video["video_id"], "title": video["title"],
-                "channel": video["channel"], "published": seen,
-            })
+        source = {"video_id": video["video_id"], "title": video["title"], "channel": video["channel"],
+                  "channel_id": video.get("channel_id"), "lang": video.get("lang", "xx"), "published": seen}
+        entry["sources"] = [source, *(s for s in entry["sources"] if s["video_id"] != video["video_id"])]
         entry["sources"].sort(key=lambda s: s["published"], reverse=True)
         del entry["sources"][MAX_SOURCES:]
+        entry["lang"] = entry["sources"][0].get("lang") or entry["lang"]
 
     cutoff = (today - timedelta(days=max_age_days)).isoformat()
     kept = [e for e in db.values() if e["last_seen"] >= cutoff]
