@@ -4661,6 +4661,152 @@
    "name": "BAGSMART",
    "category": "Voyage",
    "aliases": []
+  },
+  "withings.com": {
+   "name": "Withings",
+   "category": "Tech & gaming",
+   "aliases": [
+    "withings"
+   ]
+  },
+  "qonto.com": {
+   "name": "Qonto",
+   "category": "Banque & finance",
+   "aliases": [
+    "qonto"
+   ]
+  },
+  "finary.com": {
+   "name": "Finary",
+   "category": "Banque & finance",
+   "aliases": [
+    "finary"
+   ]
+  },
+  "heymondo.fr": {
+   "name": "Heymondo",
+   "category": "Voyage",
+   "aliases": [
+    "heymondo"
+   ]
+  },
+  "heymondo.com": {
+   "name": "Heymondo",
+   "category": "Voyage",
+   "aliases": []
+  },
+  "myheritage.fr": {
+   "name": "MyHeritage",
+   "category": "Livres & loisirs",
+   "aliases": [
+    "myheritage"
+   ]
+  },
+  "myheritage.com": {
+   "name": "MyHeritage",
+   "category": "Livres & loisirs",
+   "aliases": []
+  },
+  "wopilo.com": {
+   "name": "Wopilo",
+   "category": "Maison",
+   "aliases": [
+    "wopilo"
+   ]
+  },
+  "wargaming.net": {
+   "name": "World of Warships",
+   "category": "Jeux vidéo",
+   "aliases": [
+    "world of warships"
+   ]
+  },
+  "worldofwarships.eu": {
+   "name": "World of Warships",
+   "category": "Jeux vidéo",
+   "aliases": []
+  },
+  "warthunder.com": {
+   "name": "War Thunder",
+   "category": "Jeux vidéo",
+   "aliases": [
+    "war thunder"
+   ]
+  },
+  "lelo.com": {
+   "name": "LELO",
+   "category": "Beauté & soin",
+   "aliases": [
+    "lelo"
+   ]
+  },
+  "cleanmymac.com": {
+   "name": "CleanMyMac",
+   "category": "Logiciels & services",
+   "aliases": [
+    "cleanmymac"
+   ]
+  },
+  "macpaw.com": {
+   "name": "CleanMyMac",
+   "category": "Logiciels & services",
+   "aliases": []
+  },
+  "lesfurets.com": {
+   "name": "LesFurets",
+   "category": "Banque & finance",
+   "aliases": [
+    "lesfurets"
+   ]
+  },
+  "assurland.com": {
+   "name": "Assurland",
+   "category": "Banque & finance",
+   "aliases": [
+    "assurland"
+   ]
+  },
+  "oscaro.com": {
+   "name": "Oscaro",
+   "category": "Auto & mobilité",
+   "aliases": [
+    "oscaro"
+   ]
+  },
+  "cafeyn.co": {
+   "name": "Cafeyn",
+   "category": "Livres & loisirs",
+   "aliases": [
+    "cafeyn"
+   ]
+  },
+  "phyto.fr": {
+   "name": "Phyto",
+   "category": "Beauté & soin",
+   "aliases": [
+    "phyto"
+   ]
+  },
+  "lierac.fr": {
+   "name": "Lierac",
+   "category": "Beauté & soin",
+   "aliases": [
+    "lierac"
+   ]
+  },
+  "setapp.com": {
+   "name": "Setapp",
+   "category": "Logiciels & services",
+   "aliases": [
+    "setapp"
+   ]
+  },
+  "overstims.com": {
+   "name": "Overstim.s",
+   "category": "Sport & nutrition",
+   "aliases": [
+    "overstim.s"
+   ]
   }
  },
  "ignored_domains": [

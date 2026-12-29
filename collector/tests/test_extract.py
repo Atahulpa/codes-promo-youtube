@@ -1,7 +1,7 @@
 """Descriptions types (FR/EN) -> codes attendus. Lancer : pytest collector/tests"""
 import pytest
 
-from collector.extract import find_expiry, detect_lang, extract_codes, find_discount
+from collector.extract import find_expiry, detect_lang, extract_codes, extract_offers, find_discount
 
 
 def codes(desc, channel=""):
@@ -251,3 +251,32 @@ def test_expiry(text, lang, end):
 ])
 def test_eight_languages(text, lang):
     assert detect_lang(text) == lang
+
+
+def offers(desc, **kw):
+    from collector.extract import extract_offers
+    return [(o["brand"], o["discount"]) for o in extract_offers(desc, codes=extract_codes(desc), **kw)]
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("4 mois offerts sur l'abonnement de 2 ans : https://nordvpn.com/neoxi", [("NordVPN", "4 mois offerts")]),
+    ("Profitez de 4 mois d'abonnement supplémentaires avec NordVPN\nhttps://nordvpn.com/riadh", [("NordVPN", "4 mois offerts")]),
+    ("Réduction exclusive sur NordVPN : https://nordvpn.com/jdg", [("NordVPN", "Réduction exclusive")]),
+    ("NordVPN avec le code NEOXI : 4 mois offerts https://nordvpn.com/neoxi", []),        # c'est un code, pas une offre
+    ("Mon VPN préféré : https://nordvpn.com/neoxi", []),                                     # aucune réduction écrite
+    ("Merci à notre partenaire NordVPN : https://nordvpn.com/leoduff", [("NordVPN", "Lien partenaire")]),
+    ("Téléchargez REVOLUT avec ce lien https://get.revolut.com/z4lF/lEOduff", [("Revolut", "Lien partenaire")]),
+    ("Merci NordVPN de sponsoriser : https://nordvpn.com/quelquun-dautre", []),               # lien d'une autre chaîne
+    ("Jusqu'à 500 € en actions avec Trade Republic → https://trade.re/LeoDuff_dec26", [("Trade Republic", "Jusqu'à 500€ offerts")]),
+    ("Un bon d'achat de 13 € RhinoShield : https://url.rhinoshield.fr/LeoDuff", [("RhinoShield", "13€ offerts")]),
+    ("Trade Republic : 3 % d'intérêts https://trade.re/LeoDuff", []),
+    ("Le PC à -20% sur Amazon : https://amzn.to/abc", []),                                    # simple lien affilié
+    ("-20% chez une boutique inconnue https://boutique-inconnue.fr", []),
+])
+def test_offers_without_code(text, expected):
+    assert offers(text, channel="Léo Duff") == expected
+
+
+def test_gift_says_there_are_conditions():
+    o = extract_offers("Revolut : gagnez 20 € en utilisant votre carte https://get.revolut.com/z4lF/inox", channel="Inoxtag")
+    assert (o[0]["discount"], o[0]["detail"]) == ("20€ offerts", "sous conditions, à lire sur le site")

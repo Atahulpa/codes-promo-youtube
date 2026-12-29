@@ -17,7 +17,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <link rel="preload" href="data/index.json" as="fetch" crossorigin>
   <!-- Adresse du petit serveur qui compte les recherches (dossier serveur/). Vide = rien n'est envoyé. -->
   <meta name="serveur" content="">
@@ -73,6 +73,12 @@
         </label>
       </div>
       <div id="results" class="grid"></div>
+      <div id="deals" class="deals" hidden>
+        <h2 id="deals-title"></h2>
+        <p>Pas de code à copier : il faut passer par le lien du youtubeur. Il peut toucher une commission.</p>
+        <div id="deals-list" class="grid"></div>
+        <button id="deals-more" class="more" type="button">Voir plus d'offres</button>
+      </div>
       <p id="elsewhere" class="elsewhere" hidden></p>
       <button id="more" class="more" type="button" hidden>Voir plus de marques</button>
       <noscript>Active JavaScript pour chercher dans les codes promo.</noscript>
@@ -108,6 +114,6 @@
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

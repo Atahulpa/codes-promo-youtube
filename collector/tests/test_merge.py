@@ -49,3 +49,14 @@ def test_dictionary_fixes_reach_old_codes():
     out = refresh([old("Elgato", "elgato.com"), old("elgato", "elgato.com", video="v2"), old("Shrsl", "shrsl.com"), old("I've", None),
                    old("Casehug", None), old("Petite Marque", "petitemarque.fr")], BrandBook(), re.compile("casehug", re.I))
     assert [(c["brand"], c["category"], len(c["sources"])) for c in out] == [("Elgato", "Tech & gaming", 2), ("Petite Marque", "Voyage", 1)]
+
+
+def test_offer_is_dropped_when_the_channel_has_a_code():
+    from collector.merge import merge_offers
+    day = datetime.now(timezone.utc).date().isoformat()
+    video = {"video_id": "v", "title": "t", "channel": "Léo", "channel_id": "UC1", "published": day, "lang": "fr"}
+    offer = {"brand": "NordVPN", "discount": "4 mois offerts", "link": "https://nordvpn.com/leo"}
+    one = merge_offers([], [(offer, video), (offer, video)], [], 180)
+    assert len(one) == 1 and "code" not in one[0]
+    code = {"brand": "NordVPN", "sources": [{"channel_id": "UC1"}]}
+    assert merge_offers(one, [], [code], 180) == []

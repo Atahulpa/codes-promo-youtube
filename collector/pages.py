@@ -13,7 +13,8 @@ from datetime import date
 from html import escape
 
 from .__main__ import CONFIG, ROOT, load
-from .export import slug
+from .export import ABOUT, slug
+from .extract import PARTNER
 
 SITE = ROOT / "site"
 MONTHS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
@@ -27,13 +28,13 @@ def strength(c: dict) -> tuple:
     """Pour choisir la réduction du titre : un pourcentage net d'abord, le plus grand."""
     d = c["discount"]
     m = re.fullmatch(r"-(\d+)\s?(%|€)", d)
-    return (bool(m), "FR" in c["countries"], int(m.group(1)) if m else 0)
+    return (bool(c.get("code")), bool(m), "FR" in c["countries"], int(m.group(1)) if m else 0)
 
 
 def row(c: dict, with_brand: bool) -> str:
     who = ", ".join(dict.fromkeys(s["c"] for s in c["sources"]))
     parts = [escape(c["brand"]) if with_brand else "", escape(discount(c)), escape(c.get("detail") or ""), f"donné par {escape(who)}"]
-    return f'<li><strong>{escape(c["code"])}</strong> : {", ".join(p for p in parts if p)}</li>'
+    return f'<li><strong>{escape(c.get("code") or "Offre sans code")}</strong> : {", ".join(p for p in parts if p)}</li>'
 
 
 def page(template: str, base: str, url: str, title: str, text: str, heading: str, body: str) -> str:
@@ -55,9 +56,11 @@ def main() -> None:
     home = cfg["site_url"].rstrip("/") + "/"
     template = (SITE / "index.html").read_text(encoding="utf-8")
     codes = {c["id"]: c for lang in cfg["markets"] for c in json.loads((SITE / "data" / f"codes-{lang}.json").read_text(encoding="utf-8"))["codes"]}
+    codes.update({o["id"]: o for lang in cfg["markets"] for o in json.loads((SITE / "data" / f"codes-{lang}.json").read_text(encoding="utf-8"))["offers"]})
+    about = json.loads(ABOUT.read_text(encoding="utf-8"))
     brands, people, cats = defaultdict(list), defaultdict(list), defaultdict(list)
     newest = sorted(codes.values(), key=lambda c: c["last_seen"], reverse=True)
-    for c in sorted(newest, key=lambda c: "FR" not in c["countries"]):  # les codes français d'abord
+    for c in sorted(newest, key=lambda c: (not c.get("code"), "FR" not in c["countries"])):  # les codes français d'abord
         brands[c["brand"]].append(c)
         cats[c["category"]].append(c)
         for name in dict.fromkeys(s["c"] for s in c["sources"]):
@@ -75,22 +78,27 @@ def main() -> None:
                 continue
             done.add(s)
             url = f"{home}{folder}/{s}/"
-            n = f'{len(items)} code{"s" if len(items) > 1 else ""}'
+            k = sum(bool(c.get("code")) for c in items)
+            p = sum(c.get("discount") == PARTNER for c in items)
+            o = len(items) - k - p
+            n = [t for t in (k and f'{k} code{"s" * (k > 1)}', o and f'{o} offre{"s" * (o > 1)} sans code', p and f'{p} lien{"s" * (p > 1)} partenaire{"s" * (p > 1)}') if t]
+            n = " et ".join([", ".join(n[:-1]), n[-1]] if n[1:] else n)
             if folder == "marque":
-                best = max((c for c in items if c.get("discount")), key=strength, default={})
+                best = max((c for c in items if c.get("discount") and c["discount"] != PARTNER), key=strength, default={})
                 best = discount(best)
-                title = f"Code promo {name}{' : ' + best if best else ''} ({month})"
-                text = f"{n} {name} donné{'s' if len(items) > 1 else ''} par des youtubeurs, relevé{'s' if len(items) > 1 else ''} dans leurs vidéos. Copie le code et vérifie le prix dans ton panier."
-                heading = f"Code promo <mark>{escape(name)}</mark>"
+                kind = "Code promo" if k else "Offre"
+                title = f"{kind} {name}{' : ' + best if best else ''} ({month})"
+                text = f"{about.get(name, '')} {n} {name} par des youtubeurs, trouvés dans leurs vidéos.".strip()
+                heading = f"{kind} <mark>{escape(name)}</mark>"
             elif folder == "categorie":
                 shops = ", ".join(list(dict.fromkeys(c["brand"] for c in items))[:4])
                 title = f"Codes promo {name} : {shops} ({month})"
-                text = f"{n} donné{'s' if len(items) > 1 else ''} par des youtubeurs dans la catégorie {name} : {shops}..."
+                text = f"{n} par des youtubeurs dans la catégorie {name} : {shops}..."
                 heading = f"Codes promo <mark>{escape(name)}</mark>"
             else:
                 shops = ", ".join(list(dict.fromkeys(c["brand"] for c in items))[:4])
                 title = f"Codes promo de {name} : {shops} ({month})"
-                text = f"{n} donné{'s' if len(items) > 1 else ''} par {name} dans ses vidéos YouTube : {shops}."
+                text = f"{n} par {name} dans ses vidéos YouTube : {shops}."
                 heading = f"Les codes promo de <mark>{escape(name)}</mark>"
             body = "".join(row(c, folder != "marque") for c in items[:60])
             path = SITE / folder / s / "index.html"

@@ -13,10 +13,10 @@ from pathlib import Path
 from .channels import to_follow, to_look_up, update_channels
 from .demand import confirmed, fetch_demand, look_up
 from .export import export
-from .extract import BrandBook, detect_lang, extract_codes
+from .extract import BrandBook, detect_lang, extract_codes, extract_offers
 from .fetch import (SEARCH_FILTERS, WORKERS, Video, channel_infos, fetch_channels, log, resolve_channel_id,
                     resolve_url, search_channels)
-from .merge import merge, refresh
+from .merge import merge, merge_offers, refresh
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = Path(__file__).with_name("config.json")
@@ -25,6 +25,7 @@ CODES = ROOT / "data" / "codes.json"                  # la base complète (le si
 SEEN = ROOT / "data" / "seen_videos.json"
 CHANNEL_IDS = ROOT / "data" / "channel_ids.json"      # @pseudo de la config -> identifiant
 CHANNELS = ROOT / "data" / "channels.json"            # chaînes qui donnent des codes : abonnés, pays...
+OFFERS = ROOT / "data" / "offers.json"                # réductions par simple lien, sans code
 DEMANDS = ROOT / "data" / "demandes.json"             # marques et youtubeurs cherchés par les visiteurs
 MAX_SEEN = 120000
 
@@ -70,8 +71,25 @@ def extract_all(videos: list[Video], cfg: dict, blocked: re.Pattern | None) -> l
         return [pair for pairs in pool.map(one, videos) for pair in pairs]
 
 
+def extract_links(videos: list[Video], cfg: dict, blocked: re.Pattern | None, resolve=resolve_url) -> list[tuple[dict, dict]]:
+    """Offres sans code, pour les vidéos qui en ont."""
+    def one(v: Video):
+        try:
+            codes = extract_codes(v.description, channel=v.channel, title=v.title, min_score=cfg.get("min_score", 6), blocked=blocked)
+            offers = extract_offers(v.description, codes=codes, title=v.title, resolve_url=resolve, blocked=blocked, published=v.published,
+                                    channel=v.channel)
+        except Exception as e:
+            log(f"offres illisibles pour {v.video_id} : {e!r}")
+            return []
+        video = {**v.to_dict(), "lang": detect_lang(v.title + " " + v.description)} if offers else {}
+        return [(o, video) for o in offers]
+
+    with ThreadPoolExecutor(3 * WORKERS) as pool:
+        return [pair for pairs in pool.map(one, videos) for pair in pairs]
+
+
 def save_channels(channels: dict[str, dict]) -> None:
-    save(CHANNELS, {cid: c for cid, c in sorted(channels.items()) if c.get("codes") or c.get("asked")})
+    save(CHANNELS, {cid: c for cid, c in sorted(channels.items()) if c.get("codes") or c.get("offers") or c.get("asked")})
 
 
 def main() -> int:
@@ -91,6 +109,7 @@ def main() -> int:
     today = datetime.now(timezone.utc).date()
     blocked = blocked_pattern(cfg.get("blocked_keywords", []))
 
+    offers: list[dict] = load(OFFERS, [])
     db["codes"] = refresh(db["codes"], BrandBook(), blocked)
 
     # 0. Ce que les visiteurs du site ont cherché.
@@ -127,12 +146,14 @@ def main() -> int:
         # 3. Extraire, fusionner.
         found = extract_all(new, cfg, blocked)
         db["codes"] = merge(db["codes"], found, max_age)
+        offers = merge_offers(offers, extract_links(new, cfg, blocked), db["codes"], max_age)
+        save(OFFERS, offers)
         log(f"{len(videos)} vidéos lues, {len(new)} nouvelles, {len(found)} codes trouvés → base de {len(db['codes'])} codes")
         known = set(seen)
         seen = (seen + [v.video_id for v in new if v.video_id not in known])[-MAX_SEEN:]
 
         # On enregistre tout de suite : si la suite est coupée, rien n'est perdu.
-        update_channels(channels, db["codes"])
+        update_channels(channels, db["codes"], offers)
         save_codes(db["codes"])
         save(SEEN, seen)
         save(CHANNEL_IDS, channel_ids)
@@ -150,8 +171,8 @@ def main() -> int:
     if asked_for:
         save(DEMANDS, confirmed(asked_for, db["codes"], channels, load(DEMANDS, {})))
     cfg["_always"] = set(channel_ids.values())
-    index = export(db["codes"], channels, cfg, SITE_DATA, demand["copies"])
-    log(f"site : {index['total']} codes, {index['brands']} marques, {index['people']} youtubeurs, pays {index['countries']}")
+    index = export(db["codes"], channels, cfg, SITE_DATA, demand["copies"], offers)
+    log(f"site : {index['total']} codes, {index['offers']} offres sans code, {index['brands']} marques, {index['people']} youtubeurs, pays {index['countries']}")
     return 0
 
 

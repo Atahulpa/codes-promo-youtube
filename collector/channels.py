@@ -1,7 +1,7 @@
 """Ce qu'on sait des chaînes : abonnés, pays, et lesquelles relire chaque jour."""
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 COUNTRY_CODES = {
     "France": "FR", "Belgium": "BE", "Switzerland": "CH", "Canada": "CA", "United States": "US", "United Kingdom": "GB",
@@ -24,7 +24,7 @@ def country_of(lang: str, info: dict, markets: dict) -> str:
     return markets["en"]["country"] if "en" in markets else next(iter(markets.values()))["country"]
 
 
-def update_channels(channels: dict[str, dict], codes: list[dict]) -> None:
+def update_channels(channels: dict[str, dict], codes: list[dict], offers: list[dict] = ()) -> None:
     """Met à jour nom, langue, nombre de codes et date du dernier code de chaque chaîne."""
     seen: dict[str, dict] = defaultdict(lambda: {"codes": 0, "last_code": "", "langs": defaultdict(int)})
     for c in codes:
@@ -42,6 +42,15 @@ def update_channels(channels: dict[str, dict], codes: list[dict]) -> None:
     for cid, e in seen.items():
         langs = e.pop("langs")
         channels.setdefault(cid, {}).update(e, lang=max(langs, key=langs.get))
+    count = Counter(o["sources"][0]["channel_id"] for o in offers)
+    for o in reversed(offers):
+        s = o["sources"][0]
+        channels.setdefault(s["channel_id"], {}).update(name=s["channel"])
+        channels[s["channel_id"]].setdefault("lang", o["lang"])
+    for cid, info in channels.items():
+        info.pop("offers", None)
+        if count[cid]:
+            info["offers"] = count[cid]
 
 
 def to_follow(channels: dict[str, dict], rule: dict) -> list[str]:
@@ -49,10 +58,10 @@ def to_follow(channels: dict[str, dict], rule: dict) -> list[str]:
     def useful(c: dict) -> bool:
         if c.get("asked"):
             return True  # demandée par des visiteurs du site
-        if not c.get("codes"):
+        if not c.get("codes") and not c.get("offers"):
             return False
         return c.get("subs") is None or c["subs"] >= rule["min_subscribers"] or \
-            (c["codes"] >= rule["min_codes"] and c["subs"] >= rule["min_subscribers_shown"])
+            (c.get("codes", 0) >= rule["min_codes"] and c["subs"] >= rule["min_subscribers_shown"])
 
     keep = [(cid, c) for cid, c in channels.items() if useful(c)]
     keep.sort(key=lambda kv: (bool(kv[1].get("asked")), kv[1].get("codes", 0) + (kv[1].get("subs") or 0) / 1e5, kv[0]), reverse=True)
@@ -61,7 +70,7 @@ def to_follow(channels: dict[str, dict], rule: dict) -> list[str]:
 
 def to_look_up(channels: dict[str, dict], today: str, limit: int) -> list[str]:
     """Chaînes dont on ne connaît pas encore les abonnés, puis les fiches les plus anciennes."""
-    todo = [(cid, c) for cid, c in channels.items() if c.get("codes") or c.get("asked")]
+    todo = [(cid, c) for cid, c in channels.items() if c.get("codes") or c.get("offers") or c.get("asked")]
     new = sorted((kv for kv in todo if "checked" not in kv[1]), key=lambda kv: -kv[1].get("codes", 0))
     old = sorted((kv for kv in todo if "checked" in kv[1] and kv[1]["checked"][:7] < today[:7]), key=lambda kv: kv[1]["checked"])
     return [cid for cid, _ in [*new, *old[: limit // 4]][:limit]]

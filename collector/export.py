@@ -12,12 +12,28 @@ from .channels import country_of
 
 FIELDS = ("id", "code", "brand", "brand_domain", "category", "discount", "detail", "expires", "link", "last_seen", "first_seen")
 SHOWN_SOURCES = 3
+ABOUT = Path(__file__).with_name("about.json")  # une phrase par marque, écrite à la main
 
 
 def slug(name: str) -> str:
     """« L'Atelier Rose » -> « l-atelier-rose » (le site calcule la même chose)."""
     plain = "".join(ch for ch in unicodedata.normalize("NFKD", name.lower()) if not unicodedata.combining(ch))
     return re.sub(r"[^a-z0-9]+", "-", plain).strip("-")
+
+
+_FIRST = r"(?:first|1st|erste[nr]?|primer[ao]?|primeir[ao]|prim[oa]|eerste|pierwsze)"
+_BUY = r"(?:orders?|purchase|bestellung|einkauf|pedido|compra|ordine|acquisto|bestelling|aankoop|zakupy|zam[óo]wienie)"
+_TRANSLATIONS = [(re.compile(rf"(?i)^(?:on\s+|auf\s+|en\s+|sul\s+|sulla\s+|na\s+|em\s+|op\s+)?(?:all\s+|the\s+|your\s+|you\s+|deine\s+|eure\s+|die\s+|tu\s+|tuo\s+|vuestr[oa]\s+|sua\s+|je\s+|jouw\s+|toda\s+|entire\s+|any\s+)*{p}[.! ]*$"), fr) for p, fr in (
+    (rf"{_FIRST}\s+{_BUY}", "sur ta première commande"), (rf"{_FIRST}\s+box", "sur ta première box"), (rf"next\s+{_BUY}", "sur ta prochaine commande"),
+    (rf"{_FIRST}\s+month", "sur ton premier mois"), (rf"{_FIRST}\s+year.*", "sur ta première année"), (_BUY, "sur ta commande"),
+    (r"(?:everything|sitewide|alles|todo|tutto|tudo|wszystko|ca[łl]y\s+asortyment|gesamte\s+sortiment|entire\s+site)", "sur tout le site"),
+    (r"(?:web|tienda|tutto\s+il\s+sito|todo\s+el\s+sitio|site\s+todo|todo\s+o\s+site)", "sur tout le site"),
+)]
+
+
+def in_french(detail: str) -> str:
+    """« your first order » -> « sur ta première commande » (le reste est laissé tel quel)."""
+    return next((fr for pat, fr in _TRANSLATIONS if pat.match(detail)), detail)
 
 
 def write_json(path: Path, data) -> None:
@@ -43,6 +59,8 @@ def public_codes(codes: list[dict], channels: dict[str, dict], cfg: dict, today:
         if not ok:
             continue  # seulement des chaînes minuscules : souvent des fermes à codes promo
         row = {k: c[k] for k in FIELDS if c.get(k)}
+        if row.get("detail"):
+            row["detail"] = in_french(row["detail"])
         row["countries"] = list(dict.fromkeys(country_of(s.get("lang") or c["lang"], info, markets) for s, info in ok))
         # Langue inconnue : on range le code dans le fichier que lit son pays.
         row["langs"] = list(dict.fromkeys(
@@ -56,22 +74,31 @@ def public_codes(codes: list[dict], channels: dict[str, dict], cfg: dict, today:
     return out
 
 
-def export(codes: list[dict], channels: dict[str, dict], cfg: dict, folder: Path, copies: dict[str, int] | None = None) -> dict:
+def export(codes: list[dict], channels: dict[str, dict], cfg: dict, folder: Path, copies: dict[str, int] | None = None,
+           offers: list[dict] = ()) -> dict:
     now = datetime.now(timezone.utc)
     rows = public_codes(codes, channels, cfg, now.date().isoformat(), copies)
     by_lang: dict[str, list[dict]] = defaultdict(list)
+    links: dict[str, list[dict]] = defaultdict(list)
     for r in rows:
         for lang in r.pop("langs"):
             by_lang[lang].append(r)
+    offer_rows = public_codes(offers, channels, cfg, now.date().isoformat(), copies)
+    for r in offer_rows:
+        for lang in r.pop("langs"):
+            links[lang].append(r)
+    about = json.loads(ABOUT.read_text(encoding="utf-8"))
     for lang in cfg["markets"]:
         part = by_lang.get(lang, [])
-        ids = {s["i"] for r in part for s in r["sources"] if s["i"]}
+        ids = {s["i"] for r in [*part, *links.get(lang, [])] for s in r["sources"] if s["i"]}
         people = {i: {"n": channels[i].get("name"), "s": channels[i].get("subs"), "a": (channels[i].get("avatar") or "").removeprefix("https://yt3.googleusercontent.com/") or None}
                   for i in ids if i in channels}
-        write_json(folder / f"codes-{lang}.json", {"codes": part, "people": people})
+        write_json(folder / f"codes-{lang}.json", {"codes": part, "offers": links.get(lang, []), "people": people,
+                                                    "about": {b: about[b] for b in sorted({r["brand"] for r in [*part, *links.get(lang, [])]}) if b in about}})
     index = {
         "updated_at": now.isoformat(timespec="seconds"),
         "total": len(rows),
+        "offers": len(offer_rows),
         "brands": len({r["brand"] for r in rows}),
         "people": len({s["c"] for r in rows for s in r["sources"]}),
         "countries": dict(Counter(x for r in rows for x in r["countries"]).most_common()),

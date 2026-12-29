@@ -75,7 +75,8 @@ DISCOUNT_PATTERNS = [
     (re.compile(rf"(?i){_UPTO}(?P<n>\d{{1,4}})\s?(?P<u>{_CUR})\s*{_OFF}"), "off"),
     (re.compile(rf"(?i){_UPTO}(?<![\w.,])[-–−]\s?(?P<n>\d{{1,4}})\s?(?P<u>{_CUR})"), "off"),
     (re.compile(r"(?i)\bsave\s+(?P<u>[$£€])(?P<n>\d{1,4})\b"), "off"),
-    (re.compile(rf"(?i)(?P<n>\d{{1,2}})\s+(?:extra\s+)?{_MONTHS}\s+(?:suppl[ée]mentaires?\s+|adicionales\s+|extra\s+)?{_FREE}"), "months"),
+    (re.compile(rf"(?i)(?P<n>\d{{1,2}})\s+(?:extra\s+)?{_MONTHS}\s+(?:d[’']abonnements?\s+)?(?:suppl[ée]mentaires?\s+|adicionales\s+|extra\s+)?{_FREE}"), "months"),
+    (re.compile(rf"(?i)(?P<n>\d{{1,2}})\s+{_MONTHS}\s+(?:d[’']abonnements?\s+)?(?:suppl[ée]mentaires?|en\s+plus|adicionales|extra)\b"), "months"),
     (re.compile(r"(?i)livraison\s+(?:gratuite|offerte)|free\s+shipping|frais\s+de\s+port\s+offerts|(?:kostenlose[rn]?|gratis)\s*versand"
                 r"|env[íi]o\s+gratis|spedizione\s+gratuita|frete\s+gr[áa]tis|portes\s+gr[áa]tis|gratis\s+verzending|darmow[aą]\s+dostaw[aę]"), "ship"),
 ]
@@ -949,6 +950,94 @@ def extract_codes(
                     reasons=reasons,
                 )
     return sorted(found.values(), key=lambda p: -p.score)
+
+
+# ---------------------------------------------------------------- offres sans code (la réduction est dans le lien)
+
+_OFFER_RE = re.compile(
+    r"(?i)(?:grosse\s+|super\s+)?(?:r[ée]duction|remise|offre|promo)\s+(?:exclusive|sp[ée]ciale)|exclusive\s+(?:discount|deal|offer)|(?:special|huge)\s+discount"
+    r"|exklusive[rn]?\s+(?:rabatt|angebot)|(?:descuento|oferta)\s+exclusiv[oa]|(?:sconto|offerta)\s+esclusiv[oa]|(?:desconto|oferta)\s+exclusiv[oa]"
+)
+_GIFT_OFFER_RE = re.compile(
+    r"(?i)(?P<upto>jusqu.?\s?[àa]\s+)?(?<![\d.,])(?P<n>\d{1,3})\s?€\s+(?:en\s+actions?|de\s+(?:bonus|prime|bienvenue)|en\s+(?:utilisant|ouvrant|vous\s+inscrivant|t'inscrivant))|bon\s+d.achat\s+de\s+(?P<n2>\d{1,3})\s?€")
+_SPONSOR_RE = re.compile(
+    r"(?i)sponsor|partenaire|partenariat|partner|merci\s+(?:à|a|encore)|soutien|soutenir|soutenu|offre|deal|t[ée]l[ée]chargez?|thanks?\s+to|powered|werbung|anzeige|patrocin|gracias\s+a|obrigad|grazie\s+a|collab|publicit[ée]")
+_NOT_SPONSORS = {"Fnac", "Audible", "Sephora", "LDLC", "Decathlon", "Corsair"}  # simples liens vers un produit ou un livre
+PARTNER = "Lien partenaire"  # aucun avantage écrit : on ne promet rien
+
+
+def _personal_link(url: str, channel: str) -> bool:
+    """« nordvpn.com/baladementale » : le nom de la chaîne est dans l'adresse."""
+    parsed = urlparse(url)
+    tail = _norm(parsed.path + parsed.query)
+    names = [_norm(channel), *(_norm(w) for w in re.split(r"\W+", channel) if len(w) >= 5)]
+    return any(len(n) >= 4 and n in tail for n in names)
+
+
+MAX_OFFERS = 6  # au-delà, c'est une liste de liens affiliés, pas des partenaires
+
+
+def extract_offers(description: str, *, codes: list[PromoCode] = (), title: str = "", resolve_url: Optional[Callable[[str], str]] = None,
+                   blocked: Optional[re.Pattern] = None, published: str = "", channel: str = "") -> list[dict]:
+    """Réductions données par un simple lien : « 4 mois offerts sur NordVPN : https://nordvpn.com/squeezie ».
+
+    Plus strict que pour les codes : marque du dictionnaire, et lien juste à côté de la réduction. Sans réduction
+    écrite, il faut un lien au nom de la chaîne et une phrase de partenariat ; l'offre s'appelle alors « Lien partenaire ».
+    """
+    if not description or (blocked and blocked.search(title)):
+        return []
+    bb = brandbook()
+    lines = [l.strip() for l in plain_letters(description).replace("\r", "").split("\n")]
+    lang = detect_lang(title + " " + description)
+    taken = {_norm(c.brand) for c in codes}
+    found: dict[str, dict] = {}
+    for i, line in enumerate(lines):
+        if not line or len(line) > 400 or NOISE_LINE_RE.search(line):
+            continue
+        amounts = find_discounts(line)
+        special = _OFFER_RE.search(line)
+        gift = _GIFT_OFFER_RE.search(line)
+        partner = not amounts and not special and not gift
+        if partner and not URL_RE.search(line):
+            continue
+        near = [line] + [l for l in lines[i + 1:i + 2] if l and not find_discounts(l)]
+        if not URL_RE.search(line) and not (len(near) > 1 and URL_RE.search(near[1])):
+            near = [line] + [l for l in lines[max(0, i - 1):i] if l and not find_discounts(l)]  # lien au-dessus
+        links = [(u, h) for l in near for u, h in _links(l, bb, resolve_url)]
+        if not links or any(_has_code(l) for l in near) or (blocked and blocked.search(" ".join(near))):
+            continue
+        brand = link = None
+        for url, host in links:
+            known = bb._lookup(host)
+            if known:
+                brand, link = bb.make(known), url
+                break
+        if not brand:
+            brand = next((b for b in map(bb.from_text, near) if b), None)
+            link = next((u for u, h in links if h in SHORTENERS or _looks_like_tracker(h)), None)
+        if not brand or not link or brand.category in ("Généraliste", "Autre") or _norm(brand.name) in taken or not link.startswith("http"):
+            continue
+        if blocked and blocked.search(brand.name):
+            continue
+        if brand.category == "Banque & finance" and amounts and "%" in amounts[0][2]:
+            continue  # un taux d'intérêt, pas une réduction
+        if partner and (brand.name in _NOT_SPONSORS or _norm(brand.name) in _norm(channel) or not _personal_link(link, channel)
+                        or not _SPONSOR_RE.search(" ".join([line, *lines[max(0, i - 1):i]]))):
+            continue
+        amount = amounts[0][2] if amounts else None
+        if gift and not amount:
+            amount = ("Jusqu'à " if gift.group("upto") else "") + f'{gift.group("n") or gift.group("n2")}€ offerts'
+        if brand.name in found and (partner or found[brand.name]["discount"] != PARTNER):
+            continue
+        found.pop(brand.name, None)
+        found.setdefault(brand.name, {
+            "brand": brand.name, "brand_domain": brand.domain, "category": brand.category, "link": link,
+            "discount": amount or ("Réduction exclusive" if special else PARTNER),
+            # une somme offerte (banque, bourse) demande presque toujours un dépôt ou un achat : on le dit
+            "detail": find_detail(line, 0) or ("sous conditions, à lire sur le site" if amount and (gift or brand.category == "Banque & finance") else None),
+            "expires": find_expiry(" ".join(near), published, lang) if published else None,
+        })
+    return list(found.values()) if len(found) <= MAX_OFFERS else []
 
 
 if __name__ == "__main__":  # petit test manuel : python -m collector.extract < description.txt

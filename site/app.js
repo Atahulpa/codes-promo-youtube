@@ -37,9 +37,12 @@
   const ROOT = new URL(document.documentElement.dataset.base || "./", location.href).pathname;
   const SERVER = document.querySelector('meta[name="serveur"]').content;
   const ids = new Map();      // identifiant -> code (toutes langues chargées)
+  const PARTNER = "Lien partenaire"; // même mot que dans collector/extract.py
+  const links = new Map();    // offres sans code : la réduction est dans le lien
+  const about = new Map();    // marque -> une phrase qui dit ce qu'elle vend
   const people = new Map();   // identifiant de chaîne -> { n: nom, s: abonnés, a: photo }
   const loaded = new Map();   // langue -> promesse de chargement
-  let index = { countries: {}, markets: {} }, all = [], groups = [], shown = 0, slugs = { brand: new Map(), channel: new Map() };
+  let index = { countries: {}, markets: {} }, all = [], offers = [], groups = [], shown = 0, dealsShown = 0, slugs = { brand: new Map(), channel: new Map() };
 
   // ------------------------------------------------ outils
   const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
@@ -93,7 +96,7 @@
     // Pour comparer : 10 € valent à peu près 10 %, plafonné.
     c.value = n * upto * (!m || m[2] === "%" ? 1 : m[2] ? Math.min(1, 40 / n) * (m[2] === "R$" || m[2] === "zł" ? .3 : 1) : 3);
     // Les codes Amazon, Temu... ne valent souvent que pour un seul produit : ils passent après.
-    c.rank = Math.exp(-c.age / 30) * 3 - (c.category === "Généraliste" ? 3 : 0) + Math.min(c.value, 40) / 20 + (c.link ? .5 : 0) + Math.log10(1 + Math.max(0, ...c.sources.map((s) => people.get(s.id)?.s || 0))) / 6 + Math.log2(1 + (c.copies || 0)) / 3;
+    c.rank = Math.exp(-c.age / 30) * 3 - (c.category === "Généraliste" ? 3 : 0) + Math.min(c.value, 40) / 20 + (c.link ? .5 : 0) + Math.log10(1 + Math.max(0, ...c.sources.map((s) => people.get(s.id)?.s || 0))) / 3 + (c.discount && c.discount !== PARTNER ? 1 : 0) + Math.log2(1 + (c.copies || 0)) / 3;
     return c;
   }
 
@@ -163,6 +166,12 @@
     return { count: scored.length, flat };
   }
 
+  // « 9 offres sans code et 2 liens partenaires » : un lien sans avantage annoncé n'est pas compté comme une offre.
+  function extras(list) {
+    const p = list.filter((c) => c.discount === PARTNER).length, n = list.length - p;
+    return [n && plural(n, "offre sans code", "offres sans code"), p && plural(p, "lien partenaire", "liens partenaires")].filter(Boolean);
+  }
+
   // ------------------------------------------------ ticket
   function deal(c) {
     const box = el("div", { className: "deal" });
@@ -217,14 +226,15 @@
 
   function ticket(c, extra = 0) {
     const src = c.sources[0] || {};
-    const heart = el("button", { type: "button", className: "heart", aria: { "aria-pressed": favs.has(c.id), "aria-label": `Garder le code ${c.code}` } });
+    const heart = el("button", { type: "button", className: "heart", aria: { "aria-pressed": favs.has(c.id), "aria-label": c.code ? `Garder le code ${c.code}` : `Garder l'offre ${c.brand}` } });
     heart.onclick = () => {
       favs.has(c.id) ? favs.delete(c.id) : favs.add(c.id);
       store.set(favs); heart.setAttribute("aria-pressed", favs.has(c.id)); favLabel();
       if (state.favs) update();
     };
-    const btn = el("button", { type: "button", className: "copy", aria: { "aria-label": `Copier le code ${c.code}` } }, el("code", {}, c.code), el("span", {}, "Copier"));
-    btn.onclick = () => copy(c, btn);
+    const btn = c.code ? el("button", { type: "button", className: "copy", aria: { "aria-label": `Copier le code ${c.code}` } }, el("code", {}, c.code), el("span", {}, "Copier"))
+      : el("a", { className: "copy use", href: c.link, target: "_blank", rel: "noopener nofollow sponsored" }, c.discount === PARTNER ? "Voir le site" : "Profiter de l'offre");
+    if (c.code) btn.onclick = () => copy(c, btn);
     const href = /^https?:\/\//i.test(c.link || "") ? c.link : c.brand_domain ? `https://${c.brand_domain}` : "";
     const info = people.get(src.id);
     const old = c.age > 90 ? ", peut-être expiré" : "";
@@ -238,8 +248,8 @@
       el("div", { className: "head" },
         el("div", { className: "who" }, chez ? photo(src.channel, info, 46) : logo(c.brand, c.brand_domain, c.category),
           chez ? el("h3", {}, link({ channel: src.channel }, src.channel || "YouTube"), el("small", {}, fans))
-            : el("h3", {}, link({ brand: c.brand }, c.brand), el("small", {}, c.category === "Autre" ? "" : c.category)), heart),
-        deal(c), el("p", { className: "detail" }, c.detail ? c.detail[0].toUpperCase() + c.detail.slice(1) : "")),
+            : el("h3", {}, link({ brand: c.brand }, c.brand), el("small", {}, about.get(c.brand) || (c.category === "Autre" ? "" : c.category))), heart),
+        deal(c), el("p", { className: "detail" }, c.detail ? c.detail[0].toUpperCase() + c.detail.slice(1) : c.discount === PARTNER ? "Aucune réduction annoncée dans la vidéo" : "")),
       el("div", { className: "tail" }, btn,
         (end || c.copies > 2) && el("p", { className: days !== null && days <= 7 ? "end soon" : "end" }, [end, c.copies > 2 && `Copié ${c.copies} fois cette semaine`].filter(Boolean).join(" · ")),
         !chez && el("div", { className: "giver" }, photo(src.channel, info),
@@ -247,7 +257,7 @@
         el("div", { className: "others" },
           video && el("a", { href: video, target: "_blank", rel: "noopener", title: src.title }, `Vidéo ${ago(src.published)}${old}`),
           extra > 0 ? link({ brand: c.brand }, plural(extra, "autre code", "autres codes"))
-            : href && el("a", { href, target: "_blank", rel: "noopener nofollow sponsored" }, "Aller sur le site"))));
+            : href && c.code && el("a", { href, target: "_blank", rel: "noopener nofollow sponsored" }, "Aller sur le site"))));
     card.style.setProperty("--h", HUES[c.category] ?? 50);
     return card;
   }
@@ -277,7 +287,26 @@
     $("clear").hidden = !(state.q || state.cat || state.brand || state.channel || state.favs);
     $("favs").setAttribute("aria-pressed", state.favs);
     for (const b of $("cats").children) b.setAttribute("aria-pressed", b.value === state.cat);
-    abroad(); header();
+    deals(true); abroad(); header();
+  }
+
+  // Offres sans code : montrées à part, sous les codes, dès qu'on cherche quelque chose de précis.
+  function deals(reset) {
+    const wanted = state.q || state.brand || state.channel || state.cat || state.favs;
+    const list = !wanted ? [] : search(offers.filter((c) => (state.favs ? favs.has(c.id) : here(c)) && (!state.cat || c.category === state.cat) &&
+      (!state.brand || c.brand === state.brand) && (!state.channel || c.sources.some((s) => s.channel === state.channel))), state.q)
+      .sort((a, b) => (a[0].discount === PARTNER) - (b[0].discount === PARTNER) || b[1] - a[1] || b[0].rank - a[0].rank).map(([c]) => c);
+    if (reset) { dealsShown = 0; $("deals-list").textContent = ""; }
+    $("deals").hidden = !list.length;
+    $("deals-title").textContent = extras(list).join(" et ");
+    $("deals-list").append(...list.slice(dealsShown, dealsShown + 12).map((c) => ticket(c)));
+    dealsShown += 12;
+    $("deals-more").hidden = dealsShown >= list.length;
+    if (reset) $("sort").parentElement.hidden = !groups.length;
+    if (reset && list.length && !groups.length) { // pas de « rien trouvé » s'il y a des offres
+      $("results").replaceChildren();
+      $("status").textContent = state.q ? `Pas de code pour « ${state.q} », mais :` : "Pas de code, mais :";
+    }
   }
 
   // « Nike » n'a rien en France mais 12 codes ailleurs : on le dit.
@@ -300,22 +329,25 @@
       $("stats").replaceChildren(...HOME.stats || []);
       return;
     }
-    const list = all.filter((c) => (state.brand ? c.brand === state.brand : c.sources.some((s) => s.channel === state.channel)) && here(c));
+    const mine = (c) => (state.brand ? c.brand === state.brand : c.sources.some((s) => s.channel === state.channel)) && here(c);
+    const codes = all.filter(mine), extra = offers.filter(mine), list = [...codes, ...extra];
+    const how = [codes.length && plural(codes.length, "code"), ...extras(extra)].filter(Boolean).join(", ").replace(/, ([^,]*)$/, " et $1");
     const names = (l, max = 3) => { const u = [...new Set(l)]; return u.slice(0, max).join(", ") + (u.length > max ? ` et ${plural(u.length - max, "autre")}` : ""); };
-    const top = [...list].filter((c) => c.discount).sort((a, b) => b.value - a.value)[0];
+    const top = [...list].filter((c) => c.discount && c.discount !== PARTNER).sort((a, b) => !!b.code - !!a.code || b.value - a.value)[0];
     const strong = top ? ` Le plus fort : ${nice(top.discount)}.` : "";
     if (state.brand) {
       const c = list.find((x) => x.brand_domain) || list[0];
       $("face").replaceChildren(logo(state.brand, c?.brand_domain, c?.category));
-      $("title").replaceChildren("Code promo ", el("mark", {}, state.brand));
-      $("stats").replaceChildren(list.length ? `${plural(list.length, "code")} donné${list.length > 1 ? "s" : ""} par ${names(list.flatMap((x) => x.sources.map((s) => s.channel)))}.${strong} ` : "Aucun code en ce moment. ",
+      const kind = codes.length || !extra.length ? "Code promo" : "Offre";
+      $("title").replaceChildren(kind + " ", el("mark", {}, state.brand));
+      $("stats").replaceChildren(list.length ? `${about.get(state.brand) ? about.get(state.brand) + " " : ""}${how}, par ${names(list.flatMap((x) => x.sources.map((s) => s.channel)))}.${strong} ` : "Aucun code en ce moment. ",
         c?.brand_domain ? el("a", { href: `https://${c.brand_domain}`, target: "_blank", rel: "noopener nofollow" }, c.brand_domain) : "");
-      document.title = `Code promo ${state.brand}${top ? ` : ${nice(top.discount)}` : ""} | ${HOME.page}`;
+      document.title = `${kind} ${state.brand}${top ? ` : ${nice(top.discount)}` : ""} | ${HOME.page}`;
     } else {
       const src = list.flatMap((x) => x.sources).find((s) => s.channel === state.channel), info = people.get(src?.id);
       $("face").replaceChildren(photo(state.channel, info, 72));
       $("title").replaceChildren("Les codes promo de ", el("mark", {}, state.channel));
-      $("stats").replaceChildren(list.length ? `${plural(list.length, "code")} chez ${names(list.map((x) => x.brand))}.${info?.s ? ` ${compact(info.s)} abonnés.` : ""} ` : "Aucun code en ce moment. ",
+      $("stats").replaceChildren(list.length ? `${how} chez ${names(list.map((x) => x.brand))}.${info?.s ? ` ${compact(info.s)} abonnés.` : ""} ` : "Aucun code en ce moment. ",
         src?.id ? el("a", { href: `https://www.youtube.com/channel/${src.id}`, target: "_blank", rel: "noopener" }, "Sa chaîne YouTube") : "");
       document.title = `Codes promo de ${state.channel} | ${HOME.page}`;
     }
@@ -368,7 +400,7 @@
     state.channel = p.get("chaine") || (kind === "youtubeur" ? slugs.channel.get(name) || name : "");
     // Page d'une marque absente du pays choisi : on montre tous les pays plutôt qu'une page vide.
     const mine = (c) => (state.brand ? c.brand === state.brand : c.sources.some((s) => s.channel === state.channel));
-    if ((state.brand || state.channel) && !all.some((c) => mine(c) && here(c)) && all.some(mine)) state.country = "*";
+    if ((state.brand || state.channel) && ![...all, ...offers].some((c) => mine(c) && here(c)) && [...all, ...offers].some(mine)) state.country = "*";
     $("q").value = state.q; $("sort").value = state.sort; $("country").value = state.country;
   }
   // Ouvre une nouvelle vue (marque, youtubeur, catégorie...) et remonte aux résultats.
@@ -401,7 +433,8 @@
     const faces = new Map(mine.flatMap((c) => c.sources.map((s) => [s.channel, people.get(s.id)])));
 
     HOME.stats = [state.country === "*" ? "Tous pays confondus : " : `${countryName(state.country)} : `,
-      el("b", {}, plural(mine.length, "code")), " chez ", el("b", {}, plural(brands.size, "marque")), ", donnés par ", el("b", {}, plural(givers.size, "youtubeur")), "."];
+      el("b", {}, plural(mine.length, "code")), " chez ", el("b", {}, plural(brands.size, "marque")), ", donnés par ", el("b", {}, plural(givers.size, "youtubeur")), ".",
+      ...(links.size ? [" En plus : ", el("b", {}, plural(offers.filter((c) => here(c) && c.discount !== PARTNER).length, "offre sans code", "offres sans code")), "."] : [])];
     const strong = (b) => brands.get(b) + (mine.some((c) => c.brand === b && c.age < 14) ? 3 : 0);
     const general = new Set(mine.filter((c) => c.category === "Généraliste").map((c) => c.brand));
     $("popular").replaceChildren(...[...brands.keys()].filter((b) => !general.has(b)).sort((a, b) => strong(b) - strong(a)).slice(0, 6).map((b) => link({ brand: b }, b)));
@@ -428,7 +461,7 @@
     $("all-people").textContent = everyone ? "Montrer seulement les premiers" : `Voir les ${plural(best.length, "youtubeur")}, de A à Z`;
 
     const letters = new Map();
-    for (const b of [...brands.keys()].sort((a, b) => a.localeCompare(b, "fr", { sensitivity: "base" }))) {
+    for (const b of [...new Set([...brands.keys(), ...offers.filter(here).map((c) => c.brand)])].sort((a, b) => a.localeCompare(b, "fr", { sensitivity: "base" }))) {
       const l = /^[a-z]/.test(norm(b)) ? norm(b)[0].toUpperCase() : "0–9";
       (letters.get(l) || letters.set(l, []).get(l)).push(b);
     }
@@ -474,14 +507,16 @@
       .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then((d) => {
         for (const [id, p] of Object.entries(d.people)) people.set(id, p);
+        for (const [b, text] of Object.entries(d.about || {})) about.set(b, text);
+        for (const o of d.offers || []) if (!links.has(o.id)) links.set(o.id, prepare(o));
         for (const c of d.codes) if (!ids.has(c.id)) ids.set(c.id, prepare(c));
       }));
     return loaded.get(lang);
   }
   async function loadAll(langs) {
     await Promise.all(langs.map(load));
-    all = [...ids.values()];
-    for (const c of all) {
+    all = [...ids.values()]; offers = [...links.values()];
+    for (const c of [...all, ...offers]) {
       if (!slugs.brand.has(slug(c.brand))) slugs.brand.set(slug(c.brand), c.brand);
       for (const s of c.sources) if (!slugs.channel.has(slug(s.channel))) slugs.channel.set(slug(s.channel), s.channel);
     }
@@ -515,6 +550,7 @@
   $("all-people").onclick = () => { everyone = !everyone; build(); if (!everyone) $("youtubeurs").scrollIntoView(); };
   $("favs").onclick = () => go({ favs: !state.favs });
   $("clear").onclick = () => go({});
+  $("deals-more").onclick = () => deals(false);
   $("more").onclick = () => draw(false);
   addEventListener("popstate", () => { const before = state.country; Object.assign(state, { favs: false, country: "FR" }); fromUrl(); if (before !== state.country) build(); update(); });
 

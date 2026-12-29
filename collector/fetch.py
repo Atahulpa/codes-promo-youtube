@@ -50,15 +50,23 @@ def log(*a) -> None:
     print("[collecte]", *a, file=sys.stderr, flush=True)
 
 
+class Blocked(Exception):
+    """YouTube demande une vérification « pas un robot » : on s'arrête, on ne la contourne pas."""
+
+
 def http_get(url: str, timeout: int = 15, retries: int = 2) -> str:
     """GET avec nouvelle tentative : les flux de YouTube échouent parfois au hasard."""
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
     for attempt in range(retries + 1):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
+                if "/sorry/" in r.geturl():
+                    raise Blocked(url)
                 raw = r.read()
             return (gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw).decode("utf-8", "replace")
-        except (urllib.error.URLError, TimeoutError, ConnectionError):
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if isinstance(e, urllib.error.HTTPError) and (e.code == 429 or "/sorry/" in (e.geturl() or "")):
+                raise Blocked(url) from e
             if attempt == retries:
                 raise
             time.sleep(1 + attempt)
@@ -68,8 +76,11 @@ def http_get(url: str, timeout: int = 15, retries: int = 2) -> str:
 # ---------------------------------------------------------------- chaînes
 
 def resolve_channel_id(ref: str) -> Optional[str]:
-    """Accepte 'UCxxxx', '@pseudo' ou une URL de chaîne."""
+    """Accepte 'UCxxxx', '@pseudo', une URL de chaîne, ou simplement le nom (« Nota Bene »)."""
     ref = ref.strip()
+    if not ref.startswith(("UC", "@", "http")):
+        found = find_channel(ref)
+        return found["id"] if found and found["subs"] >= 20000 else None  # évite les homonymes minuscules
     m = re.search(r"(?:^|/channel/)(UC[\w-]{22})$", ref)
     if m:
         return m.group(1)
@@ -106,10 +117,17 @@ def fetch_channel_rss(channel_id: str) -> list[Video]:
 def fetch_channels(channel_ids: Iterable[str]) -> list[Video]:
     """Lit plusieurs chaînes en parallèle ; une chaîne en panne n'arrête pas les autres."""
     ids = list(dict.fromkeys(channel_ids))
+    blocked = False
 
     def one(cid: str):
+        nonlocal blocked
+        if blocked:
+            return f"{cid} : non lue, YouTube demande de ralentir"
         try:
             return fetch_channel_rss(cid)
+        except Blocked:
+            blocked = True
+            return f"{cid} : YouTube demande de ralentir"
         except Exception as e:
             return f"{cid} : {e}"
 
@@ -171,6 +189,8 @@ def channel_info(channel_id: str) -> Optional[dict]:
     """{"subs": 392000, "country": "France", "avatar": "https://yt3..."} d'après la page « À propos ». None si illisible."""
     try:
         html = http_get(f"https://www.youtube.com/channel/{channel_id}/about?hl=en&gl=US", retries=1)
+    except Blocked:
+        raise
     except Exception:
         return None
     subs = re.search(r'"subscriberCountText":"([^"]+)"', html)
@@ -186,8 +206,21 @@ def channel_infos(channel_ids: Iterable[str], seconds: float = 600) -> dict[str,
     """Fiches des chaînes. S'arrête au bout de `seconds` : YouTube ralentit parfois, le reste attendra demain."""
     ids = list(dict.fromkeys(channel_ids))
     end = time.monotonic() + seconds
+    blocked = False
+
+    def one(cid: str) -> Optional[dict]:
+        nonlocal blocked
+        if blocked or time.monotonic() > end:
+            return None
+        try:
+            return channel_info(cid)
+        except Blocked:
+            blocked = True
+            log("YouTube demande de ralentir : les fiches restantes attendront demain")
+            return None
+
     with ThreadPoolExecutor(WORKERS) as pool:
-        infos = pool.map(lambda cid: channel_info(cid) if time.monotonic() < end else None, ids)
+        infos = pool.map(one, ids)
         return {cid: info for cid, info in zip(ids, infos) if info}
 
 

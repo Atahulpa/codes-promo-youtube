@@ -82,6 +82,24 @@ def refresh(codes: list[dict], book, blocked=None) -> list[dict]:
     return list(db.values())
 
 
+def merge_offers(existing: list[dict], found: list[tuple[dict, dict]], codes: list[dict], max_age_days: int) -> list[dict]:
+    """Offres sans code : une par marque et par chaîne, la plus récente. Inutile si la chaîne a aussi un code."""
+    db = {(o["sources"][0]["channel_id"], o["brand"]): o for o in existing}
+    for offer, video in found:
+        seen = video["published"][:10]
+        k = (video["channel_id"], offer["brand"])
+        if k in db and db[k]["last_seen"] > seen:
+            continue
+        first = min(seen, db[k]["first_seen"]) if k in db else seen
+        db[k] = {"id": _id(f"lien|{k[0]}|{_plain(k[1])}"), **offer, "lang": video.get("lang", "xx"), "first_seen": first, "last_seen": seen,
+                 "sources": [{"video_id": video["video_id"], "title": video["title"], "channel": video["channel"], "channel_id": k[0],
+                              "lang": video.get("lang", "xx"), "published": seen}]}
+    with_code = {(s.get("channel_id"), c["brand"]) for c in codes for s in c["sources"]}
+    cutoff = (datetime.now(timezone.utc).date() - timedelta(days=max_age_days)).isoformat()
+    kept = [o for k, o in db.items() if k not in with_code and o["last_seen"] >= cutoff]
+    return sorted(kept, key=lambda o: (o["last_seen"], o["id"]), reverse=True)
+
+
 def merge(existing: list[dict], found: list[tuple[dict, dict]], max_age_days: int) -> list[dict]:
     """found = [(code, vidéo), ...]. Les infos de la vidéo la plus récente gagnent."""
     db = {_key(c["code"], c.get("brand")): c for c in existing}

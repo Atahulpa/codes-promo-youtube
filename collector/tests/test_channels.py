@@ -1,6 +1,6 @@
 from collector.channels import country_of, to_follow, to_look_up, update_channels
 from collector.demand import confirmed
-from collector.export import public_codes, slug
+from collector.export import in_french, public_codes, slug
 
 MARKETS = {"fr": {"country": "FR", "countries": ["FR", "BE", "CH"]}, "en": {"country": "US", "countries": ["US", "GB"]},
            "de": {"country": "DE", "countries": ["DE", "CH"]}}
@@ -59,3 +59,35 @@ def test_demand_keeps_only_real_names():
 
 def test_slug():
     assert slug("L'Atelier Rose & Flamme") == "l-atelier-rose-flamme" and slug("東京") == ""
+
+
+def test_conditions_are_shown_in_french():
+    assert in_french("your first order") == in_french("en tu primer pedido") == in_french("sul primo acquisto") == "sur ta première commande"
+    assert in_french("on everything") == in_french("na cały asortyment") == "sur tout le site"
+    assert in_french("dès 50€ d'achat") == "dès 50€ d'achat"
+
+
+def test_stops_when_youtube_says_stop(monkeypatch):
+    from collector import fetch
+    calls = []
+
+    def info(cid):
+        calls.append(cid)
+        raise fetch.Blocked(cid)
+
+    monkeypatch.setattr(fetch, "channel_info", info)
+    monkeypatch.setattr(fetch, "WORKERS", 1)
+    assert fetch.channel_infos(["a", "b", "c", "d"]) == {} and calls == ["a"]
+
+
+def test_reading_channels_stops_when_blocked(monkeypatch):
+    from collector import fetch
+    calls = []
+
+    def rss(cid):
+        calls.append(cid)
+        raise fetch.Blocked(cid)
+
+    monkeypatch.setattr(fetch, "fetch_channel_rss", rss)
+    monkeypatch.setattr(fetch, "WORKERS", 1)
+    assert fetch.fetch_channels(["a", "b", "c"]) == [] and calls == ["a"]

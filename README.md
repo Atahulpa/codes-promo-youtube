@@ -21,6 +21,9 @@ Tout est gratuit : ni clé API, ni IA payante.
    sa condition (« dès 50 € d'achat »), sa date de fin et la marque (lien, dictionnaire
    [brands.json](collector/brands.json), titre, début de ligne). Sont écartés : codes de jeux, QR codes, paris,
    casino, trading, mots ordinaires ([words.txt](collector/words.txt)), codes sans marque.
+   Les **offres sans code** (« 4 mois offerts avec mon lien ») sont gardées à part, pour les marques du dictionnaire
+   seulement. Si la vidéo n'annonce aucun avantage, le site affiche « Lien partenaire » et ne promet rien.
+   Elles ne comptent pas dans le nombre de codes.
 3. **Ranger** ([merge.py](collector/merge.py), [channels.py](collector/channels.py)). Un code par marque, avec les
    vidéos qui le citent et le pays du youtubeur. Un code disparaît à sa date de fin, ou après 180 jours sans être revu.
 4. **Afficher** ([export.py](collector/export.py), [pages.py](collector/pages.py), [site/](site/)). Site statique sans
@@ -43,6 +46,7 @@ et rien n'est envoyé. Installation : [serveur/README.md](serveur/README.md).
 | suivre un youtubeur | `channels` dans `collector/config.json` |
 | exclure un thème | `blocked_keywords` dans `collector/config.json` |
 | corriger le nom ou la catégorie d'une marque | `collector/brands.json` |
+| écrire ou changer la description d'une marque | `collector/about.json` |
 | ajouter une recherche ou un pays | `markets` dans `collector/config.json` |
 | changer le nombre d'abonnés demandé | `follow` dans `collector/config.json` |
 | être plus strict sur les codes | monter `min_score` dans `collector/config.json` |
@@ -64,4 +68,6 @@ Lancer une collecte à la main sur GitHub : onglet **Actions** → *Collecte des
 
 - Personne ne teste les codes : le site montre la date de la vidéo, pas une garantie.
 - Les codes montrés à l'écran ou dits à l'oral, sans être écrits dans la description, sont invisibles.
+- Seules les 15 dernières vidéos de chaque chaîne sont lisibles : un code plus ancien n'est là que s'il a déjà été relevé.
+- Si YouTube demande de ralentir, la collecte s'arrête là et reprend le lendemain.
 - Une marque inconnue du dictionnaire peut avoir un nom approximatif ou tomber dans « Autre ».
