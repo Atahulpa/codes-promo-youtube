@@ -1,13 +1,16 @@
+"""Merging, expiry and spelling of brands. Run with: pytest"""
 from datetime import datetime, timedelta, timezone
 
 from collector.merge import merge
 
 
 def day(ago):
+    """Date `ago` days ago."""
     return (datetime.now(timezone.utc) - timedelta(days=ago)).date().isoformat()
 
 
 def pair(code="LEO10", brand="Holy", discount="-10%", ago=1, vid="v1", lang="fr"):
+    """A (code, video) pair, as extract_all() returns."""
     return ({"code": code, "brand": brand, "brand_domain": "holy.com", "category": "Autre", "discount": discount,
              "link": None, "score": 9},
             {"video_id": vid, "title": "t", "channel": "Leo", "channel_id": "UC1", "published": day(ago), "lang": lang})

@@ -1,14 +1,22 @@
 // Codes promo des youtubeurs : recherche, filtres et tickets. Aucune librairie.
+// Promo codes of YouTubers: search, filters and tickets. No library.
+//
+// How it works: load() reads the files of site/data -> prepare() completes each code -> compute() filters
+// and sorts according to `state` -> draw() shows the tickets. Any action changes `state` and then calls
+// update().
 (() => {
   "use strict";
+  // PAGE: tickets shown at a time. DAY: milliseconds in a day. $: shortcut to find an element by its id.
   const PAGE = 24, DAY = 864e5;
   const $ = (id) => document.getElementById(id);
+  // Colour of each category (hue from 0 to 360). A new category must be added here and in brands.json.
   const HUES = {
     "Alimentation & boissons": 95, "Animaux": 20, "Auto & mobilité": 200, "Banque & finance": 160, "Beauté & soin": 335,
     "Généraliste": 28, "Jeux vidéo": 265, "Livres & loisirs": 12, "Logiciels & services": 225, "Maison": 45,
     "Mode & vêtements": 300, "Sport & nutrition": 75, "Tech & gaming": 250, "Télécom": 185, "VPN & sécurité": 212, "Voyage": 178,
   };
   // Ce que les gens tapent -> la catégorie où chercher.
+  // What people type -> category to look in. Words without accents, separated by spaces.
   const SYNONYMS = {
     "Alimentation & boissons": "manger nourriture bouffe boisson boire energy cafe the repas livraison restaurant courses epicerie gourde snack",
     "Animaux": "animal animaux chien chiens chat chats croquettes cheval",
@@ -28,14 +36,20 @@
   // Mots vides : « code promo nike » doit chercher « nike ».
   const EMPTY = new Set("code codes promo promos reduction reductions reduc remise coupon bon plan pour de du des un une le la les l d chez sur avec je veux cherche acheter en et a".split(" "));
 
+  // Kept codes, in this browser only. The empty catch is for private browsing.
   const store = {
     get: () => { try { return new Set(JSON.parse(localStorage.getItem("gardes") || "[]")); } catch { return new Set(); } },
     set: (s) => { try { localStorage.setItem("gardes", JSON.stringify([...s])); } catch { /* navigation privée */ } },
   };
   const favs = store.get();
+  // What is being shown: search, category, brand, channel, sorting, kept codes, country ("*" = all).
   const state = { q: "", cat: "", brand: "", channel: "", sort: "best", favs: false, country: "FR" };
+  // ROOT: address of the home page, also right from a brand page. SERVER: small counting server; empty =
+  // nothing is sent.
   const ROOT = new URL(document.documentElement.dataset.base || "./", location.href).pathname;
   const SERVER = document.querySelector('meta[name="serveur"]').content;
+  // Loaded data. ids: id -> code. links: offers without a code. about: brand -> sentence. people: channel
+  // -> { n: name, s: subscribers, a: photo }. loaded: language -> loading in progress.
   const ids = new Map();      // identifiant -> code (toutes langues chargées)
   const PARTNER = "Lien partenaire"; // même mot que dans collector/extract.py
   const links = new Map();    // offres sans code : la réduction est dans le lien
@@ -45,6 +59,8 @@
   let index = { countries: {}, markets: {} }, all = [], offers = [], groups = [], shown = 0, dealsShown = 0, slugs = { brand: new Map(), channel: new Map() };
 
   // ------------------------------------------------ outils
+  // Small tools. norm: "L'Oréal" -> "l oreal". slug: same as in export.py. nice: tidy discount. compact:
+  // 12000 -> "12 k". here: is the code valid in the chosen country?
   const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
   const slug = (s) => norm(s).replace(/ /g, "-");
   const nice = (d) => d.replace(/-(?=\d)/g, "−").replace(/(\d)\s?(?=[%€])/g, "$1\u00a0");
@@ -53,6 +69,7 @@
   const flag = (c) => String.fromCodePoint(...[...c].map((l) => 127397 + l.charCodeAt()));
   const here = (c) => state.country === "*" || c.countries.includes(state.country);
   const plural = (n, one, many = one + "s") => `${n.toLocaleString("fr-FR")} ${n > 1 ? many : one}`;
+  // Create an element: el("a", { href: "..." }, "text"). Texts are never read as HTML.
   const el = (tag, props = {}, ...kids) => {
     const { data, aria, ...rest } = props;
     const n = Object.assign(document.createElement(tag), rest);
@@ -68,6 +85,8 @@
     return `il y a ${Math.round(d / 30.4)} mois`;
   };
   // Distance d'édition avec inversion de lettres (« nordpvn » / « nordvpn » = 1).
+  // Number of typing mistakes between two words, two swapped letters counting as one ("nordpvn" / "nordvpn"
+  // = 1). Stops above `max`.
   const distance = (a, b, max) => {
     if (Math.abs(a.length - b.length) > max) return max + 1;
     let p2 = [], p1 = Array.from({ length: b.length + 1 }, (_, j) => j);
@@ -83,10 +102,13 @@
   };
 
   // ------------------------------------------------ données
+  // Complete a code once: fields to search in, age, value, rank.
   function prepare(c) {
     c.brand ||= "Marque inconnue";
     c.countries ||= [];
     c.sources = (c.sources || []).map((s) => ({ video_id: s.v, title: s.t, channel: s.c, id: s.i, published: s.d }));
+    // [text, weight in the search, are typing mistakes accepted?]. The brand counts most, the title of the
+    // video least.
     c.fields = [[c.brand, 4, 1], [c.brand_domain, 2.5, 0], [c.code, 2, 0], [c.category, 1.5, 1]]
       .concat(c.sources.map((s) => [s.channel, 3, 1]), c.sources.map((s) => [s.title, .6, 0]))
       .map(([t, w, fuzzy]) => { const n = norm(t); return { n, tight: n.replace(/ /g, ""), words: n.split(" "), w, fuzzy }; });
@@ -94,16 +116,22 @@
     const m = /(\d+)\s*(%|€|R\$|\$|£|zł)?/.exec(c.discount || "");
     const n = m ? +m[1] : 0, upto = /^jusqu/i.test(c.discount || "") ? .4 : 1;
     // Pour comparer : 10 € valent à peu près 10 %, plafonné.
+    // To compare: 10 € is worth about 10 %, with a limit.
     c.value = n * upto * (!m || m[2] === "%" ? 1 : m[2] ? Math.min(1, 40 / n) * (m[2] === "R$" || m[2] === "zł" ? .3 : 1) : 3);
     // Les codes Amazon, Temu... ne valent souvent que pour un seul produit : ils passent après.
+    // Default order. Points for: recent, large discount, link, big channel, often copied. Codes from
+    // Amazon, Temu... are often valid for one product only: they come after. To change the order of the
+    // home page, edit this line.
     c.rank = Math.exp(-c.age / 30) * 3 - (c.category === "Généraliste" ? 3 : 0) + Math.min(c.value, 40) / 20 + (c.link ? .5 : 0) + Math.log10(1 + Math.max(0, ...c.sources.map((s) => people.get(s.id)?.s || 0))) / 3 + (c.discount && c.discount !== PARTNER ? 1 : 0) + Math.log2(1 + (c.copies || 0)) / 3;
     // Votes des visiteurs sur 30 jours : un code souvent signalé comme mort passe après les autres.
+    // Votes over 30 days: a code often reported as dead comes after the others.
     const [yes, no] = c.votes || [0, 0];
     c.dead = no >= 3 && no > yes * 2;
     if (yes + no) c.rank += c.dead ? -4 : (yes - no) / (yes + no);
     return c;
   }
 
+  // How well a code matches a word (0 = not at all): exact, whole word, start, inside, typing mistake.
   function match(c, term) {
     let best = 0;
     const max = term.length >= 8 ? 2 : term.length >= 4 ? 1 : 0;
@@ -122,6 +150,7 @@
   }
   const SYN = Object.fromEntries(Object.entries(SYNONYMS).map(([k, v]) => [k, v.split(" ")]));
 
+  // Codes that match ALL the words, with their score. Words such as "code" or "promo" are ignored.
   function search(list, q) {
     const words = norm(q).split(" ").filter(Boolean);
     const terms = words.filter((w) => !EMPTY.has(w));
@@ -135,11 +164,14 @@
         total += s;
       }
       // « back market » écrit en un ou deux mots
+      // "back market" written as one or two words.
       if (terms.length > 1) total = Math.max(total, c.fields.some((f) => f.tight === whole) ? 8 : 0);
       return [c, total];
     }).filter(([, s]) => s > 0);
   }
 
+  // Apply filters and search, then group: one ticket per brand on the home page, one per code on a detailed
+  // page (flat).
   function compute() {
     let list = all.filter((c) =>
       (state.favs ? favs.has(c.id) : here(c)) &&
@@ -153,6 +185,7 @@
       const g = map.get(k) || map.set(k, { codes: [], s: 0 }).get(k);
       g.codes.push(c); g.s = Math.max(g.s, s);
     }
+    // Sorting choices. To add one: a line here and an option in index.html.
     const order = {
       best: (a, b) => b.rank - a.rank, recent: (a, b) => a.age - b.age || b.rank - a.rank,
       copied: (a, b) => (b.copies || 0) - (a.copies || 0) || b.rank - a.rank,
@@ -171,12 +204,15 @@
   }
 
   // « 9 offres sans code et 2 liens partenaires » : un lien sans avantage annoncé n'est pas compté comme une offre.
+  // "9 offers without a code and 2 partner links": a link without any announced benefit is not counted as
+  // an offer.
   function extras(list) {
     const p = list.filter((c) => c.discount === PARTNER).length, n = list.length - p;
     return [n && plural(n, "offre sans code", "offres sans code"), p && plural(p, "lien partenaire", "liens partenaires")].filter(Boolean);
   }
 
   // ------------------------------------------------ ticket
+  // Discount in large type; a sentence when it is not a simple number.
   function deal(c) {
     const box = el("div", { className: "deal" });
     const m = /^(jusqu'à )?(-?\d+\s?(?:%|€|R\$|\$|£|zł))\s*(.*)$/i.exec(c.discount || "");
@@ -186,6 +222,7 @@
   }
 
   // Logo de la marque ; sa première lettre s'il n'existe pas.
+  // Logo of the brand; its first letter if there is none. Loaded hidden, shown only if it is good.
   function logo(brand, domain, category) {
     const box = el("span", { className: "logo-box", aria: { "aria-hidden": "true" } }, brand[0].toUpperCase());
     box.style.setProperty("--h", HUES[category] ?? 50);
@@ -207,6 +244,7 @@
     return box;
   }
 
+  // Copy the code, with an older method if the browser refuses the first one.
   async function copy(c, btn) {
     let ok = true;
     try { await navigator.clipboard.writeText(c.code); }
@@ -223,15 +261,18 @@
   }
 
   let toastTimer;
+  // Small message at the bottom, for 2.6 s.
   function toast(text) {
     $("toast").textContent = text; $("toast").classList.add("on");
     clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.remove("on"), 2600);
   }
 
   // « Ce code marche ? » : un vote par code et par navigateur, à nouveau possible après 30 jours.
+  // "Does this code work?": one vote per code and per browser, possible again after 30 days.
   const votes = (() => {
     try { return Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem("votes") || "{}")).filter(([, t]) => Date.now() - t < 30 * DAY)); } catch { return {}; }
   })();
+  // Result of the votes and Yes / No buttons. Without a server, only the result.
   function feedback(c) {
     const [yes, no] = c.votes || [0, 0];
     const score = yes + no > 0 && el("p", { className: c.dead ? "score dead" : "score" }, c.dead ? `Signalé expiré par ${no} visiteurs sur ${yes + no}` : `Marche pour ${yes} visiteur${yes > 1 ? "s" : ""} sur ${yes + no}`);
@@ -261,6 +302,8 @@
     return el("div", { className: "vote" }, score, ask);
   }
 
+  // One ticket. `extra`: number of other codes of this brand.
+  // To change what a ticket shows, look at `card` below.
   function ticket(c, extra = 0) {
     const src = c.sources[0] || {};
     const heart = el("button", { type: "button", className: "heart", aria: { "aria-pressed": favs.has(c.id), "aria-label": c.code ? `Garder le code ${c.code}` : `Garder l'offre ${c.brand}` } });
@@ -279,6 +322,7 @@
     const more = new Set(c.sources.map((s) => s.channel)).size - 1;
     const fans = [info?.s && `${compact(info.s)} abonnés`, more > 0 && `+ ${plural(more, "autre", "autres")}`].filter(Boolean).join(" · ") || "Youtubeur";
     const chez = !!state.brand; // page d'une marque : c'est le youtubeur qui change d'un ticket à l'autre
+    // Days before the end, and the sentence that goes with it.
     const days = c.expires ? Math.ceil((new Date(c.expires + "T23:59:59") - Date.now()) / DAY) : null;
     const end = days === null ? "" : days <= 1 ? "Dernier jour" : days <= 7 ? `Plus que ${days} jours` : `Jusqu'au ${new Date(c.expires).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}`;
     const card = el("article", { className: "ticket" },
@@ -301,6 +345,7 @@
   }
 
   // ------------------------------------------------ affichage
+  // Add the next tickets; reset = true starts again from the first.
   function draw(reset) {
     const box = $("results");
     if (reset) { box.textContent = ""; shown = 0; }
@@ -310,9 +355,11 @@
     $("more").hidden = shown >= groups.length;
   }
 
+  // Redraw everything according to `state`.
   function update() {
     let { count, flat } = compute();
     // Rien dans cette catégorie ? On cherche partout plutôt que d'afficher une page vide.
+    // Nothing in this category? Search everywhere rather than show an empty page.
     if (!count && state.q && state.cat) { state.cat = ""; toUrl(false); ({ count, flat } = compute()); }
     const what = state.favs ? "gardé" : state.brand ? `chez ${state.brand}` : state.channel ? `de ${state.channel}` : state.cat ? `dans ${state.cat}` : "";
     $("status").textContent = state.favs ? plural(count, "code gardé", "codes gardés")
@@ -329,6 +376,7 @@
   }
 
   // Offres sans code : montrées à part, sous les codes, dès qu'on cherche quelque chose de précis.
+  // Offers without a code: shown separately, below the codes, as soon as something precise is searched for.
   function deals(reset) {
     const wanted = state.q || state.brand || state.channel || state.cat || state.favs;
     const list = !wanted ? [] : search(offers.filter((c) => (state.favs ? favs.has(c.id) : here(c)) && (!state.cat || c.category === state.cat) &&
@@ -348,6 +396,7 @@
   }
 
   // « Nike » n'a rien en France mais 12 codes ailleurs : on le dit.
+  // "Nike" has nothing in France but 12 codes elsewhere: say so.
   function abroad() {
     const wanted = (state.q || state.brand || state.channel) && !state.favs && state.country !== "*";
     const n = wanted ? search(all.filter((c) => !here(c) && (!state.brand || c.brand === state.brand) && (!state.cat || c.category === state.cat) &&
@@ -357,6 +406,7 @@
   }
 
   const HOME = { title: document.documentElement.dataset.base ? "Tu vas acheter quelque chose\u00a0? Un youtubeur a peut-\u2060être un code promo." : $("title").textContent, page: "Codes promo des youtubeurs" };
+  // Top of the page: general sentence, or brand / YouTuber with its summary.
   function header() {
     const view = state.brand || state.channel;
     $("hero").classList.toggle("mini", !!view);
@@ -391,6 +441,7 @@
     }
   }
 
+  // Message when there is no result.
   function empty() {
     const box = el("div", { className: "empty" });
     if (state.favs) box.append(el("h3", {}, "Aucun code gardé"), el("p", {}, "Touche le cœur d'un ticket pour le retrouver ici, sur cet appareil."));
@@ -401,6 +452,8 @@
   }
 
   // ------------------------------------------------ recherches notées (mot + pays, rien sur la personne)
+  // Recorded searches (word + country, nothing about the person). Nothing is sent if the browser asks not
+  // to be tracked.
   const noted = new Set();
   function note(data) {
     const key = JSON.stringify(data.copie ?? norm(data.q));
@@ -414,8 +467,10 @@
   };
 
   // ------------------------------------------------ navigation (chaque marque et chaque youtubeur a sa page)
+  // Navigation: every brand and YouTuber has its own page. PARAMS: field of `state` -> name in the address.
   const PARAMS = { q: "q", sort: "tri", country: "pays" };
   const DEFAULTS = { sort: "best", country: "FR" };
+  // Address of a view. fromUrl() does the reverse.
   function address(st) {
     const p = new URLSearchParams();
     for (const k in PARAMS) if (st[k] && st[k] !== DEFAULTS[k]) p.set(PARAMS[k], st[k]);
@@ -437,11 +492,13 @@
     state.brand = p.get("marque") || (kind === "marque" ? slugs.brand.get(name) || name : "");
     state.channel = p.get("chaine") || (kind === "youtubeur" ? slugs.channel.get(name) || name : "");
     // Page d'une marque absente du pays choisi : on montre tous les pays plutôt qu'une page vide.
+    // Page of a brand missing from the chosen country: show all countries rather than an empty page.
     const mine = (c) => (state.brand ? c.brand === state.brand : c.sources.some((s) => s.channel === state.channel));
     if ((state.brand || state.channel) && ![...all, ...offers].some((c) => mine(c) && here(c)) && [...all, ...offers].some(mine)) state.country = "*";
     $("q").value = state.q; $("sort").value = state.sort; $("country").value = state.country;
   }
   // Ouvre une nouvelle vue (marque, youtubeur, catégorie...) et remonte aux résultats.
+  // Open a new view (brand, YouTuber, category...) and go back up to the results.
   function go(change, reset = true) {
     if (reset) Object.assign(state, { q: "", cat: "", brand: "", channel: "", favs: false });
     Object.assign(state, change);
@@ -452,6 +509,7 @@
     else if ($("codes").getBoundingClientRect().top < 0 || change.q) $("codes").scrollIntoView();
   }
   // Vrai lien (clic du milieu, moteurs de recherche), mais sans recharger la page.
+  // Real link (middle click, search engines), but without reloading the page.
   function link(change, ...kids) {
     const a = el("a", { href: address({ ...DEFAULTS, country: state.country, ...change }) }, ...kids);
     a.onclick = (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(change); };
@@ -464,6 +522,8 @@
   const tally = (list) => list.reduce((m, k) => m.set(k, (m.get(k) || 0) + 1), new Map());
   let everyone = false;
 
+  // Parts that only depend on the country: figures, popular brands, categories, headline tickets,
+  // YouTubers, list from A to Z.
   function build() {
     const mine = all.filter(here);
     const brands = tally(mine.map((c) => c.brand));
@@ -486,6 +546,7 @@
     $("cats").replaceChildren(chip("Tout", "", mine.length), ...cats.map(([c, n]) => chip(c, c, n)));
 
     // À la une : trois marques connues, récentes, avec une vraie réduction.
+    // Headlines: three well-known, recent brands, with a real discount, one per category.
     const pick = new Map();
     for (const c of [...mine].sort((a, b) => (brands.get(b.brand) - brands.get(a.brand)) || b.rank - a.rank))
       if (c.category !== "Généraliste" && c.category !== "Autre" && /^-\d+[%€]$/.test(c.discount || "") && c.value <= 50 && c.age < 60 && c.code.length <= 13 && c.brand.length <= 14 && !pick.has(c.category)) pick.set(c.category, c);
@@ -510,6 +571,7 @@
     $("sort").querySelector('[value="copied"]').hidden = !mine.some((c) => c.copies);
   }
 
+  // List of countries and date of the last update.
   function countries() {
     const list = Object.entries(index.countries).sort((a, b) => (b[0] === "FR") - (a[0] === "FR") || b[1] - a[1]);
     const total = index.total || 0;
@@ -520,6 +582,8 @@
   }
 
   // Grand compteur : tous les codes montrés sur le site, tous pays confondus.
+  // Big counter: all the codes shown on the site, all countries together. Rises for 0.9 s, except for
+  // people who ask for less motion.
   function counter() {
     const total = index.total || 0, n = Object.keys(index.countries).length;
     const box = $("counter"), digits = box.querySelector(".digits");
@@ -540,6 +604,7 @@
   }
 
   const langsOf = (country) => Object.keys(index.markets).filter((l) => country === "*" || index.markets[l].includes(country));
+  // Read the file of a language, only once.
   function load(lang) {
     if (!loaded.has(lang)) loaded.set(lang, fetch(`${ROOT}data/codes-${lang}.json?${encodeURIComponent(index.updated_at)}`)
       .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -560,6 +625,8 @@
     }
   }
   // Pays retenu : celui de la dernière visite, sinon celui du navigateur (fr-BE -> Belgique), sinon la France.
+  // Country used: that of the last visit, otherwise that of the browser (fr-BE -> Belgium), otherwise
+  // France.
   function firstCountry() {
     let saved = ""; try { saved = localStorage.getItem("pays") || ""; } catch { /* navigation privée */ }
     const [lang, region] = (navigator.language || "fr").split("-");
@@ -568,6 +635,7 @@
   }
 
   // ------------------------------------------------ événements
+  // What each button and field does. The search waits for 120 ms without typing.
   let typing;
   $("q").addEventListener("input", () => {
     clearTimeout(typing);
@@ -602,10 +670,12 @@
       countries(); counter();
       const page = location.pathname.slice(ROOT.length) || location.search.includes("chaine=") || location.search.includes("marque=");
       // Une page de marque a besoin de toutes les langues ; l'accueil, seulement de celle du pays.
+      // A brand page needs all languages; the home page only that of the country.
       await loadAll(page ? Object.keys(index.markets) : langsOf(state.country));
       fromUrl(); build(); update(); toUrl(false);
       if (state.q || state.cat) $("codes").scrollIntoView({ behavior: "instant" }); // lien partagé
       // Le reste arrive ensuite, pour signaler les codes trouvés dans d'autres pays.
+      // The rest comes next, to point out codes found in other countries.
       await loadAll(Object.keys(index.markets));
       if (state.q || state.favs) update();
     } catch (e) {

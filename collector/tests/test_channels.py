@@ -1,3 +1,4 @@
+"""Channels, countries, export and demand. Run with: pytest"""
 from collector.channels import country_of, to_follow, to_look_up, update_channels
 from collector.demand import confirmed
 from collector.export import in_french, public_codes, slug
@@ -9,11 +10,13 @@ CFG = {"markets": MARKETS, "follow": RULE}
 
 
 def code(cid="UC1", lang="fr", brand="Holy", **more):
+    """Fictitious code. The named values replace the default ones."""
     return {"id": "a" * 10, "code": "LEO10", "brand": brand, "lang": lang, "last_seen": "2026-12-01", "first_seen": "2026-12-01",
             "sources": [{"video_id": "v", "title": "t", "channel": "Léo", "channel_id": cid, "lang": lang, "published": "2026-12-01"}], **more}
 
 
 def test_country_needs_the_right_language():
+    """The country of the channel only counts if people speak the language of the video there."""
     assert country_of("fr", {"country": "Belgium"}, MARKETS) == "BE"
     assert country_of("fr", {"country": "United Arab Emirates"}, MARKETS) == "FR"  # Français à Dubaï
     assert country_of("fr", {"country": "Germany"}, MARKETS) == "FR"

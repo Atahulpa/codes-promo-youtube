@@ -2,6 +2,8 @@
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 
+// Imitates Cloudflare's D1 database with Node's SQLite: for the tests and for trying things on your own
+// computer. Without a file name, everything stays in memory.
 export function baseLocale(fichier = ":memory:") {
   const db = new DatabaseSync(fichier);
   db.exec(readFileSync(new URL("./schema.sql", import.meta.url), "utf8"));

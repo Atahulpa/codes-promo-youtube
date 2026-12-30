@@ -1,16 +1,20 @@
+# Cloudflare settings. See serveur/README.md for the installation.
 name = "codes-promo-recherches"
 main = "worker.js"
 compatibility_date = "2026-11-01"
 
 [vars]
+# Sites allowed to write, separated by commas
 SITES = "https://atahulpa.github.io"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "codes-promo-recherches"
+# To be filled in during the installation
 database_id = "a-remplir-a-l-installation"
 
 # 20 envois par minute et par visiteur, pour éviter les abus.
+# 20 requests per minute and per visitor, to avoid abuse.
 [[ratelimits]]
 name = "LIMITE"
 namespace_id = "1001"

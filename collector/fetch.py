@@ -4,6 +4,12 @@ Tout passe par les flux RSS publics des chaînes : ils contiennent la descriptio
 complète des 15 dernières vidéos et restent accessibles depuis les serveurs GitHub
 (contrairement aux pages vidéo, que YouTube y bloque). La recherche par mots-clés
 ne sert donc qu'à découvrir des chaînes ; leurs vidéos sont ensuite lues en RSS.
+
+Reads YouTube videos. Works without a key; with the free key, see official.py.
+
+Everything goes through the public RSS feeds of the channels: they contain the full description of the last
+15 videos and can be read from GitHub's servers (unlike video pages, which YouTube blocks there). Keyword
+search is therefore only used to discover channels; their videos are then read through RSS.
 """
 from __future__ import annotations
 
@@ -24,6 +30,7 @@ from typing import Iterable, Optional
 from .official import Api
 
 UA = "Mozilla/5.0 (compatible; promo-codes-collector/2.0)"
+# Requests at the same time. More would get the collector blocked.
 WORKERS = 8
 NS = {
     "atom": "http://www.w3.org/2005/Atom",
@@ -32,6 +39,8 @@ NS = {
 }
 # Filtres de la page de résultats YouTube : tri par date, « ce mois-ci » par pertinence,
 # et « ce mois-ci » par nombre de vues (les gros youtubeurs).
+# Filters of the YouTube results page: by date, "this month" by relevance, and "this month" by number of
+# views (the big YouTubers). ORDERS gives the same sorting for the API.
 SEARCH_FILTERS = ("CAI%3D", "EgIIBA%3D%3D", "CAMSBAgEEAE%3D")
 CHANNEL_FILTER = "EgIQAg%3D%3D"  # seulement des chaînes
 ORDERS = dict(zip(SEARCH_FILTERS, ("date", "relevance", "viewCount")))  # les mêmes tris, pour l'API
@@ -40,6 +49,7 @@ API: Optional[Api] = None  # rempli par use_key()
 
 
 def use_key(key: str) -> Optional[Api]:
+    """Turn the official API on, or off when the key is empty."""
     global API
     API = Api(key.strip(), log) if key and key.strip() else None
     return API
@@ -47,6 +57,7 @@ def use_key(key: str) -> Optional[Api]:
 
 @dataclass
 class Video:
+    """A video as it is used everywhere in the collector."""
     video_id: str
     title: str
     channel: str
@@ -59,15 +70,22 @@ class Video:
 
 
 def log(*a) -> None:
+    """Message in the log. It goes to the error output so as not to mix with results."""
     print("[collecte]", *a, file=sys.stderr, flush=True)
 
 
 class Blocked(Exception):
-    """YouTube demande une vérification « pas un robot » : on s'arrête, on ne la contourne pas."""
+    """YouTube demande une vérification « pas un robot » : on s'arrête, on ne la contourne pas.
+
+    YouTube asks for a "not a robot" check: we stop, we do not get around it.
+    """
 
 
 def http_get(url: str, timeout: int = 15, retries: int = 2) -> str:
-    """GET avec nouvelle tentative : les flux de YouTube échouent parfois au hasard."""
+    """GET avec nouvelle tentative : les flux de YouTube échouent parfois au hasard.
+
+    GET with retries: YouTube feeds sometimes fail at random.
+    """
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
     for attempt in range(retries + 1):
         try:
@@ -88,7 +106,10 @@ def http_get(url: str, timeout: int = 15, retries: int = 2) -> str:
 # ---------------------------------------------------------------- chaînes
 
 def resolve_channel_id(ref: str) -> Optional[str]:
-    """Accepte 'UCxxxx', '@pseudo', une URL de chaîne, ou simplement le nom (« Nota Bene »)."""
+    """Accepte 'UCxxxx', '@pseudo', une URL de chaîne, ou simplement le nom (« Nota Bene »).
+
+    Accepts 'UCxxxx', '@handle', the address of a channel, or simply its name ("Nota Bene").
+    """
     ref = ref.strip()
     if not ref.startswith(("UC", "@", "http")):
         found = find_channel(ref)
@@ -105,6 +126,7 @@ def resolve_channel_id(ref: str) -> Optional[str]:
     except Exception as e:
         log(f"chaîne introuvable {ref} : {e}")
         return None
+    # Two places where the page gives the id; YouTube changes its pages from time to time.
     for pat in (r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[\w-]{22})"',
                 r'"externalId":"(UC[\w-]{22})"'):
         m = re.search(pat, html)
@@ -115,6 +137,7 @@ def resolve_channel_id(ref: str) -> Optional[str]:
 
 
 def fetch_channel_rss(channel_id: str) -> list[Video]:
+    """The last 15 videos of a channel."""
     root = ET.fromstring(http_get(f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"))
     return [
         Video(
@@ -130,11 +153,15 @@ def fetch_channel_rss(channel_id: str) -> list[Video]:
 
 
 def fetch_channels(channel_ids: Iterable[str]) -> list[Video]:
-    """Lit plusieurs chaînes en parallèle ; une chaîne en panne n'arrête pas les autres."""
+    """Lit plusieurs chaînes en parallèle ; une chaîne en panne n'arrête pas les autres.
+
+    Read several channels at the same time; one that fails does not stop the others.
+    """
     ids = list(dict.fromkeys(channel_ids))
     blocked = False
 
     def one(cid: str):
+        # As soon as one channel is refused, the others are no longer requested.
         nonlocal blocked
         if blocked:
             return f"{cid} : non lue, YouTube demande de ralentir"
@@ -157,7 +184,10 @@ def fetch_channels(channel_ids: Iterable[str]) -> list[Video]:
 # ---------------------------------------------------------------- découverte par recherche
 
 def _search(query: str, sp: str, limit: int, country: str, lang: str) -> list[dict]:
-    """Une page de résultats YouTube, vue depuis un pays donné."""
+    """Une page de résultats YouTube, vue depuis un pays donné.
+
+    One page of YouTube results, seen from a given country.
+    """
     import yt_dlp
 
     params = urllib.parse.urlencode({"search_query": query, "gl": country, "hl": lang, "persist_gl": 1, "persist_hl": 1})
@@ -172,7 +202,10 @@ def _search(query: str, sp: str, limit: int, country: str, lang: str) -> list[di
 
 
 def search_channels(jobs: Iterable[tuple[str, str, str]], per_query: int, filters=SEARCH_FILTERS) -> list[str]:
-    """jobs = [(recherche, pays, langue)]. Identifiants des chaînes dont une vidéo récente répond."""
+    """jobs = [(recherche, pays, langue)]. Identifiants des chaînes dont une vidéo récente répond.
+
+    jobs = [(search, country, language)]. Ids of the channels that have a recent matching video.
+    """
     if API:
         after = (date.today() - timedelta(days=30)).isoformat()
         with ThreadPoolExecutor(6) as pool:
@@ -186,7 +219,10 @@ def search_channels(jobs: Iterable[tuple[str, str, str]], per_query: int, filter
 
 
 def find_channel(name: str, country: str = "FR", lang: str = "fr") -> Optional[dict]:
-    """La chaîne qui porte ce nom (la plus suivie en cas d'homonymes), ou None."""
+    """La chaîne qui porte ce nom (la plus suivie en cas d'homonymes), ou None.
+
+    The channel with this name (the most followed if there are several), or None.
+    """
     def plain(s: str) -> str:
         s = unicodedata.normalize("NFKD", (s or "").lower())
         return re.sub(r"[^a-z0-9]", "", s)
@@ -206,13 +242,20 @@ def find_channel(name: str, country: str = "FR", lang: str = "fr") -> Optional[d
 # ---------------------------------------------------------------- abonnés et pays d'une chaîne
 
 def parse_count(text: str) -> int:
-    """« 2.61M subscribers » -> 2610000."""
+    """« 2.61M subscribers » -> 2610000.
+
+    "2.61M subscribers" -> 2610000.
+    """
     m = re.match(r"([\d.,]+)\s*([KMB]?)", text)
     return round(float(m.group(1).replace(",", "")) * {"": 1, "K": 1e3, "M": 1e6, "B": 1e9}[m.group(2)]) if m else 0
 
 
 def channel_info(channel_id: str) -> Optional[dict]:
-    """{"subs": 392000, "country": "France", "avatar": "https://yt3..."} d'après la page « À propos ». None si illisible."""
+    """{"subs": 392000, "country": "France", "avatar": "https://yt3..."} d'après la page « À propos ». None si illisible.
+
+    {"subs": 392000, "country": "France", "avatar": "https://yt3..."} from the "About" page. None if
+    unreadable.
+    """
     try:
         html = http_get(f"https://www.youtube.com/channel/{channel_id}/about?hl=en&gl=US", retries=1)
     except Blocked:
@@ -229,7 +272,11 @@ def channel_info(channel_id: str) -> Optional[dict]:
 
 
 def channel_infos(channel_ids: Iterable[str], seconds: float = 600) -> dict[str, dict]:
-    """Fiches des chaînes. S'arrête au bout de `seconds` : YouTube ralentit parfois, le reste attendra demain."""
+    """Fiches des chaînes. S'arrête au bout de `seconds` : YouTube ralentit parfois, le reste attendra demain.
+
+    Records of the channels. Stops after `seconds`: YouTube sometimes slows down, the rest will wait until
+    tomorrow.
+    """
     ids = list(dict.fromkeys(channel_ids))
     if API:
         return {cid: {k: v for k, v in c.items() if k in ("subs", "country", "avatar")} for cid, c in API.channels(ids).items()}
@@ -258,7 +305,10 @@ _resolve_cache: dict[str, str] = {}
 
 
 def resolve_url(url: str) -> str:
-    """Suit les redirections d'un lien raccourci (bit.ly...) pour trouver la vraie marque."""
+    """Suit les redirections d'un lien raccourci (bit.ly...) pour trouver la vraie marque.
+
+    Follow the redirections of a short link (bit.ly...) to find the real brand.
+    """
     if url not in _resolve_cache:
         final = url
         try:
@@ -266,6 +316,7 @@ def resolve_url(url: str) -> str:
             with urllib.request.urlopen(req, timeout=6) as r:
                 final = r.geturl()
         except urllib.error.HTTPError as e:
+            # The site refuses robots, but its address is now known.
             final = e.geturl() or url  # le site refuse les robots, mais on connaît son adresse
         except Exception:
             pass

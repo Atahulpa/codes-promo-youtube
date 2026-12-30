@@ -2,6 +2,11 @@
 
 Les recherches brutes restent dans la base privée du petit serveur (dossier serveur/).
 Seuls les mots reconnus comme une vraie marque ou un vrai youtubeur sont écrits dans data/demandes.json.
+
+What visitors searched for on the site -> brands and YouTubers to look for on YouTube.
+
+Raw searches stay in the private database of the small server (serveur/ folder). Only words recognised as a
+real brand or a real YouTuber are written in data/demandes.json.
 """
 from __future__ import annotations
 
@@ -14,17 +19,24 @@ from concurrent.futures import ThreadPoolExecutor
 from . import fetch
 from .fetch import find_channel, log, search_channels
 
+# Words looked for per run, most requested first. With the key: two official searches per word, out of 100
+# per day.
 MAX_TERMS = 60
 MAX_TERMS_API = 12  # deux recherches officielles par mot, sur 100 par jour
 
 
 def plain(s: str) -> str:
+    """"L'Oréal" -> "loreal", to compare names."""
     s = unicodedata.normalize("NFKD", s.lower())
     return re.sub(r"[^a-z0-9]", "", s)
 
 
 def fetch_demand(url: str, token: str) -> dict:
-    """{"recherches": [{"terme", "pays", "fois", "sans_resultat"}], "copies": {id: n}, "votes": {id: [oui, non]}} ; vide si le serveur ne répond pas."""
+    """{"recherches": [{"terme", "pays", "fois", "sans_resultat"}], "copies": {id: n}, "votes": {id: [oui, non]}} ; vide si le serveur ne répond pas.
+
+    {"recherches": [{"terme", "pays", "fois", "sans_resultat"}], "copies": {id: n}, "votes": {id: [yes,
+    no]}}; empty if the server does not answer.
+    """
     empty = {"recherches": [], "copies": {}, "votes": {}}
     if not url or not token:
         return empty
@@ -38,9 +50,14 @@ def fetch_demand(url: str, token: str) -> dict:
 
 
 def look_up(searches: list[dict], cfg: dict, blocked) -> tuple[dict[str, dict], list[str]]:
-    """Cherche chaque mot sur YouTube. Renvoie ({channel_id: fiche demandée}, [chaînes qui parlent de la marque])."""
+    """Cherche chaque mot sur YouTube. Renvoie ({channel_id: fiche demandée}, [chaînes qui parlent de la marque]).
+
+    Look for each word on YouTube. Returns ({channel_id: requested record}, [channels that talk about the
+    brand]).
+    """
     lang_of = {c: lang for lang, m in cfg["markets"].items() for c in m["countries"]}
     terms: dict[str, dict] = {}
+    # Group the spellings of the same word ("Nike", "nike") and skip the excluded topics.
     for s in searches:
         key = plain(s["terme"])
         if len(key) >= 2 and not (blocked and blocked.search(s["terme"])):
@@ -57,7 +74,11 @@ def look_up(searches: list[dict], cfg: dict, blocked) -> tuple[dict[str, dict], 
 
 
 def confirmed(searches: list[dict], codes: list[dict], channels: dict[str, dict], old: dict) -> dict:
-    """La base publique des demandes : seulement ce qui correspond à une marque ou à une chaîne connue."""
+    """La base publique des demandes : seulement ce qui correspond à une marque ou à une chaîne connue.
+
+    The public list of requests: only what matches a known brand or channel.
+    The highest number ever seen is kept.
+    """
     brands = {plain(c["brand"]): c["brand"] for c in codes}
     counts = {plain(b): 0 for b in brands.values()}
     for c in codes:

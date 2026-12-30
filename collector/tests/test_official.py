@@ -1,4 +1,7 @@
-"""L'API officielle, avec de fausses réponses : aucun de ces tests n'appelle YouTube."""
+"""L'API officielle, avec de fausses réponses : aucun de ces tests n'appelle YouTube.
+
+The official API, with fake answers: none of these tests calls YouTube.
+"""
 import io
 import urllib.error
 from urllib.parse import parse_qs, urlparse
@@ -12,6 +15,7 @@ from collector.official import Api, Refused
 
 
 def fake(answers, calls=None):
+    """Replaces the network: gives the prepared answers and notes the calls."""
     def get(url, key):
         assert key == "cle" and "cle" not in url  # la clé ne doit jamais être dans l'adresse
         what, q = urlparse(url).path.rsplit("/", 1)[1], {k: v[0] for k, v in parse_qs(urlparse(url).query).items()}
@@ -22,6 +26,7 @@ def fake(answers, calls=None):
 
 
 def item(vid, day, text="…"):
+    """One line of a list of videos."""
     return {"snippet": {"title": "T", "channelTitle": "Zed", "description": text}, "contentDetails": {"videoId": vid, "videoPublishedAt": day + "T10:00:00Z"}}
 
 

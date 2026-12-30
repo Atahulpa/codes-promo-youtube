@@ -1,4 +1,7 @@
-"""Fusion des nouveaux codes avec la base existante (data/codes.json)."""
+"""Fusion des nouveaux codes avec la base existante (data/codes.json).
+
+Merges the new codes with the existing database (data/codes.json).
+"""
 from __future__ import annotations
 
 import hashlib
@@ -7,20 +10,28 @@ import unicodedata
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 
+# Videos kept per code. LATEST_FIELDS: fields replaced by those of the most recent video.
 MAX_SOURCES = 5
 LATEST_FIELDS = ("discount", "detail", "link", "category", "brand", "brand_domain")
 
 
 def _plain(name: str) -> str:
+    """Name without accents, spaces or capitals. "?" is kept: it stands for an unknown brand."""
     return re.sub(r"[^a-z0-9?]", "", unicodedata.normalize("NFKD", name.lower()))
 
 
 def _key(code: str, brand: str | None) -> str:
-    """Un code est unique par marque (« MICODE » existe chez Hostinger et chez Ubigi)."""
+    """Un code est unique par marque (« MICODE » existe chez Hostinger et chez Ubigi).
+
+    A code is unique per brand ("MICODE" exists at both Hostinger and Ubigi).
+    """
     return _plain(brand or "?") + "|" + code.upper()
 
 
 def _id(key: str) -> str:
+    """Short, stable id: the same code always gets the same one. Changing this would lose copies, votes and
+    favourites.
+    """
     return hashlib.sha1(key.encode()).hexdigest()[:10]
 
 
@@ -29,8 +40,15 @@ def harmonize(codes: list[dict]) -> None:
 
     « BEARS with BENEFITS » et « Bears with Benefits » viennent de deux vidéos
     différentes : on garde l'écriture la plus fréquente (à égalité, la moins criarde).
+
+    Same brand -> same name, same site, same category everywhere.
+
+    "BEARS with BENEFITS" and "Bears with Benefits" come from two different videos: the most frequent
+    spelling is kept (when equal, the one with fewer capitals).
     """
     groups: dict[str, list[dict]] = {}
+    # alias: every name or domain -> name of its group. Two entries are the same brand if they share a name
+    # or a domain.
     alias: dict[str, str] = {}
     for c in codes:
         name = _key("", c["brand"])
@@ -40,6 +58,7 @@ def harmonize(codes: list[dict]) -> None:
             alias.setdefault(c["brand_domain"], root)
     for c in codes:
         root = alias[_key("", c["brand"])]
+        # Follow the aliases to the end of the chain.
         while alias.get(root, root) != root:
             root = alias[root]
         groups.setdefault(root, []).append(c)
@@ -58,6 +77,11 @@ def refresh(codes: list[dict], book, blocked=None) -> list[dict]:
     """Repasse le dictionnaire des marques et les thèmes exclus sur les codes déjà enregistrés.
 
     Corriger brands.json ou config.json suffit donc à corriger toute la base, sans relire les vidéos.
+
+    Apply the brand dictionary and the excluded topics again to the codes already saved.
+
+    Correcting brands.json or config.json is therefore enough to correct the whole database, without reading
+    the videos again.
     """
     db: dict[str, dict] = {}
     for c in codes:
@@ -72,6 +96,7 @@ def refresh(codes: list[dict], book, blocked=None) -> list[dict]:
                 c.update(brand=brand.name, category=brand.category)
         elif _plain(c["brand"]) in book.not_brands:
             continue
+        # Two codes that become identical after the correction are merged.
         twin = db.setdefault(_key(c["code"], c["brand"]), c)
         if twin is not c:
             known = {s["video_id"] for s in twin["sources"]}
@@ -83,7 +108,11 @@ def refresh(codes: list[dict], book, blocked=None) -> list[dict]:
 
 
 def merge_offers(existing: list[dict], found: list[tuple[dict, dict]], codes: list[dict], max_age_days: int) -> list[dict]:
-    """Offres sans code : une par marque et par chaîne, la plus récente. Inutile si la chaîne a aussi un code."""
+    """Offres sans code : une par marque et par chaîne, la plus récente. Inutile si la chaîne a aussi un code.
+
+    Offers without a code: one per brand and channel, the most recent. Pointless if the channel also has a
+    code.
+    """
     db = {(o["sources"][0]["channel_id"], o["brand"]): o for o in existing}
     for offer, video in found:
         seen = video["published"][:10]
@@ -104,9 +133,14 @@ def verify(entries: list[dict], texts: dict[str, str | None]) -> list[dict]:
     """Retire les vidéos supprimées, et celles dont le youtubeur a enlevé le code (ou le lien) de la description.
 
     Une vidéo absente de `texts` n'a pas pu être vérifiée : on la garde.
+
+    Remove deleted videos, and those whose YouTuber took the code (or link) out of the description.
+
+    A video missing from `texts` could not be checked: it is kept.
     """
     kept, lost, total = [], 0, 0
     for e in entries:
+        # What must still be in the description: the code or, failing that, the link.
         proof = (e.get("code") or e["link"]).upper()
         good = [s for s in e["sources"] if s["video_id"] not in texts or proof in (texts[s["video_id"]] or "").upper()]
         total += len(e["sources"])
@@ -114,6 +148,7 @@ def verify(entries: list[dict], texts: dict[str, str | None]) -> list[dict]:
         if good:
             newest = max(s["published"] for s in good)
             kept.append(e if len(good) == len(e["sources"]) else {**e, "sources": good, "last_seen": newest, "first_seen": min(e["first_seen"], newest)})
+    # Too many losses at once: this is a breakdown, not a big clean-up.
     if total >= 50 and lost > total * .3:
         return entries  # trop de pertes d'un coup : c'est une panne, pas un grand ménage
     return kept
@@ -128,6 +163,7 @@ def merge(existing: list[dict], found: list[tuple[dict, dict]], max_age_days: in
         k = _key(promo["code"], promo.get("brand"))
         seen = (video.get("published") or today.isoformat())[:10]
         entry = db.get(k)
+        # Code never seen: create it. Otherwise complete it with the most recent information.
         if entry is None:
             entry = db[k] = {
                 "id": _id(k), "code": promo["code"],
@@ -154,6 +190,7 @@ def merge(existing: list[dict], found: list[tuple[dict, dict]], max_age_days: in
         del entry["sources"][MAX_SOURCES:]
         entry["lang"] = entry["sources"][0].get("lang") or entry["lang"]
 
+    # Codes not seen for max_age_days are forgotten.
     cutoff = (today - timedelta(days=max_age_days)).isoformat()
     kept = [e for e in db.values() if e["last_seen"] >= cutoff]
     harmonize(kept)

@@ -4,7 +4,10 @@ import test from "node:test";
 import { baseLocale } from "./d1-local.mjs";
 import worker, { nettoyer } from "./worker.js";
 
+// Run with: node --test serveur/worker.test.mjs (nothing to install: the D1 database is imitated with
+// Node's SQLite).
 const SITE = "https://atahulpa.github.io";
+// Blank server for each test. noter: send something. lire: read the totals.
 const env = (extra = {}) => ({ DB: baseLocale(), CLE: "cle-de-test", SITES: SITE, ...extra });
 const noter = (e, corps, origin = SITE) => worker.fetch(new Request("https://x/noter", { method: "POST", headers: { origin }, body: typeof corps === "string" ? corps : JSON.stringify(corps) }), e);
 const lire = async (e, cle = "cle-de-test") => worker.fetch(new Request("https://x/resume", { headers: { authorization: `Bearer ${cle}` } }), e);

@@ -2,6 +2,11 @@
 
 python -m collector.pages : à lancer après la collecte, juste avant de publier. Ces pages ne sont pas gardées dans git.
 Elles reprennent site/index.html : app.js s'y branche ensuite et les rend interactives.
+
+A real page per brand and per YouTuber (for search engines and shared links).
+
+python -m collector.pages: run it after the collection, just before publishing. These pages are not kept in
+git. They reuse site/index.html: app.js then takes over and makes them interactive.
 """
 from __future__ import annotations
 
@@ -21,23 +26,32 @@ MONTHS = "janvier février mars avril mai juin juillet août septembre octobre n
 
 
 def discount(c: dict) -> str:
+    """Discount ready to print: real minus sign, and no line break between the number and its unit."""
     return re.sub(r"(\d)\s?(?=[%€])", "\\1\u00a0", re.sub(r"-(?=\d)", "−", c.get("discount") or ""))
 
 
 def strength(c: dict) -> tuple:
-    """Pour choisir la réduction du titre : un pourcentage net d'abord, le plus grand."""
+    """Pour choisir la réduction du titre : un pourcentage net d'abord, le plus grand.
+
+    To choose the discount of the title: a clear percentage first, the largest one.
+    """
     d = c["discount"]
     m = re.fullmatch(r"-(\d+)\s?(%|€)", d)
     return (bool(c.get("code")), bool(m), "FR" in c["countries"], int(m.group(1)) if m else 0)
 
 
 def row(c: dict, with_brand: bool) -> str:
+    """One line of the page: code, discount, condition, YouTubers."""
     who = ", ".join(dict.fromkeys(s["c"] for s in c["sources"]))
     parts = [escape(c["brand"]) if with_brand else "", escape(discount(c)), escape(c.get("detail") or ""), f"donné par {escape(who)}"]
     return f'<li><strong>{escape(c.get("code") or "Offre sans code")}</strong> : {", ".join(p for p in parts if p)}</li>'
 
 
 def page(template: str, base: str, url: str, title: str, text: str, heading: str, body: str) -> str:
+    """Turn the home page into another page: title, description, addresses, content.
+    WARNING: it looks for exact pieces of index.html (<!--tete-->, id="title", id="results"...). If you
+    change them there, change them here.
+    """
     head = (f'<link rel="canonical" href="{escape(url)}">\n  <meta property="og:type" content="website">\n  <meta property="og:locale" content="fr_FR">\n'
             f'  <meta property="og:title" content="{escape(title)}">\n  <meta property="og:description" content="{escape(text)}">\n'
             f'  <meta property="og:url" content="{escape(url)}">\n')
@@ -52,6 +66,7 @@ def page(template: str, base: str, url: str, title: str, text: str, heading: str
 
 
 def main() -> None:
+    """Write the brand, YouTuber and category folders, then 404.html and sitemap.xml."""
     cfg = load(CONFIG, {})
     home = cfg["site_url"].rstrip("/") + "/"
     template = (SITE / "index.html").read_text(encoding="utf-8")
@@ -60,6 +75,7 @@ def main() -> None:
     about = json.loads(ABOUT.read_text(encoding="utf-8"))
     brands, people, cats = defaultdict(list), defaultdict(list), defaultdict(list)
     newest = sorted(codes.values(), key=lambda c: c["last_seen"], reverse=True)
+    # French codes first.
     for c in sorted(newest, key=lambda c: (not c.get("code"), "FR" not in c["countries"])):  # les codes français d'abord
         brands[c["brand"]].append(c)
         cats[c["category"]].append(c)
@@ -70,6 +86,7 @@ def main() -> None:
     month = f"{MONTHS[today.month - 1]} {today.year}"
     urls = [home]
     for folder, groups in (("marque", brands), ("youtubeur", people), ("categorie", cats)):
+        # Start from an empty folder: a brand without codes loses its page.
         shutil.rmtree(SITE / folder, ignore_errors=True)
         done = set()
         for name, items in groups.items():
@@ -78,11 +95,13 @@ def main() -> None:
                 continue
             done.add(s)
             url = f"{home}{folder}/{s}/"
+            # k: codes, p: partner links, o: offers. n becomes "3 codes et 1 offre sans code".
             k = sum(bool(c.get("code")) for c in items)
             p = sum(c.get("discount") == PARTNER for c in items)
             o = len(items) - k - p
             n = [t for t in (k and f'{k} code{"s" * (k > 1)}', o and f'{o} offre{"s" * (o > 1)} sans code', p and f'{p} lien{"s" * (p > 1)} partenaire{"s" * (p > 1)}') if t]
             n = " et ".join([", ".join(n[:-1]), n[-1]] if n[1:] else n)
+            # Texts of the three kinds of pages: title of the tab, description for search engines, heading.
             if folder == "marque":
                 best = max((c for c in items if c.get("discount") and c["discount"] != PARTNER), key=strength, default={})
                 best = discount(best)

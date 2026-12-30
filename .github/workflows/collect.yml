@@ -1,17 +1,22 @@
 name: Collecte des codes promo
 
+# Runs on GitHub: tests, then collection, then publication of the site.
+# WARNING: pushing to main publishes the site (without collecting).
 on:
+  # Every day around 6 or 7 am Paris time (17 5 = 5:17 UTC); workflow_dispatch adds a "Run workflow" button
   schedule:
     - cron: "17 5 * * *"   # tous les jours vers 6h (heure de Paris)
   workflow_dispatch:        # bouton "Run workflow" pour lancer à la main
   push:
     branches: [main]
 
+# Rights: write the new codes (contents) and publish the site (pages, id-token)
 permissions:
   contents: write
   pages: write
   id-token: write
 
+# Never two collections at the same time
 concurrency:
   group: collect
   cancel-in-progress: false
@@ -48,6 +53,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Collecte
         run: python -m collector
+        # Optional: free YouTube key, and database of the visitors' searches (see serveur/README.md)
         env:   # facultatifs : la clé gratuite de YouTube, et la base des recherches des visiteurs (voir serveur/README.md)
           YOUTUBE_KEY: ${{ secrets.YOUTUBE_KEY }}
           RECHERCHES_URL: ${{ secrets.RECHERCHES_URL }}
@@ -62,6 +68,7 @@ jobs:
           git pull --rebase --autostash origin main
           git push
 
+  # Publishes after a successful collection, or directly when code is pushed
   deploy:
     needs: [test, collect]
     # Publie après une collecte réussie, ou directement quand on pousse du code.

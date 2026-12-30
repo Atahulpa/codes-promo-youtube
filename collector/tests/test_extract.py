@@ -1,10 +1,16 @@
-"""Descriptions types (FR/EN) -> codes attendus. Lancer : pytest collector/tests"""
+"""Descriptions types (FR/EN) -> codes attendus. Lancer : pytest collector/tests
+
+Typical descriptions -> expected codes. Run with: pytest collector/tests
+When the site shows a wrong code, copy its description here first, then correct extract.py until the test
+passes.
+"""
 import pytest
 
 from collector.extract import find_expiry, detect_lang, extract_codes, extract_offers, find_discount
 
 
 def codes(desc, channel=""):
+    """Shortcut: codes of a description."""
     return {p.code.upper(): p for p in extract_codes(desc, channel=channel)}
 
 
@@ -254,6 +260,7 @@ def test_eight_languages(text, lang):
 
 
 def offers(desc, **kw):
+    """Shortcut: offers without a code of a description."""
     from collector.extract import extract_offers
     return [(o["brand"], o["discount"]) for o in extract_offers(desc, codes=extract_codes(desc), **kw)]
 
