@@ -11,9 +11,11 @@ import unicodedata
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
+from . import fetch
 from .fetch import find_channel, log, search_channels
 
 MAX_TERMS = 60
+MAX_TERMS_API = 12  # deux recherches officielles par mot, sur 100 par jour
 
 
 def plain(s: str) -> str:
@@ -22,8 +24,8 @@ def plain(s: str) -> str:
 
 
 def fetch_demand(url: str, token: str) -> dict:
-    """{"recherches": [{"terme", "pays", "fois", "sans_resultat"}], "copies": {id: n}} ; vide si le serveur ne répond pas."""
-    empty = {"recherches": [], "copies": {}}
+    """{"recherches": [{"terme", "pays", "fois", "sans_resultat"}], "copies": {id: n}, "votes": {id: [oui, non]}} ; vide si le serveur ne répond pas."""
+    empty = {"recherches": [], "copies": {}, "votes": {}}
     if not url or not token:
         return empty
     req = urllib.request.Request(url.rstrip("/") + "/resume", headers={"Authorization": f"Bearer {token}", "User-Agent": "codes-promo-collector"})
@@ -44,7 +46,7 @@ def look_up(searches: list[dict], cfg: dict, blocked) -> tuple[dict[str, dict], 
         if len(key) >= 2 and not (blocked and blocked.search(s["terme"])):
             t = terms.setdefault(key, {"terme": s["terme"], "pays": s["pays"], "fois": 0})
             t["fois"] += s["fois"]
-    top = sorted(terms.values(), key=lambda t: -t["fois"])[:MAX_TERMS]
+    top = sorted(terms.values(), key=lambda t: -t["fois"])[:MAX_TERMS_API if fetch.API else MAX_TERMS]
     where = [(t, t["pays"] if t["pays"] in lang_of else "FR") for t in top]
     with ThreadPoolExecutor(6) as pool:
         people = list(pool.map(lambda w: find_channel(w[0]["terme"], w[1], lang_of.get(w[1], "fr")), where))

@@ -15,8 +15,8 @@ from .demand import confirmed, fetch_demand, look_up
 from .export import export
 from .extract import BrandBook, detect_lang, extract_codes, extract_offers
 from .fetch import (SEARCH_FILTERS, WORKERS, Video, channel_infos, fetch_channels, log, resolve_channel_id,
-                    resolve_url, search_channels)
-from .merge import merge, merge_offers, refresh
+                    resolve_url, search_channels, use_key)
+from .merge import merge, merge_offers, refresh, verify
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = Path(__file__).with_name("config.json")
@@ -27,7 +27,10 @@ CHANNEL_IDS = ROOT / "data" / "channel_ids.json"      # @pseudo de la config -> 
 CHANNELS = ROOT / "data" / "channels.json"            # chaînes qui donnent des codes : abonnés, pays...
 OFFERS = ROOT / "data" / "offers.json"                # réductions par simple lien, sans code
 DEMANDS = ROOT / "data" / "demandes.json"             # marques et youtubeurs cherchés par les visiteurs
+HISTORY = ROOT / "data" / "history.json"              # chaînes dont l'API a déjà lu les 6 derniers mois
 MAX_SEEN = 120000
+HISTORY_UNITS = 1500                                  # part du quota gratuit réservée chaque jour aux anciennes vidéos
+SEARCHES_PER_DAY = 65                                 # recherches officielles par jour, sur 100
 
 
 def load(path: Path, default):
@@ -112,6 +115,8 @@ def main() -> int:
     offers: list[dict] = load(OFFERS, [])
     db["codes"] = refresh(db["codes"], BrandBook(), blocked)
 
+    api = None if args.export_only else use_key(os.environ.get("YOUTUBE_KEY", ""))
+
     # 0. Ce que les visiteurs du site ont cherché.
     demand = fetch_demand(os.environ.get("RECHERCHES_URL", ""), os.environ.get("RECHERCHES_CLE", ""))
     asked_for = demand["recherches"]
@@ -130,12 +135,24 @@ def main() -> int:
         if not args.no_search:
             jobs = [(q, m["country"], lang) for lang, m in cfg["markets"].items() for q in m["queries"]]
             filters = SEARCH_FILTERS if args.full_search else (SEARCH_FILTERS[today.toordinal() % len(SEARCH_FILTERS)],)
+            if api:  # un morceau différent de la liste chaque jour
+                start = today.toordinal() * SEARCHES_PER_DAY % len(jobs)
+                jobs = (jobs[start:] + jobs[:start])[:SEARCHES_PER_DAY]
+                filters = filters[:1]
             searched = search_channels(jobs, cfg.get("search_per_query", 30), filters)
         log(f"chaînes : {len(followed)} choisies, {len(loyal)} fidèles, {len(searched)} trouvées par recherche, "
             f"{len(asked)} youtubeurs demandés par les visiteurs")
 
         # 2. Lire leurs vidéos récentes.
         videos = {v.video_id: v for v in fetch_channels([*followed, *loyal, *about, *searched])}
+        history: dict[str, str] = load(HISTORY, {})
+        if api:  # les flux s'arrêtent à 15 vidéos : l'API complète avec les 6 derniers mois, une fois par chaîne
+            todo = [c for c in dict.fromkeys([*followed, *loyal]) if c not in history]
+            old, read = api.histories(todo, (today - timedelta(days=max_age)).isoformat(), HISTORY_UNITS)
+            for v in old:
+                videos.setdefault(v["video_id"], Video(**v))
+            history.update(dict.fromkeys(read, today.isoformat()))
+            log(f"API : {len(old)} vidéos des 6 derniers mois lues sur {len(read)} chaînes, encore {len(todo) - len(read)} à lire")
         if not videos:
             log("aucune vidéo lue : YouTube est injoignable, la base n'est pas modifiée")
             return 1
@@ -147,6 +164,11 @@ def main() -> int:
         found = extract_all(new, cfg, blocked)
         db["codes"] = merge(db["codes"], found, max_age)
         offers = merge_offers(offers, extract_links(new, cfg, blocked), db["codes"], max_age)
+        if api:
+            texts = api.texts(s["video_id"] for e in [*db["codes"], *offers] for s in e["sources"])
+            before = len(db["codes"]), len(offers)
+            db["codes"], offers = verify(db["codes"], texts), verify(offers, texts)
+            log(f"API : {len(texts)} vidéos vérifiées, {before[0] - len(db['codes'])} codes et {before[1] - len(offers)} offres retirés par leur youtubeur")
         save(OFFERS, offers)
         log(f"{len(videos)} vidéos lues, {len(new)} nouvelles, {len(found)} codes trouvés → base de {len(db['codes'])} codes")
         known = set(seen)
@@ -158,20 +180,23 @@ def main() -> int:
         save(SEEN, seen)
         save(CHANNEL_IDS, channel_ids)
         save_channels(channels)
+        if api:
+            save(HISTORY, history)
 
         # 4. Abonnés et pays des chaînes qui donnent des codes.
-        look = to_look_up(channels, today.isoformat(), cfg["follow"]["look_up_per_run"])
+        look = [c for c, i in channels.items() if i.get("codes") or i.get("offers") or i.get("asked")] if api else \
+            to_look_up(channels, today.isoformat(), cfg["follow"]["look_up_per_run"])
         infos = channel_infos(look)
         for cid, info in infos.items():
             channels[cid].update(info, checked=today.isoformat())
-        log(f"{len(infos)} fiches de chaînes lues sur {len(look)}")
+        log(f"{len(infos)} fiches de chaînes lues sur {len(look)}" + (f" ; quota utilisé : {api.units} unités, {api.searches} recherches" if api else ""))
         save_channels(channels)
 
     # 5. Base publique des demandes, puis fichiers du site.
     if asked_for:
         save(DEMANDS, confirmed(asked_for, db["codes"], channels, load(DEMANDS, {})))
     cfg["_always"] = set(channel_ids.values())
-    index = export(db["codes"], channels, cfg, SITE_DATA, demand["copies"], offers)
+    index = export(db["codes"], channels, cfg, SITE_DATA, demand["copies"], offers, demand["votes"])
     log(f"site : {index['total']} codes, {index['offers']} offres sans code, {index['brands']} marques, {index['people']} youtubeurs, pays {index['countries']}")
     return 0
 

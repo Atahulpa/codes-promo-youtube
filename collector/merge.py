@@ -100,6 +100,25 @@ def merge_offers(existing: list[dict], found: list[tuple[dict, dict]], codes: li
     return sorted(kept, key=lambda o: (o["last_seen"], o["id"]), reverse=True)
 
 
+def verify(entries: list[dict], texts: dict[str, str | None]) -> list[dict]:
+    """Retire les vidéos supprimées, et celles dont le youtubeur a enlevé le code (ou le lien) de la description.
+
+    Une vidéo absente de `texts` n'a pas pu être vérifiée : on la garde.
+    """
+    kept, lost, total = [], 0, 0
+    for e in entries:
+        proof = (e.get("code") or e["link"]).upper()
+        good = [s for s in e["sources"] if s["video_id"] not in texts or proof in (texts[s["video_id"]] or "").upper()]
+        total += len(e["sources"])
+        lost += len(e["sources"]) - len(good)
+        if good:
+            newest = max(s["published"] for s in good)
+            kept.append(e if len(good) == len(e["sources"]) else {**e, "sources": good, "last_seen": newest, "first_seen": min(e["first_seen"], newest)})
+    if total >= 50 and lost > total * .3:
+        return entries  # trop de pertes d'un coup : c'est une panne, pas un grand ménage
+    return kept
+
+
 def merge(existing: list[dict], found: list[tuple[dict, dict]], max_age_days: int) -> list[dict]:
     """found = [(code, vidéo), ...]. Les infos de la vidéo la plus récente gagnent."""
     db = {_key(c["code"], c.get("brand")): c for c in existing}

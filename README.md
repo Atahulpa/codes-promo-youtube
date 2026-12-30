@@ -39,6 +39,17 @@ de codes, sans rien garder sur les personnes. Chaque matin, la collecte lit cett
 youtubeurs sur YouTube, et les ajoute à `data/demandes.json`. Tant qu'il n'est pas installé, le site marche sans,
 et rien n'est envoyé. Installation : [serveur/README.md](serveur/README.md).
 
+## La clé gratuite de YouTube (facultative)
+
+Sans clé, le robot lit les 15 dernières vidéos de chaque chaîne. Avec le secret `YOUTUBE_KEY`
+(Settings → Secrets and variables → Actions), [official.py](collector/official.py) ajoute, dans le quota gratuit :
+
+- les vidéos des 6 derniers mois, une fois par chaîne ;
+- la vérification quotidienne de toutes les vidéos citées : un code retiré par son youtubeur quitte le site ;
+- la recherche et les fiches de chaînes par la voie officielle, à la place de la lecture des pages YouTube.
+
+Si la clé est refusée ou le quota épuisé, la collecte continue avec les flux publics. Ne jamais écrire la clé dans un fichier.
+
 ## Régler
 
 | Je veux… | Où |
@@ -68,6 +79,6 @@ Lancer une collecte à la main sur GitHub : onglet **Actions** → *Collecte des
 
 - Personne ne teste les codes : le site montre la date de la vidéo, pas une garantie.
 - Les codes montrés à l'écran ou dits à l'oral, sans être écrits dans la description, sont invisibles.
-- Seules les 15 dernières vidéos de chaque chaîne sont lisibles : un code plus ancien n'est là que s'il a déjà été relevé.
+- Sans la clé YouTube, seules les 15 dernières vidéos de chaque chaîne sont lisibles : un code plus ancien n'est là que s'il a déjà été relevé.
 - Si YouTube demande de ralentir, la collecte s'arrête là et reprend le lendemain.
 - Une marque inconnue du dictionnaire peut avoir un nom approximatif ou tomber dans « Autre ».

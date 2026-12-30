@@ -15,3 +15,6 @@ site/sitemap.xml
 # Clés du petit serveur, en local
 serveur/.dev.vars
 serveur/.wrangler/
+
+# Documents personnels (PDF de présentation)
+presentation/

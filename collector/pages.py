@@ -45,7 +45,7 @@ def page(template: str, base: str, url: str, title: str, text: str, heading: str
     out = re.sub(r"<title>.*?</title>", lambda _: f"<title>{escape(title)}</title>", out)
     out = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + escape(text), out)
     out = out.replace('<html lang="fr">', f'<html lang="fr" data-base="{base}">')
-    out = re.sub(r'(href|src)="(style\.css|app\.js|favicon\.svg|data/index\.json)', rf'\1="{base}\2', out).replace('href="./"', f'href="{base}"')
+    out = re.sub(r'(href|src)="(style\.css|app\.js|favicon\.svg|mentions\.html|data/index\.json)', rf'\1="{base}\2', out).replace('href="./"', f'href="{base}"')
     out = re.sub(r'(<h1 id="title">).*?(</h1>)', lambda m: m.group(1) + heading + m.group(2), out)
     out = out.replace('<header id="hero" class="hero">', '<header id="hero" class="hero mini">')
     return out.replace('<div id="results" class="grid"></div>', f'<div id="results" class="grid"><ul class="plain">{body}</ul></div>')

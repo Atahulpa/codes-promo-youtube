@@ -1,4 +1,4 @@
-"""Récupération des vidéos YouTube, sans clé API.
+"""Récupération des vidéos YouTube. Marche sans clé ; avec la clé gratuite, voir official.py.
 
 Tout passe par les flux RSS publics des chaînes : ils contiennent la description
 complète des 15 dernières vidéos et restent accessibles depuis les serveurs GitHub
@@ -18,7 +18,10 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
+from datetime import date, timedelta
 from typing import Iterable, Optional
+
+from .official import Api
 
 UA = "Mozilla/5.0 (compatible; promo-codes-collector/2.0)"
 WORKERS = 8
@@ -31,6 +34,15 @@ NS = {
 # et « ce mois-ci » par nombre de vues (les gros youtubeurs).
 SEARCH_FILTERS = ("CAI%3D", "EgIIBA%3D%3D", "CAMSBAgEEAE%3D")
 CHANNEL_FILTER = "EgIQAg%3D%3D"  # seulement des chaînes
+ORDERS = dict(zip(SEARCH_FILTERS, ("date", "relevance", "viewCount")))  # les mêmes tris, pour l'API
+
+API: Optional[Api] = None  # rempli par use_key()
+
+
+def use_key(key: str) -> Optional[Api]:
+    global API
+    API = Api(key.strip(), log) if key and key.strip() else None
+    return API
 
 
 @dataclass
@@ -84,6 +96,9 @@ def resolve_channel_id(ref: str) -> Optional[str]:
     m = re.search(r"(?:^|/channel/)(UC[\w-]{22})$", ref)
     if m:
         return m.group(1)
+    if API:
+        handle = re.search(r"@[^/?\s]+", ref)
+        return API.by_handle(handle.group(0)) if handle else None
     url = ref if ref.startswith("http") else "https://www.youtube.com/@" + ref.lstrip("@")
     try:
         html = http_get(url)
@@ -158,6 +173,12 @@ def _search(query: str, sp: str, limit: int, country: str, lang: str) -> list[di
 
 def search_channels(jobs: Iterable[tuple[str, str, str]], per_query: int, filters=SEARCH_FILTERS) -> list[str]:
     """jobs = [(recherche, pays, langue)]. Identifiants des chaînes dont une vidéo récente répond."""
+    if API:
+        after = (date.today() - timedelta(days=30)).isoformat()
+        with ThreadPoolExecutor(6) as pool:
+            found = pool.map(lambda j: API.search(j[0], j[1], j[2], ORDERS.get(j[3], "relevance"), after),
+                             [(*job, sp) for job in jobs for sp in filters])
+            return list(dict.fromkeys(cid for ids in found for cid in ids))
     todo = [(q, sp, per_query, country, lang) for q, country, lang in jobs for sp in filters]
     with ThreadPoolExecutor(WORKERS) as pool:
         found = [e["channel_id"] for entries in pool.map(lambda j: _search(*j), todo) for e in entries]
@@ -170,6 +191,11 @@ def find_channel(name: str, country: str = "FR", lang: str = "fr") -> Optional[d
         s = unicodedata.normalize("NFKD", (s or "").lower())
         return re.sub(r"[^a-z0-9]", "", s)
 
+    if API:
+        found = API.channels(API.search(name, country, lang, kind="channel"))
+        same = [{"id": cid, "name": c["name"], "subs": c.get("subs", 0)} for cid, c in found.items()
+                if plain(name) and plain(name) in (plain(c["name"]), plain(c["handle"]))]
+        return max(same, key=lambda c: c["subs"], default=None)
     same = [e for e in _search(name, CHANNEL_FILTER, 10, country, lang)
             if plain(name) and plain(name) in (plain(e.get("channel") or e.get("title")), plain(e.get("uploader_id")))]
     best = max(same, key=lambda e: e.get("channel_follower_count") or 0, default=None)
@@ -205,6 +231,8 @@ def channel_info(channel_id: str) -> Optional[dict]:
 def channel_infos(channel_ids: Iterable[str], seconds: float = 600) -> dict[str, dict]:
     """Fiches des chaînes. S'arrête au bout de `seconds` : YouTube ralentit parfois, le reste attendra demain."""
     ids = list(dict.fromkeys(channel_ids))
+    if API:
+        return {cid: {k: v for k, v in c.items() if k in ("subs", "country", "avatar")} for cid, c in API.channels(ids).items()}
     end = time.monotonic() + seconds
     blocked = False
 

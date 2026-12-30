@@ -12,6 +12,7 @@ from .channels import country_of
 
 FIELDS = ("id", "code", "brand", "brand_domain", "category", "discount", "detail", "expires", "link", "last_seen", "first_seen")
 SHOWN_SOURCES = 3
+MIN_VOTES = 3  # en dessous, un seul visiteur pourrait décider pour tout le monde
 ABOUT = Path(__file__).with_name("about.json")  # une phrase par marque, écrite à la main
 
 
@@ -43,7 +44,8 @@ def write_json(path: Path, data) -> None:
     tmp.replace(path)
 
 
-def public_codes(codes: list[dict], channels: dict[str, dict], cfg: dict, today: str, copies: dict[str, int] | None = None) -> list[dict]:
+def public_codes(codes: list[dict], channels: dict[str, dict], cfg: dict, today: str, copies: dict[str, int] | None = None,
+                 votes: dict[str, list[int]] | None = None) -> list[dict]:
     """Codes à montrer : pas expirés, donnés par au moins une chaîne assez suivie."""
     markets, minimum = cfg["markets"], cfg["follow"]["min_subscribers_shown"]
     always = set(cfg.get("_always", ()))
@@ -70,20 +72,22 @@ def public_codes(codes: list[dict], channels: dict[str, dict], cfg: dict, today:
                           for s, _ in ok[:SHOWN_SOURCES]]
         if copies and copies.get(c["id"]):
             row["copies"] = copies[c["id"]]
+        if votes and sum(votes.get(c["id"], ())) >= MIN_VOTES:
+            row["votes"] = votes[c["id"]]  # [ça marche, ça ne marche pas] sur 30 jours
         out.append(row)
     return out
 
 
 def export(codes: list[dict], channels: dict[str, dict], cfg: dict, folder: Path, copies: dict[str, int] | None = None,
-           offers: list[dict] = ()) -> dict:
+           offers: list[dict] = (), votes: dict[str, list[int]] | None = None) -> dict:
     now = datetime.now(timezone.utc)
-    rows = public_codes(codes, channels, cfg, now.date().isoformat(), copies)
+    rows = public_codes(codes, channels, cfg, now.date().isoformat(), copies, votes)
     by_lang: dict[str, list[dict]] = defaultdict(list)
     links: dict[str, list[dict]] = defaultdict(list)
     for r in rows:
         for lang in r.pop("langs"):
             by_lang[lang].append(r)
-    offer_rows = public_codes(offers, channels, cfg, now.date().isoformat(), copies)
+    offer_rows = public_codes(offers, channels, cfg, now.date().isoformat(), copies, votes)
     for r in offer_rows:
         for lang in r.pop("langs"):
             links[lang].append(r)

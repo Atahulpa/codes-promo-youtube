@@ -97,6 +97,10 @@
     c.value = n * upto * (!m || m[2] === "%" ? 1 : m[2] ? Math.min(1, 40 / n) * (m[2] === "R$" || m[2] === "zł" ? .3 : 1) : 3);
     // Les codes Amazon, Temu... ne valent souvent que pour un seul produit : ils passent après.
     c.rank = Math.exp(-c.age / 30) * 3 - (c.category === "Généraliste" ? 3 : 0) + Math.min(c.value, 40) / 20 + (c.link ? .5 : 0) + Math.log10(1 + Math.max(0, ...c.sources.map((s) => people.get(s.id)?.s || 0))) / 3 + (c.discount && c.discount !== PARTNER ? 1 : 0) + Math.log2(1 + (c.copies || 0)) / 3;
+    // Votes des visiteurs sur 30 jours : un code souvent signalé comme mort passe après les autres.
+    const [yes, no] = c.votes || [0, 0];
+    c.dead = no >= 3 && no > yes * 2;
+    if (yes + no) c.rank += c.dead ? -4 : (yes - no) / (yes + no);
     return c;
   }
 
@@ -224,6 +228,39 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.remove("on"), 2600);
   }
 
+  // « Ce code marche ? » : un vote par code et par navigateur, à nouveau possible après 30 jours.
+  const votes = (() => {
+    try { return Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem("votes") || "{}")).filter(([, t]) => Date.now() - t < 30 * DAY)); } catch { return {}; }
+  })();
+  function feedback(c) {
+    const [yes, no] = c.votes || [0, 0];
+    const score = yes + no > 0 && el("p", { className: c.dead ? "score dead" : "score" }, c.dead ? `Signalé expiré par ${no} visiteurs sur ${yes + no}` : `Marche pour ${yes} visiteur${yes > 1 ? "s" : ""} sur ${yes + no}`);
+    if (!SERVER) return score;
+    const thanks = () => el("p", { className: "thanks" }, "Merci pour ton avis !");
+    if (votes[c.id]) return el("div", { className: "vote" }, score, thanks());
+    const what = c.code ? `Le code ${c.code}` : `L'offre ${c.brand}`;
+    const ask = el("div", { className: "ask" }, el("span", {}, c.code ? "Ce code marche ?" : "Cette offre marche ?"));
+    for (const [label, works] of [["Oui", true], ["Non", false]]) {
+      const b = el("button", { type: "button", aria: { "aria-label": `${what} ${works ? "marche" : "ne marche pas"}` } }, label);
+      b.onclick = async () => {
+        for (const x of ask.querySelectorAll("button")) x.disabled = true;
+        try {
+          const r = await fetch(`${SERVER}/noter`, { method: "POST", body: JSON.stringify({ vote: c.id, marche: works }), credentials: "omit", referrerPolicy: "origin" });
+          if (!r.ok) throw new Error(r.status);
+        } catch {
+          for (const x of ask.querySelectorAll("button")) x.disabled = false;
+          return toast("Ton avis n'est pas parti. Réessaie dans une minute.");
+        }
+        votes[c.id] = Date.now();
+        try { localStorage.setItem("votes", JSON.stringify(votes)); } catch { /* navigation privée */ }
+        ask.replaceWith(thanks());
+        toast(works ? "Merci ! Ton avis aide les autres." : "Merci, c'est signalé.");
+      };
+      ask.append(b);
+    }
+    return el("div", { className: "vote" }, score, ask);
+  }
+
   function ticket(c, extra = 0) {
     const src = c.sources[0] || {};
     const heart = el("button", { type: "button", className: "heart", aria: { "aria-pressed": favs.has(c.id), "aria-label": c.code ? `Garder le code ${c.code}` : `Garder l'offre ${c.brand}` } });
@@ -252,6 +289,7 @@
         deal(c), el("p", { className: "detail" }, c.detail ? c.detail[0].toUpperCase() + c.detail.slice(1) : c.discount === PARTNER ? "Aucune réduction annoncée dans la vidéo" : "")),
       el("div", { className: "tail" }, btn,
         (end || c.copies > 2) && el("p", { className: days !== null && days <= 7 ? "end soon" : "end" }, [end, c.copies > 2 && `Copié ${c.copies} fois cette semaine`].filter(Boolean).join(" · ")),
+        feedback(c),
         !chez && el("div", { className: "giver" }, photo(src.channel, info),
           el("div", {}, link({ channel: src.channel }, src.channel || "YouTube"), el("span", {}, fans))),
         el("div", { className: "others" },
@@ -318,7 +356,7 @@
     if (n) $("elsewhere").replaceChildren(el("button", { type: "button", className: "clear", onclick: () => go({ country: "*" }, false) }, `Voir aussi ${plural(n, "code")} d'autres pays`));
   }
 
-  const HOME = { title: document.documentElement.dataset.base ? "Tu vas acheter\u00a0? Un youtubeur a peut-être un code." : $("title").textContent, page: "Codes promo des youtubeurs" };
+  const HOME = { title: document.documentElement.dataset.base ? "Tu vas acheter quelque chose\u00a0? Un youtubeur a peut-\u2060être un code promo." : $("title").textContent, page: "Codes promo des youtubeurs" };
   function header() {
     const view = state.brand || state.channel;
     $("hero").classList.toggle("mini", !!view);

@@ -91,3 +91,9 @@ def test_reading_channels_stops_when_blocked(monkeypatch):
     monkeypatch.setattr(fetch, "fetch_channel_rss", rss)
     monkeypatch.setattr(fetch, "WORKERS", 1)
     assert fetch.fetch_channels(["a", "b", "c"]) == [] and calls == ["a"]
+
+
+def test_les_votes_comptent_a_partir_de_trois():
+    show = lambda v: public_codes([code()], {"UC1": {"subs": 50000}}, CFG, "2026-12-29", None, {code()["id"]: v})[0].get("votes")
+    assert show([2, 1]) == [2, 1]
+    assert show([1, 1]) is None

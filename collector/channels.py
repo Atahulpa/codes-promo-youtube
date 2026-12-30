@@ -15,7 +15,8 @@ def country_of(lang: str, info: dict, markets: dict) -> str:
 
     Un youtubeur français installé à Dubaï reste donc rangé en France.
     """
-    code = COUNTRY_CODES.get(info.get("country") or "")
+    country = info.get("country") or ""  # « France » (page YouTube) ou « FR » (API)
+    code = COUNTRY_CODES.get(country) or (country if country in COUNTRY_CODES.values() else None)
     market = markets.get(lang)
     if market:
         return code if code in market["countries"] else market["country"]

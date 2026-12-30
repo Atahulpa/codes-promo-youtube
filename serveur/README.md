@@ -1,6 +1,6 @@
 # Le petit serveur des recherches
 
-Il compte ce que les visiteurs cherchent (mot, pays, jour) et les codes copiés. Il ne garde ni nom, ni adresse IP,
+Il compte ce que les visiteurs cherchent (mot, pays, jour), les codes copiés et les votes « Ce code marche ? ». Il ne garde ni nom, ni adresse IP,
 ni cookie ; les e-mails, numéros et phrases sont jetés. Tout est effacé après 120 jours. L'offre gratuite de
 Cloudflare suffit largement.
 

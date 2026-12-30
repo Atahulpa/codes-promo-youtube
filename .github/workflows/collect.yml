@@ -48,7 +48,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Collecte
         run: python -m collector
-        env:   # facultatif : la base des recherches des visiteurs (voir serveur/README.md)
+        env:   # facultatifs : la clé gratuite de YouTube, et la base des recherches des visiteurs (voir serveur/README.md)
+          YOUTUBE_KEY: ${{ secrets.YOUTUBE_KEY }}
           RECHERCHES_URL: ${{ secrets.RECHERCHES_URL }}
           RECHERCHES_CLE: ${{ secrets.RECHERCHES_CLE }}
       - name: Enregistrer les nouveaux codes

@@ -1,4 +1,4 @@
-// Petit serveur gratuit (Cloudflare Workers + D1) : compte les recherches et les copies de codes.
+// Petit serveur gratuit (Cloudflare Workers + D1) : compte les recherches, les copies de codes et les votes « ce code marche ? ».
 // Aucune donnée personnelle : pas d'adresse IP, pas de cookie, pas d'identifiant. Seulement mot + pays + jour + nombre.
 
 const VIDES = new Set("code codes promo promos reduction réduction reductions réductions reduc réduc remise coupon bon plan pour de du des un une le la les chez sur avec je veux cherche acheter discount voucher rabattcode gutschein descuento codigo código cupon cupón cupom sconto codice kortingscode kod rabatowy".split(" "));
@@ -39,6 +39,12 @@ async function noter(req, env) {
       .bind(d.copie, jour()).run();
     return 204;
   }
+  if (d.vote !== undefined) {
+    if (!/^[0-9a-f]{10}$/.test(d.vote) || typeof d.marche !== "boolean") return 400;
+    await env.DB.prepare(`INSERT INTO votes (code, jour, oui, non) VALUES (?1, ?2, ?3, ?4)
+      ON CONFLICT (code, jour) DO UPDATE SET oui = oui + ?3, non = non + ?4`).bind(d.vote, jour(), d.marche ? 1 : 0, d.marche ? 0 : 1).run();
+    return 204;
+  }
   const terme = nettoyer(d.q);
   if (!terme) return 204; // rien à garder, et rien à dire au visiteur
   const pays = /^[A-Z]{2}$/.test(d.pays) ? d.pays : "FR";
@@ -55,11 +61,17 @@ async function resume(req, env) {
   await env.DB.batch([
     env.DB.prepare("DELETE FROM recherches WHERE jour < ?1").bind(jour(GARDER_JOURS)),
     env.DB.prepare("DELETE FROM copies WHERE jour < ?1").bind(jour(GARDER_JOURS)),
+    env.DB.prepare("DELETE FROM votes WHERE jour < ?1").bind(jour(GARDER_JOURS)),
   ]);
   const r = await env.DB.prepare(`SELECT terme, pays, SUM(fois) AS fois, SUM(sans_resultat) AS sans_resultat FROM recherches
     WHERE jour >= ?1 GROUP BY terme, pays ORDER BY fois DESC, terme LIMIT 300`).bind(jour(30)).all();
   const c = await env.DB.prepare("SELECT code, SUM(fois) AS fois FROM copies WHERE jour >= ?1 GROUP BY code ORDER BY fois DESC LIMIT 500").bind(jour(7)).all();
-  return Response.json({ recherches: r.results, copies: Object.fromEntries(c.results.map((x) => [x.code, x.fois])) });
+  const v = await env.DB.prepare("SELECT code, SUM(oui) AS oui, SUM(non) AS non FROM votes WHERE jour >= ?1 GROUP BY code ORDER BY oui + non DESC LIMIT 5000").bind(jour(30)).all();
+  return Response.json({
+    recherches: r.results,
+    copies: Object.fromEntries(c.results.map((x) => [x.code, x.fois])),
+    votes: Object.fromEntries(v.results.map((x) => [x.code, [x.oui, x.non]])),
+  });
 }
 
 export default {

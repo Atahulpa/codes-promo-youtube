@@ -32,6 +32,14 @@ test("compte les copies de codes", async () => {
   assert.deepEqual((await (await lire(e)).json()).copies, { "0123456789": 2 });
 });
 
+test("compte les votes « ce code marche ? »", async () => {
+  const e = env();
+  for (const marche of [true, true, false]) assert.equal((await noter(e, { vote: "0123456789", marche })).status, 204);
+  await noter(e, { vote: "abcdef0123", marche: false });
+  for (const non of [{ vote: "0123456789" }, { vote: "0123456789", marche: 50 }, { vote: "x", marche: true }]) assert.equal((await noter(e, non)).status, 400);
+  assert.deepEqual((await (await lire(e)).json()).votes, { "0123456789": [2, 1], "abcdef0123": [0, 1] });
+});
+
 test("ferme la porte aux autres", async () => {
   const e = env();
   assert.equal((await noter(e, { q: "nike" }, "https://autre.site")).status, 403);
