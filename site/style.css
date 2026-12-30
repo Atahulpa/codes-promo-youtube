@@ -60,8 +60,8 @@ h1 { font-size: clamp(33px, 4.5vw, 62px); }
 .search input { flex: 1; border: 0; outline: 0; background: none; font-size: 18px; height: 48px; }
 .search input::placeholder { color: var(--soft); opacity: 1; }
 .search button { background: var(--red); color: light-dark(#fff, #1d1626); font-weight: 750; border-radius: 10px; height: 48px; padding: 0 22px; }
-.country { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; font-weight: 650; }
-.country select { height: 44px; max-width: min(270px, 60vw); padding: 0 12px; border-radius: 10px; border: 2px solid var(--hero-ink); background: transparent; font-weight: 700; }
+.country { display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 10px; margin-top: 14px; font-weight: 650; }
+.country select { flex: 0 1 auto; height: 44px; max-width: min(270px, 60vw); padding: 0 12px; border-radius: 10px; border: 2px solid var(--hero-ink); background: transparent; font-weight: 700; }
 .hero.mini .hero-in { grid-template-columns: minmax(0, 1fr); padding-top: 8px; }
 .hero.mini :is(.fan, .popular) { display: none; }
 .hero.mini h1 { font-size: clamp(30px, 4vw, 52px); }
@@ -220,6 +220,8 @@ option { background: var(--bg); }
 @media (max-width: 640px) {
   .nav { gap: 18px; padding: 12px 0; }
   .nav a:not(.logo) { display: none; }
+  .logo { font-size: 16px; line-height: 1.2; gap: 9px; min-width: 0; }
+  .logo svg { width: 34px; flex: none; }
   .pitch > p { font-size: 17px; margin: 14px 0 20px; }
   .search { padding-left: 14px; }
   .search button { padding: 0 16px; }
@@ -249,6 +251,18 @@ option { background: var(--bg); }
   .hero.mini :is(#stats, .search) { clear: left; }
 }
 @media (max-width: 699px) { .fan { display: none; } }
+
+/* Langues : menu en haut, proposition au premier passage, liens en bas */
+/* Languages: menu at the top, offer on the first visit, links at the bottom */
+.lang { appearance: none; -webkit-appearance: none; height: 44px; padding: 0 32px 0 12px; border-radius: 10px; border: 2px solid var(--hero-ink); background: transparent; font-weight: 700; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%);
+  background-size: 6px 6px; background-position: right 17px center, right 11px center; background-repeat: no-repeat; }
+.lang option { color: #1d1626; background: #fff; }
+.suggest { display: flex; justify-content: center; align-items: center; gap: 8px 22px; padding: 6px var(--gutter); background: var(--ink); color: var(--bg); font-weight: 650; }
+.suggest a { padding: 10px 0; text-underline-offset: 4px; }
+.suggest button { min-height: 44px; padding: 0 8px; font-weight: 550; opacity: .85; }
+.langs { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.langs a { padding: 6px 0; }
 
 /* Compteur de codes, façon tableau à chiffres */
 /* Counter, like a flip board */

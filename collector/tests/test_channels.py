@@ -1,7 +1,7 @@
 """Channels, countries, export and demand. Run with: pytest"""
 from collector.channels import country_of, to_follow, to_look_up, update_channels
 from collector.demand import confirmed
-from collector.export import in_french, public_codes, slug
+from collector.export import condition, public_codes, slug
 
 MARKETS = {"fr": {"country": "FR", "countries": ["FR", "BE", "CH"]}, "en": {"country": "US", "countries": ["US", "GB"]},
            "de": {"country": "DE", "countries": ["DE", "CH"]}}
@@ -64,10 +64,10 @@ def test_slug():
     assert slug("L'Atelier Rose & Flamme") == "l-atelier-rose-flamme" and slug("東京") == ""
 
 
-def test_conditions_are_shown_in_french():
-    assert in_french("your first order") == in_french("en tu primer pedido") == in_french("sul primo acquisto") == "sur ta première commande"
-    assert in_french("on everything") == in_french("na cały asortyment") == "sur tout le site"
-    assert in_french("dès 50€ d'achat") == "dès 50€ d'achat"
+def test_conditions_are_recognised_in_every_language():
+    assert condition("your first order") == condition("en tu primer pedido") == condition("sul primo acquisto") == condition("sur votre 1ère commande") == "first_order"
+    assert condition("on everything") == condition("na cały asortyment") == condition("sur tout le site") == "sitewide"
+    assert condition("dès 50€ d'achat") is None and condition("your first Factor box") is None
 
 
 def test_stops_when_youtube_says_stop(monkeypatch):

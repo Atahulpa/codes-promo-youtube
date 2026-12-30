@@ -28,7 +28,8 @@ Tout est gratuit : ni clé API, ni IA payante.
    vidéos qui le citent et le pays du youtubeur. Un code disparaît à sa date de fin, ou après 180 jours sans être revu.
 4. **Afficher** ([export.py](collector/export.py), [pages.py](collector/pages.py), [site/](site/)). Site statique sans
    librairie : choix du pays, recherche qui tolère les fautes, une page par marque et par youtubeur, codes gardés
-   sur l'appareil, mode sombre. Les chaînes de moins de 5 000 abonnés ne sont pas montrées (beaucoup de fermes à codes).
+   sur l'appareil, mode sombre. Le site existe en 8 langues : le français à la racine, les autres dans leur
+   dossier (`/en/`, `/es/`…), avec les textes de [site/langues/](site/langues/). Les chaînes de moins de 5 000 abonnés ne sont pas montrées (beaucoup de fermes à codes).
 5. **Recommencer chaque matin** ([collect.yml](.github/workflows/collect.yml)). GitHub lance les tests,
    la collecte, puis publie le site.
 
@@ -58,6 +59,7 @@ Si la clé est refusée ou le quota épuisé, la collecte continue avec les flux
 | exclure un thème | `blocked_keywords` dans `collector/config.json` |
 | corriger le nom ou la catégorie d'une marque | `collector/brands.json` |
 | écrire ou changer la description d'une marque | `collector/about.json` |
+| changer une phrase du site ou une traduction | `site/langues/` (pour le français, aussi `site/index.html`) |
 | ajouter une recherche ou un pays | `markets` dans `collector/config.json` |
 | changer le nombre d'abonnés demandé | `follow` dans `collector/config.json` |
 | être plus strict sur les codes | monter `min_score` dans `collector/config.json` |
@@ -71,6 +73,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m collector --export-only   # refaire les données du site
 .venv/bin/python -m collector.pages           # refaire les pages des marques et des youtubeurs
 node serveur/essai.mjs                        # puis http://localhost:8791
+python3 outils/pubs.py                        # refaire les pubs dans chaque langue (Google Chrome nécessaire)
 ```
 
 Lancer une collecte à la main sur GitHub : onglet **Actions** → *Collecte des codes promo* → **Run workflow**.

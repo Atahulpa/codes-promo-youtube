@@ -11,6 +11,14 @@
   <meta property="og:title" content="Codes promo des youtubeurs">
   <meta property="og:description" content="Cherche une marque, copie le code. Mis à jour chaque jour.">
   <meta property="og:url" content="https://atahulpa.github.io/codes-promo-youtube/">
+  <link rel="alternate" hreflang="fr" href="https://atahulpa.github.io/codes-promo-youtube/">
+  <link rel="alternate" hreflang="en" href="https://atahulpa.github.io/codes-promo-youtube/en/">
+  <link rel="alternate" hreflang="es" href="https://atahulpa.github.io/codes-promo-youtube/es/">
+  <link rel="alternate" hreflang="de" href="https://atahulpa.github.io/codes-promo-youtube/de/">
+  <link rel="alternate" hreflang="it" href="https://atahulpa.github.io/codes-promo-youtube/it/">
+  <link rel="alternate" hreflang="pt" href="https://atahulpa.github.io/codes-promo-youtube/pt/">
+  <link rel="alternate" hreflang="pl" href="https://atahulpa.github.io/codes-promo-youtube/pl/">
+  <link rel="alternate" hreflang="nl" href="https://atahulpa.github.io/codes-promo-youtube/nl/">
   <!--/tete-->
   <meta property="og:image" content="https://atahulpa.github.io/codes-promo-youtube/partage.jpg">
   <meta property="og:image:width" content="1200">
@@ -21,103 +29,106 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <link rel="preload" href="data/index.json" as="fetch" crossorigin>
+  <link rel="preload" href="langues/fr.json?v=8" as="fetch" crossorigin>
   <!-- Adresse du petit serveur qui compte les recherches et les votes (dossier serveur/). Vide = rien n'est envoyé. -->
   <meta name="serveur" content="">
 </head>
 <body>
-  <a class="skip" href="#codes">Aller aux codes</a>
+  <a class="skip" href="#codes" data-t="skip">Aller aux codes</a>
 
   <header id="hero" class="hero">
-    <nav class="nav" aria-label="Navigation">
+    <nav class="nav" aria-label="Navigation" data-ta="aria-label:nav_label">
       <a class="logo" href="./">
         <svg viewBox="0 0 40 28" width="40" height="28" aria-hidden="true"><path class="tk" d="M4 0h32a4 4 0 0 1 4 4v6a4 4 0 0 0 0 8v6a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-6a4 4 0 0 0 0-8V4a4 4 0 0 1 4-4z"/><path class="pl" d="M16 8l10 6-10 6z"/></svg>
-        <span>Codes des youtubeurs</span>
+        <span data-t="logo">Codes des youtubeurs</span>
       </a>
-      <a href="#youtubeurs">Youtubeurs</a>
-      <a href="#marques">Marques</a>
-      <a href="#comment">Comment ça marche</a>
+      <a href="#youtubeurs" data-t="nav_people">Youtubeurs</a>
+      <a href="#marques" data-t="nav_brands">Marques</a>
+      <a href="#comment" data-t="how_h">Comment ça marche</a>
+      <select id="lang" class="lang" aria-label="Langue du site" data-ta="aria-label:lang_aria"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="pl">Polski</option><option value="nl">Nederlands</option></select>
     </nav>
 
     <div class="hero-in">
       <div class="pitch">
         <div id="face" class="face" hidden></div>
-        <p id="counter" class="counter"><span class="digits" aria-hidden="true"></span> <span class="what">codes promo suivis</span></p>
-        <h1 id="title">Tu vas acheter quelque chose ? Un youtubeur a peut-&#8288;être un code promo.</h1>
-        <p id="stats">On lit les descriptions des vidéos YouTube et on range tous les codes promo ici.</p>
+        <p id="counter" class="counter"><span class="digits" aria-hidden="true"></span> <span class="what" data-t="counter_what">codes promo suivis</span></p>
+        <h1 id="title" data-t="title">Tu vas acheter quelque chose ? Un youtubeur a peut-&#8288;être un code promo.</h1>
+        <p id="stats" data-t="stats">On lit les descriptions des vidéos YouTube et on range tous les codes promo ici.</p>
         <form id="form" class="search" role="search">
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zm5-1.5L21 21"/></svg>
-          <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Une marque, un produit, un youtubeur" aria-label="Rechercher une marque, un produit ou un youtubeur">
-          <button type="submit">Chercher</button>
+          <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Une marque, un produit, un youtubeur" aria-label="Rechercher une marque, un produit ou un youtubeur" data-ta="placeholder:q_ph,aria-label:q_aria">
+          <button type="submit" data-t="search">Chercher</button>
         </form>
-        <label class="country"><span>Youtubeurs de</span> <select id="country" aria-label="Pays des youtubeurs"><option value="FR">France</option></select></label>
-        <div id="popular" class="popular" aria-label="Marques populaires"></div>
+        <label class="country"><span data-t="people_from">Youtubeurs de</span> <select id="country" aria-label="Pays des youtubeurs" data-ta="aria-label:country_aria"><option value="FR">France</option></select></label>
+        <div id="popular" class="popular" aria-label="Marques populaires" data-ta="aria-label:popular_aria"></div>
       </div>
-      <div id="fan" class="fan" aria-label="Codes à la une"></div>
+      <div id="fan" class="fan" aria-label="Codes à la une" data-ta="aria-label:fan_aria"></div>
     </div>
   </header>
 
   <main>
-    <section id="codes" class="band" aria-label="Codes promo">
-      <div id="cats" class="cats" role="group" aria-label="Catégories"></div>
+    <section id="codes" class="band" aria-label="Codes promo" data-ta="aria-label:codes_aria">
+      <div id="cats" class="cats" role="group" aria-label="Catégories" data-ta="aria-label:cats_aria"></div>
       <div class="bar">
-        <h2 id="status" aria-live="polite">Chargement des codes…</h2>
-        <button id="clear" class="clear" type="button" hidden>Tout effacer</button>
+        <h2 id="status" aria-live="polite" data-t="loading">Chargement des codes…</h2>
+        <button id="clear" class="clear" type="button" hidden data-t="clear">Tout effacer</button>
         <span class="grow"></span>
-        <button id="favs" class="toggle" type="button" aria-pressed="false">Mes codes gardés</button>
-        <label class="sort"><span>Trier par</span>
+        <button id="favs" class="toggle" type="button" aria-pressed="false" data-t="favs">Mes codes gardés</button>
+        <label class="sort"><span data-t="sort_by">Trier par</span>
           <select id="sort">
-            <option value="best">Meilleurs</option>
-            <option value="recent">Plus récents</option>
-            <option value="copied" hidden>Plus copiés</option>
-            <option value="discount">Plus grosse réduction</option>
-            <option value="az">Marque A–Z</option>
+            <option value="best" data-t="best">Meilleurs</option>
+            <option value="recent" data-t="recent">Plus récents</option>
+            <option value="copied" hidden data-t="copied">Plus copiés</option>
+            <option value="discount" data-t="discount">Plus grosse réduction</option>
+            <option value="az" data-t="az">Marque A–Z</option>
           </select>
         </label>
       </div>
       <div id="results" class="grid"></div>
       <div id="deals" class="deals" hidden>
         <h2 id="deals-title"></h2>
-        <p>Pas de code à copier : il faut passer par le lien du youtubeur. Il peut toucher une commission.</p>
+        <p data-t="deals_note">Pas de code à copier : il faut passer par le lien du youtubeur. Il peut toucher une commission.</p>
         <div id="deals-list" class="grid"></div>
-        <button id="deals-more" class="more" type="button">Voir plus d'offres</button>
+        <button id="deals-more" class="more" type="button" data-t="deals_more">Voir plus d'offres</button>
       </div>
       <p id="elsewhere" class="elsewhere" hidden></p>
-      <button id="more" class="more" type="button" hidden>Voir plus de marques</button>
-      <noscript>Active JavaScript pour chercher dans les codes promo.</noscript>
+      <button id="more" class="more" type="button" hidden data-t="more_brands">Voir plus de marques</button>
+      <noscript data-t="noscript">Active JavaScript pour chercher dans les codes promo.</noscript>
     </section>
 
     <section id="youtubeurs" class="band people">
-      <h2>Les youtubeurs qui donnent le plus de codes</h2>
+      <h2 data-t="people_h">Les youtubeurs qui donnent le plus de codes</h2>
       <div id="people" class="people-list"></div>
       <button id="all-people" class="clear" type="button" hidden></button>
     </section>
 
     <section id="marques" class="band">
-      <h2>Toutes les marques</h2>
-      <div id="letters" class="letters" role="group" aria-label="Aller à une lettre"></div>
+      <h2 data-t="brands_h">Toutes les marques</h2>
+      <div id="letters" class="letters" role="group" aria-label="Aller à une lettre" data-ta="aria-label:letters_aria"></div>
       <div id="brands" class="brands"></div>
     </section>
 
     <section id="comment" class="band how">
-      <h2>Comment ça marche</h2>
+      <h2 data-t="how_h">Comment ça marche</h2>
       <ol>
-        <li><strong>On lit YouTube chaque matin.</strong> Un robot parcourt les dernières vidéos de milliers de chaînes, dans 8 langues, et garde les youtubeurs suivis ou ceux qui donnent beaucoup de codes.</li>
-        <li><strong>On repère les vrais codes.</strong> Un algorithme trouve le code, la marque, la réduction et la date de fin dans la description. Les sites de paris et les faux codes sont écartés.</li>
-        <li><strong>Tu copies, tu payes moins.</strong> Colle le code dans le panier de la marque. Il a été publié par le youtubeur, pas par nous.</li>
+        <li><strong data-t="how1_t">On lit YouTube chaque matin.</strong> <span data-t="how1">Un robot parcourt les dernières vidéos de milliers de chaînes, dans 8 langues, et garde les youtubeurs suivis ou ceux qui donnent beaucoup de codes.</span></li>
+        <li><strong data-t="how2_t">On repère les vrais codes.</strong> <span data-t="how2">Un algorithme trouve le code, la marque, la réduction et la date de fin dans la description. Les sites de paris et les faux codes sont écartés.</span></li>
+        <li><strong data-t="how3_t">Tu copies, tu payes moins.</strong> <span data-t="how3">Colle le code dans le panier de la marque. Il a été publié par le youtubeur, pas par nous.</span></li>
       </ol>
-      <p class="note">Un code peut avoir expiré ou être réservé aux nouveaux clients : fie-toi à la date de la vidéo et vérifie le prix avant de payer. Certains liens sont ceux du youtubeur, qui peut toucher une commission. Nous n'en touchons aucune. Un code disparaît du site à sa date de fin, ou quand il n'a plus été vu depuis 6 mois.</p>
-      <p id="privacy" class="note" hidden>Les mots cherchés ici sont comptés pour savoir quelles marques et quels youtubeurs ajouter. On garde le mot, le pays choisi et le jour, jamais ton nom ni ton adresse IP. Si ton navigateur demande à ne pas être suivi, tes recherches ne sont pas comptées. Quand tu votes « ce code marche ? », on compte seulement un oui ou un non.</p>
+      <p class="note" data-t="note">Un code peut avoir expiré ou être réservé aux nouveaux clients : fie-toi à la date de la vidéo et vérifie le prix avant de payer. Certains liens sont ceux du youtubeur, qui peut toucher une commission. Nous n'en touchons aucune. Un code disparaît du site à sa date de fin, ou quand il n'a plus été vu depuis 6 mois.</p>
+      <p id="privacy" class="note" hidden data-t="privacy">Les mots cherchés ici sont comptés pour savoir quelles marques et quels youtubeurs ajouter. On garde le mot, le pays choisi et le jour, jamais ton nom ni ton adresse IP. Si ton navigateur demande à ne pas être suivi, tes recherches ne sont pas comptées. Quand tu votes « ce code marche ? », on compte seulement un oui ou un non.</p>
     </section>
   </main>
 
   <footer class="foot">
-    <p><span id="updated"></span> Site indépendant, sans lien avec YouTube ni avec les marques citées.</p>
-    <span><a href="mentions.html">Mentions et vie privée</a> · <a href="https://github.com/Atahulpa/codes-promo-youtube">Code source</a></span>
+    <p><span id="updated"></span> <span data-t="foot">Site indépendant, sans lien avec YouTube ni avec les marques citées.</span></p>
+    <span><a id="mentions" href="mentions.html" data-t="mentions_link">Mentions et vie privée</a> · <a href="https://github.com/Atahulpa/codes-promo-youtube" data-t="source_link">Code source</a></span>
+    <!--langues--><p class="langs"><a href="./" lang="fr">Français</a> <a href="en/" lang="en">English</a> <a href="es/" lang="es">Español</a> <a href="de/" lang="de">Deutsch</a> <a href="it/" lang="it">Italiano</a> <a href="pt/" lang="pt">Português</a> <a href="pl/" lang="pl">Polski</a> <a href="nl/" lang="nl">Nederlands</a></p><!--/langues-->
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
