@@ -18,7 +18,7 @@ FIELDS = ("id", "code", "brand", "brand_domain", "category", "discount", "detail
 SHOWN_SOURCES = 3
 # Below that, a single visitor could decide for everyone.
 MIN_VOTES = 3  # en dessous, un seul visiteur pourrait décider pour tout le monde
-ABOUT = Path(__file__).with_name("about.json")  # une phrase par marque, écrite à la main
+ABOUT = Path(__file__).with_name("about.json")  # une phrase par marque, écrite à la main (about.en.json : en anglais)
 
 
 def slug(name: str) -> str:
@@ -31,24 +31,30 @@ def slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", plain).strip("-")
 
 
-_FIRST = r"(?:first|1st|erste[nr]?|primer[ao]?|primeir[ao]|prim[oa]|eerste|pierwsze)"
-_BUY = r"(?:orders?|purchase|bestellung|einkauf|pedido|compra|ordine|acquisto|bestelling|aankoop|zakupy|zam[óo]wienie)"
-# Pattern of a foreign condition -> French sentence. To translate another one, add a line to the list at the
-# end.
-_TRANSLATIONS = [(re.compile(rf"(?i)^(?:on\s+|auf\s+|en\s+|sul\s+|sulla\s+|na\s+|em\s+|op\s+)?(?:all\s+|the\s+|your\s+|you\s+|deine\s+|eure\s+|die\s+|tu\s+|tuo\s+|vuestr[oa]\s+|sua\s+|je\s+|jouw\s+|toda\s+|entire\s+|any\s+)*{p}[.! ]*$"), fr) for p, fr in (
-    (rf"{_FIRST}\s+{_BUY}", "sur ta première commande"), (rf"{_FIRST}\s+box", "sur ta première box"), (rf"next\s+{_BUY}", "sur ta prochaine commande"),
-    (rf"{_FIRST}\s+month", "sur ton premier mois"), (rf"{_FIRST}\s+year.*", "sur ta première année"), (_BUY, "sur ta commande"),
-    (r"(?:everything|sitewide|alles|todo|tutto|tudo|wszystko|ca[łl]y\s+asortyment|gesamte\s+sortiment|entire\s+site)", "sur tout le site"),
-    (r"(?:web|tienda|tutto\s+il\s+sito|todo\s+el\s+sitio|site\s+todo|todo\s+o\s+site)", "sur tout le site"),
+# Conditions connues (« sur ta première commande »...) : le site les affiche dans la langue du visiteur, avec les
+# phrases de site/langues/ (partie "when").
+# Known conditions ("on your first order"...): the site shows them in the language of the visitor, with the
+# sentences of site/langues/ (part "when"). To recognise another one, add a line here and in the 8 files.
+_BEFORE = (r"(?:on|auf|en|sul|sulla|sull'|na|no|nas|em|op|bij|sur|all|the|your|you|deine|deinen|eure|die|tu|tuo|vuestr[oa]|sua|seu|je|jouw|uw|toda|la|"
+           r"entire|any|ihre|ta|ton|votre|vos|tes|l'|toute|toutes)")
+_FIRST = r"(?:first|1st|erste[nr]?|primer[ao]?|primeir[ao]|prim[oa]|eerste|pierwsze|premi[eè]re?|1\s?[eè]?re|1ʳᵉ|1er)"
+_BUY = r"(?:orders?|purchase|bestellung|einkauf|pedido|compra|ordine|acquisto|bestelling|aankoop|zakupy|zam[óo]wienie|commandes?|achats?)"
+CONDITIONS = [(re.compile(rf"(?i)^(?:{_BEFORE}\s*)*{p}[.! ]*$"), key) for p, key in (
+    (rf"{_FIRST}\s+{_BUY}", "first_order"), (rf"{_FIRST}\s+box", "first_box"), (rf"(?:next|prochaine)\s+{_BUY}", "next_order"),
+    (rf"{_FIRST}\s+(?:month|mois)", "first_month"), (rf"{_FIRST}\s+(?:year.*|ann[ée]e)", "first_year"), (_BUY, "order"),
+    (r"(?:everything|sitewide|alles|todo|tutto|tudo|wszystko|ca[łl]y\s+asortyment|gesamte\s+sortiment|entire\s+site|der gesamten website|tout|boutique)", "sitewide"),
+    (r"(?:web|tienda|tutto\s+il\s+sito|todo\s+el\s+sitio|site\s+todo|todo\s+o\s+site|tou[ts]\s+le\s+site|ensemble\s+du\s+site)", "sitewide"),
+    (r"sous conditions, à lire sur le site", "terms"),
 )]
 
 
-def in_french(detail: str) -> str:
-    """« your first order » -> « sur ta première commande » (le reste est laissé tel quel).
+def condition(detail: str) -> str | None:
+    """« your first order », « en tu primer pedido » -> "first_order" ; None si la phrase n'est pas connue.
 
-    "your first order" -> "sur ta première commande" (anything else is left as it is).
+    "your first order", "en tu primer pedido" -> "first_order"; None when the sentence is not known (it is then shown
+    as the YouTuber wrote it).
     """
-    return next((fr for pat, fr in _TRANSLATIONS if pat.match(detail)), detail)
+    return next((key for pattern, key in CONDITIONS if pattern.match(detail)), None)
 
 
 def write_json(path: Path, data) -> None:
@@ -80,8 +86,9 @@ def public_codes(codes: list[dict], channels: dict[str, dict], cfg: dict, today:
             # Only tiny channels: often coupon farms.
             continue  # seulement des chaînes minuscules : souvent des fermes à codes promo
         row = {k: c[k] for k in FIELDS if c.get(k)}
-        if row.get("detail"):
-            row["detail"] = in_french(row["detail"])
+        if key := condition(row.get("detail") or ""):
+            row["when"] = key
+            del row["detail"]
         row["countries"] = list(dict.fromkeys(country_of(s.get("lang") or c["lang"], info, markets) for s, info in ok))
         # Langue inconnue : on range le code dans le fichier que lit son pays.
         # Unknown language: the code goes into the file read by its country.
@@ -123,6 +130,11 @@ def export(codes: list[dict], channels: dict[str, dict], cfg: dict, folder: Path
                   for i in ids if i in channels}
         write_json(folder / f"codes-{lang}.json", {"codes": part, "offers": links.get(lang, []), "people": people,
                                                     "about": {b: about[b] for b in sorted({r["brand"] for r in [*part, *links.get(lang, [])]}) if b in about}})
+    # Descriptions of the brands in other languages: collector/about.<language>.json. Without one, the site shows the category.
+    others = {p.name.split(".")[1]: json.loads(p.read_text(encoding="utf-8")) for p in sorted(ABOUT.parent.glob("about.*.json"))}
+    shown = {r["brand"] for r in [*rows, *offer_rows]}
+    for lang, texts in others.items():
+        write_json(folder / f"about-{lang}.json", {b: s for b, s in texts.items() if b in shown})
     index = {
         "updated_at": now.isoformat(timespec="seconds"),
         "total": len(rows),
@@ -130,6 +142,7 @@ def export(codes: list[dict], channels: dict[str, dict], cfg: dict, folder: Path
         "brands": len({r["brand"] for r in rows}),
         "people": len({s["c"] for r in rows for s in r["sources"]}),
         "countries": dict(Counter(x for r in rows for x in r["countries"]).most_common()),
+        "about": list(others),
         "markets": {lang: m["countries"] for lang, m in cfg["markets"].items()},
     }
     write_json(folder / "index.json", index)
