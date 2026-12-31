@@ -1,23 +1,713 @@
 [
  {
+  "id": "fbfd483813",
+  "brand": "Aipas",
+  "brand_domain": "aipasbike.com",
+  "category": "Auto & mobilité",
+  "link": "https://bit.ly/EasyAipas",
+  "discount": "-100$",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-31",
+  "last_seen": "2026-12-31",
+  "sources": [
+   {
+    "video_id": "vMqKYttGUpY",
+    "title": "The New Surron Light Bee 2 Has No Business Being This Fast",
+    "channel": "EASYHEIMER",
+    "channel_id": "UCzRJOt8wqmfmDXLclI1BBdg",
+    "lang": "en",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "f11379b6f7",
+  "brand": "Wild",
+  "brand_domain": "wearewild.com",
+  "category": "Beauté & soin",
+  "link": "https://wearewild.com/fr?discount=AUPAYSDEJENNY&utm_source=youtube&utm_medium=influencer&utm_campaign=aupaysdejenny-4&utm_content=standard-brief-4/",
+  "discount": "-20%",
+  "detail": null,
+  "expires": null,
+  "lang": "fr",
+  "first_seen": "2026-12-31",
+  "last_seen": "2026-12-31",
+  "sources": [
+   {
+    "video_id": "H3tt0LpndMg",
+    "title": "ꓦ𐌋𐌏Ᏽ ✦ Fin des bilans, vision board, cuisine & conversation avec la Bibi! ",
+    "channel": "Au pays de Jenny",
+    "channel_id": "UCK_j8oeic7VxzkJ5eJroP3g",
+    "lang": "fr",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
   "id": "e812cd5123",
   "brand": "NordVPN",
   "brand_domain": "nordvpn.com",
   "category": "VPN & sécurité",
-  "link": "https://nordvpn.sjv.io/aNaRjq",
+  "link": "https://nordvpn.sjv.io/enVve6",
   "discount": "-70%",
   "detail": null,
   "expires": null,
   "lang": "es",
   "first_seen": "2026-12-29",
-  "last_seen": "2026-12-30",
+  "last_seen": "2026-12-31",
   "sources": [
    {
-    "video_id": "41ZBvTZVIuI",
-    "title": "Cómo encontrar vuelos más baratos con una VPN",
+    "video_id": "FL0G5S4Tw9I",
+    "title": "El modo incógnito es realmente anónimo",
     "channel": "IP Lab 🇪🇸",
     "channel_id": "UCT7eRvKCcFiLVw4fCX5smMQ",
     "lang": "es",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "dc1e1f7771",
+  "brand": "Ridge",
+  "brand_domain": "ridge.com",
+  "category": "Mode & vêtements",
+  "link": "https://Ridge.com/ASMAN",
+  "discount": "-10%",
+  "detail": "your order",
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-31",
+  "last_seen": "2026-12-31",
+  "sources": [
+   {
+    "video_id": "oNUky7nl1Og",
+    "title": "Why the Jets MUST Start Cade Klubnik Even If Geno Smith Can Play",
+    "channel": "Jake Asman",
+    "channel_id": "UCt8ZeGlv3VM8jLYO_EoDMPw",
+    "lang": "en",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "c2f9d170a9",
+  "brand": "Proton",
+  "brand_domain": "proton.me",
+  "category": "VPN & sécurité",
+  "link": "https://cnews.link/proton_vpn-deal/NT4T1H9JJ7c/",
+  "discount": "Jusqu'à -70%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-29",
+  "last_seen": "2026-12-31",
+  "sources": [
+   {
+    "video_id": "NT4T1H9JJ7c",
+    "title": "BEST VPN Comparison | I Tested and Ranked TOP 5 VPNs for 2027! 🔥",
+    "channel": "Cybernews",
+    "channel_id": "UCCsREoj8rSRkEvxWqxr74rQ",
+    "lang": "en",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "b80b2b1416",
+  "brand": "NordVPN",
+  "brand_domain": "nordvpn.com",
+  "category": "VPN & sécurité",
+  "link": "https://nordvpn.sjv.io/bkAbjm",
+  "discount": "-70%",
+  "detail": null,
+  "expires": null,
+  "lang": "it",
+  "first_seen": "2026-12-29",
+  "last_seen": "2026-12-31",
+  "sources": [
+   {
+    "video_id": "6uU-cIEMl4Y",
+    "title": "Come trovare voli più economici con una VPN",
+    "channel": "IP Lab 🇮🇹",
+    "channel_id": "UCAp9UmwP9wy7jxDZZhYB3-A",
+    "lang": "it",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "a2554fdb53",
+  "brand": "BetterHelp",
+  "brand_domain": "betterhelp.com",
+  "category": "Logiciels & services",
+  "link": "https://www.betterhelp.com/BlessedJess/​",
+  "discount": "-10%",
+  "detail": "your first month",
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-29",
+  "last_seen": "2026-12-31",
+  "sources": [
+   {
+    "video_id": "XFnq-q47ctk",
+    "title": "Last Day of Vlogmas | Hobbling Around | Vlogmas Day 31",
+    "channel": "Blessed Jess",
+    "channel_id": "UCeLPlq-TR1mAyhNdVdVouJg",
+    "lang": "en",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "921f974528",
+  "brand": "AG1",
+  "brand_domain": "drinkag1.com",
+  "category": "Sport & nutrition",
+  "link": "https://drinkag1.com/TUCKER",
+  "discount": "-27%",
+  "detail": "your first subscription purchase",
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-28",
+  "last_seen": "2026-12-31",
+  "sources": [
+   {
+    "video_id": "0pDfTTPqEMw",
+    "title": "CONFIRMED: Energy Weapons Targeting Politicians, J6 and Butler Cover-Ups & Trump Burying 9/11 Files",
+    "channel": "Tucker Carlson",
+    "channel_id": "UCGttrUON87gWfU6dMWm1fcA",
+    "lang": "en",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "7f52b3f416",
+  "brand": "Geekbuying",
+  "brand_domain": "geekbuying.com",
+  "category": "Tech & gaming",
+  "link": "https://bit.ly/Ausom",
+  "discount": "-100$",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-31",
+  "last_seen": "2026-12-31",
+  "sources": [
+   {
+    "video_id": "vMqKYttGUpY",
+    "title": "The New Surron Light Bee 2 Has No Business Being This Fast",
+    "channel": "EASYHEIMER",
+    "channel_id": "UCzRJOt8wqmfmDXLclI1BBdg",
+    "lang": "en",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "798f3a567d",
+  "brand": "Instant Gaming",
+  "brand_domain": "instant-gaming.com",
+  "category": "Jeux vidéo",
+  "link": "https://www.instant-gaming.com/?igr=ALEXGRDTV",
+  "discount": "Lien partenaire",
+  "detail": null,
+  "expires": null,
+  "lang": "fr",
+  "first_seen": "2026-12-31",
+  "last_seen": "2026-12-31",
+  "sources": [
+   {
+    "video_id": "WOsjRGyAleg",
+    "title": "NEW YEAR PACK OPENING R9 MESSI MARADONA?🥶⚡ EFOOTBALL 2027 LIVE",
+    "channel": "Alex Grd TV",
+    "channel_id": "UCjhMRJ-PXaoPml_u5aAoP1A",
+    "lang": "fr",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "7051f08990",
+  "brand": "AG1",
+  "brand_domain": "drinkag1.com",
+  "category": "Sport & nutrition",
+  "link": "https://drinkag1.com/NEWSWORTHY",
+  "discount": "-27%",
+  "detail": "your first subscription purchase",
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-31",
+  "last_seen": "2026-12-31",
+  "sources": [
+   {
+    "video_id": "InpOf4F2lak",
+    "title": "CIA’s Cuba Assessment, Rose Parade Delay & New Laws for 2027 - Thursday, December 31, 2026",
+    "channel": "The NewsWorthy",
+    "channel_id": "UCS2j8fgNoSdVBQBwTjuFQHg",
+    "lang": "en",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "6d71e8dacc",
+  "brand": "NordVPN",
+  "brand_domain": "nordvpn.com",
+  "category": "VPN & sécurité",
+  "link": "https://cnews.link/nordvpn-deal/NT4T1H9JJ7c/",
+  "discount": "Jusqu'à -78%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-23",
+  "last_seen": "2026-12-31",
+  "sources": [
+   {
+    "video_id": "NT4T1H9JJ7c",
+    "title": "BEST VPN Comparison | I Tested and Ranked TOP 5 VPNs for 2027! 🔥",
+    "channel": "Cybernews",
+    "channel_id": "UCCsREoj8rSRkEvxWqxr74rQ",
+    "lang": "en",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "5d6ed6ad65",
+  "brand": "G Fuel",
+  "brand_domain": "gfuel.com",
+  "category": "Alimentation & boissons",
+  "link": "https://www.gfuel.com/HENRY53051",
+  "discount": "-30%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-31",
+  "last_seen": "2026-12-31",
+  "sources": [
+   {
+    "video_id": "zULp6ZhUNlU",
+    "title": "I Made 689 Pokémon Videos This Year. Here's What Actually Mattered.",
+    "channel": "Henry's-Poke-Corner",
+    "channel_id": "UCmZeLn_SjbvXrnl1Qx2nMAg",
+    "lang": "en",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "5c26aa2f04",
+  "brand": "Surfshark",
+  "brand_domain": "surfshark.com",
+  "category": "VPN & sécurité",
+  "link": "https://cnews.link/surfshark_adblock-deal/isHYjR210T8/",
+  "discount": "-89%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-11",
+  "last_seen": "2026-12-31",
+  "sources": [
+   {
+    "video_id": "isHYjR210T8",
+    "title": "How to block ads on iPhone | Best ad blockers to get rid of ads, trackers, and scams",
+    "channel": "Cybernews Reviews",
+    "channel_id": "UCozi60Qxb43aS-tPXzyS_Jg",
+    "lang": "en",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "522643f234",
+  "brand": "Proton",
+  "brand_domain": "proton.me",
+  "category": "VPN & sécurité",
+  "link": "https://cnews.link/protonvpn_adblock-deal/isHYjR210T8/",
+  "discount": "-70%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-11",
+  "last_seen": "2026-12-31",
+  "sources": [
+   {
+    "video_id": "isHYjR210T8",
+    "title": "How to block ads on iPhone | Best ad blockers to get rid of ads, trackers, and scams",
+    "channel": "Cybernews Reviews",
+    "channel_id": "UCozi60Qxb43aS-tPXzyS_Jg",
+    "lang": "en",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "4f6239937e",
+  "brand": "ExpressVPN",
+  "brand_domain": "expressvpn.com",
+  "category": "VPN & sécurité",
+  "link": "https://cnews.link/grab-expressvpn-promo/NT4T1H9JJ7c/",
+  "discount": "Jusqu'à -80%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-29",
+  "last_seen": "2026-12-31",
+  "sources": [
+   {
+    "video_id": "NT4T1H9JJ7c",
+    "title": "BEST VPN Comparison | I Tested and Ranked TOP 5 VPNs for 2027! 🔥",
+    "channel": "Cybernews",
+    "channel_id": "UCCsREoj8rSRkEvxWqxr74rQ",
+    "lang": "en",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "4ed67631fd",
+  "brand": "Holafly",
+  "brand_domain": "holafly.com",
+  "category": "Voyage",
+  "link": "https://hfly.co/lgce5",
+  "discount": "-5%",
+  "detail": "su Holafly Plans",
+  "expires": null,
+  "lang": "it",
+  "first_seen": "2026-12-31",
+  "last_seen": "2026-12-31",
+  "sources": [
+   {
+    "video_id": "zN0-c-RFh08",
+    "title": "Ho passato CAPODANNO in un PARCO ACQUATICO",
+    "channel": "JackRev",
+    "channel_id": "UCBJKj8OioYPZ5ITj9cQTcLA",
+    "lang": "it",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "4d78048cab",
+  "brand": "Holy",
+  "brand_domain": "weareholy.com",
+  "category": "Alimentation & boissons",
+  "link": "https://de.weareholy.com/?ref=JOHNRAQE&utm_medium=creator&utm_source=creator",
+  "discount": "-10%",
+  "detail": null,
+  "expires": null,
+  "lang": "de",
+  "first_seen": "2026-12-31",
+  "last_seen": "2026-12-31",
+  "sources": [
+   {
+    "video_id": "CWH9XMgpruE",
+    "title": "Ein Wochenende nur mit Call of Duty Legenden",
+    "channel": "Johnny",
+    "channel_id": "UCO1ePWsRdQznmB6M7DsseaQ",
+    "lang": "de",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "3789a62d12",
+  "brand": "Bitdefender",
+  "brand_domain": "bitdefender.fr",
+  "category": "VPN & sécurité",
+  "link": "https://cnews.link/bitdefender-deal/1OOA_2gzRzc/",
+  "discount": "-78%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-28",
+  "last_seen": "2026-12-31",
+  "sources": [
+   {
+    "video_id": "QuKq_0Svmds",
+    "title": "Grab Bitdefender coupon code | BEST HOLIDAY DEALS",
+    "channel": "Cybernews",
+    "channel_id": "UCCsREoj8rSRkEvxWqxr74rQ",
+    "lang": "en",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "3520456710",
+  "brand": "Enhauto",
+  "brand_domain": "enhauto.com",
+  "category": "Auto & mobilité",
+  "link": "https://enhauto.com/?utm_source=youtube&utm_medium=social&utm_campaign=bjorn&promo=bjorn",
+  "discount": "-10%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-31",
+  "sources": [
+   {
+    "video_id": "F7DW1Ww02K4",
+    "title": "Denza Z9GT Performance Sunday driving",
+    "channel": "Bjørn Nyland",
+    "channel_id": "UCG1QcV31eoSaX4rE8avQL4A",
+    "lang": "en",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "32b437ab36",
+  "brand": "Hostinger",
+  "brand_domain": "hostinger.com",
+  "category": "Logiciels & services",
+  "link": "https://www.hostinger.com/aiedge",
+  "discount": "Jusqu'à -79%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-31",
+  "last_seen": "2026-12-31",
+  "sources": [
+   {
+    "video_id": "GFY66Ax4tYs",
+    "title": "Claude’s Spyware Scandal Is Worse Than You Think...",
+    "channel": "AI Edge",
+    "channel_id": "UC-PQKtrPhk3JXyjUleBLgQQ",
+    "lang": "en",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "1d916a6385",
+  "brand": "Surfshark",
+  "brand_domain": "surfshark.com",
+  "category": "VPN & sécurité",
+  "link": "https://cnews.link/grab-surfshark-promo/NT4T1H9JJ7c/",
+  "discount": "Jusqu'à -89%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-23",
+  "last_seen": "2026-12-31",
+  "sources": [
+   {
+    "video_id": "NT4T1H9JJ7c",
+    "title": "BEST VPN Comparison | I Tested and Ranked TOP 5 VPNs for 2027! 🔥",
+    "channel": "Cybernews",
+    "channel_id": "UCCsREoj8rSRkEvxWqxr74rQ",
+    "lang": "en",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "08f613cea1",
+  "brand": "Siroko",
+  "brand_domain": "siroko.com",
+  "category": "Mode & vêtements",
+  "link": "https://srko.co/andoniarriaga",
+  "discount": "-10%",
+  "detail": null,
+  "expires": null,
+  "lang": "es",
+  "first_seen": "2026-12-31",
+  "last_seen": "2026-12-31",
+  "sources": [
+   {
+    "video_id": "M6A4Z1mB-p8",
+    "title": "TOMAS FALSAS 2026: lo que NO salió a la primera 😂 | Andoni Arriaga",
+    "channel": "Andoni Arriaga",
+    "channel_id": "UCUtVYwrdTlMQhYOnT-h4i7g",
+    "lang": "es",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "0360d32a5e",
+  "brand": "BetterHelp",
+  "brand_domain": "betterhelp.com",
+  "category": "Logiciels & services",
+  "link": "http://BetterHelp.com/LOCKEDONNBA",
+  "discount": "-10%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-31",
+  "last_seen": "2026-12-31",
+  "sources": [
+   {
+    "video_id": "aikM6piBDSI",
+    "title": "KNICKS POSTCAST: Knicks Pull Out the WIN to Start the ROAD Trip! | Turning It Around?",
+    "channel": "Locked On Knicks",
+    "channel_id": "UCjuSAS6zindcyhPMu6EzEnw",
+    "lang": "en",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "01d54f299e",
+  "brand": "Eneba",
+  "brand_domain": "eneba.com",
+  "category": "Jeux vidéo",
+  "link": "https://ene.ba/Morttimer-GP",
+  "discount": "-70%",
+  "detail": null,
+  "expires": null,
+  "lang": "es",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-31",
+  "sources": [
+   {
+    "video_id": "ohRIqz921_I",
+    "title": "Me salió el espejo grande de Delirio en PoE 2. ¿Dónde pongo la niebla?",
+    "channel": "Morttimer",
+    "channel_id": "UCyhwBqNisZaVKlLIj-v4Tdg",
+    "lang": "es",
+    "published": "2026-12-31"
+   }
+  ]
+ },
+ {
+  "id": "f4421425e9",
+  "brand": "BetterHelp",
+  "brand_domain": "betterhelp.com",
+  "category": "Logiciels & services",
+  "link": "https://www.betterhelp.com/delony",
+  "discount": "-10%",
+  "detail": "your first month of BetterHelp",
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "P7zepv-8uiU",
+    "title": "My Son Is Throwing Away Our Plans for Him",
+    "channel": "The Dr. John Delony Show",
+    "channel_id": "UC4HiMKM8WLcNbt9ae_XNRNQ",
+    "lang": "en",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "id": "edf7ffa807",
+  "brand": "1st Phorm",
+  "brand_domain": "1stphorm.com",
+  "category": "Sport & nutrition",
+  "link": "https://www.1stphorm.com/borderland⁠⁠",
+  "discount": "Livraison offerte",
+  "detail": "on any orders over $75",
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-28",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "64Ey__snzSY",
+    "title": "A Country on It’s Knees: Life in Cuba Is WORSE Than You Can Imagine",
+    "channel": "IRONCLAD",
+    "channel_id": "UCmK3k1U3D3fqPZWcnAaa-Vg",
+    "lang": "en",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "id": "e8e9e7515c",
+  "brand": "G Fuel",
+  "brand_domain": "gfuel.com",
+  "category": "Alimentation & boissons",
+  "link": "https://www.gfuel.com/DUMMY20",
+  "discount": "-20%",
+  "detail": "on ANY G FUEL order",
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "FGqjtbMOgqo",
+    "title": "THIS COMPLETELY KILLED MY HYPE FOR THIS RELEASE…",
+    "channel": "TheDummy",
+    "channel_id": "UCV1M5njcsB_uafsytN6wMhw",
+    "lang": "en",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "id": "e8a0335f72",
+  "brand": "Babbel",
+  "brand_domain": "babbel.com",
+  "category": "Logiciels & services",
+  "link": "https://babbel.yt.link/OfenGSO",
+  "discount": "-20%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "fnPXPg_X2Lg",
+    "title": "I Stopped Ordering Mexican Takeout — These Vegan Enchiladas Are Better",
+    "channel": "PlantbasedBrandon",
+    "channel_id": "UC4_PqTcas4NLEeSY4Fs72Zw",
+    "lang": "en",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "id": "e72765c7ee",
+  "brand": "AG1",
+  "brand_domain": "drinkag1.com",
+  "category": "Sport & nutrition",
+  "link": "https://DRINKAG1.com/THEMOVE",
+  "discount": "-20%",
+  "detail": "on your first subscription order of AG1 Next Gen or AG1 Pro",
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "pIvFBy9n6MU",
+    "title": "Who Will Win the Biggest Races of 2027? | THEMOVE",
+    "channel": "WEDŪ",
+    "channel_id": "UCtsqiJ1WTJkoj4c_SZkyBMg",
+    "lang": "en",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "id": "e723bcca19",
+  "brand": "Btartbox",
+  "brand_domain": "btartboxnails.com",
+  "category": "Beauté & soin",
+  "link": "https://btartboxnails.com/?ref=ocsmvufo",
+  "discount": "-10%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "VfdXPmqGnpE",
+    "title": "Unboxing the MelodySusie Christmas Advent Calendar!  | 24 Days of Nail Surprises?!",
+    "channel": "Notta Nail Tech",
+    "channel_id": "UCe3u-fIN1HAtU8V2H-KF9zA",
+    "lang": "en",
     "published": "2026-12-30"
    }
   ]
@@ -46,6 +736,75 @@
   ]
  },
  {
+  "id": "e30cf31d45",
+  "brand": "Helix Sleep",
+  "brand_domain": "helixsleep.com",
+  "category": "Maison",
+  "link": "https://www.helixsleep.com/Ramsey",
+  "discount": "Jusqu'à -50%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "QAi6xZpj3uc",
+    "title": "The Best Ramsey Show Calls from July 2026",
+    "channel": "The Ramsey Show",
+    "channel_id": "UCzpwkXk_GlfmWntZ9v4l3Tg",
+    "lang": "en",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "id": "e2939569e3",
+  "brand": "Trip.com",
+  "brand_domain": "trip.com",
+  "category": "Voyage",
+  "link": "https://Trip.com",
+  "discount": "Jusqu'à -53%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "bEzrtEROE0k",
+    "title": "Trip.com Taipei Deals 2027 – Cheap Hotels, Flights & Day Trips (Up to 53% Off)",
+    "channel": "Ryan Skye",
+    "channel_id": "UCy_RVEg69Bb08s58g_l5NNw",
+    "lang": "en",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "id": "e1f61861b4",
+  "brand": "BetterHelp",
+  "brand_domain": "betterhelp.com",
+  "category": "Logiciels & services",
+  "link": "https://www.betterhelp.com/Ramsey",
+  "discount": "-10%",
+  "detail": "your first month of BetterHelp",
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "QAi6xZpj3uc",
+    "title": "The Best Ramsey Show Calls from July 2026",
+    "channel": "The Ramsey Show",
+    "channel_id": "UCzpwkXk_GlfmWntZ9v4l3Tg",
+    "lang": "en",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
   "id": "e0c9b7acb2",
   "brand": "Hostinger",
   "brand_domain": "hostinger.fr",
@@ -69,69 +828,322 @@
   ]
  },
  {
-  "id": "c2f9d170a9",
-  "brand": "Proton",
-  "brand_domain": "proton.me",
-  "category": "VPN & sécurité",
-  "link": "https://cnews.link/protonvpn-deal/Y2B3T39TdD0/",
-  "discount": "-70%",
+  "id": "dbbdc8d9c7",
+  "brand": "Mint Mobile",
+  "brand_domain": "mintmobile.com",
+  "category": "Télécom",
+  "link": "https://MINTMOBILE.com/REGULATION",
+  "discount": "Lien partenaire",
   "detail": null,
   "expires": null,
   "lang": "en",
-  "first_seen": "2026-12-29",
+  "first_seen": "2026-12-30",
   "last_seen": "2026-12-30",
   "sources": [
    {
-    "video_id": "QsCpop66Wqc",
-    "title": "Proton VPN coupon code | Get the BEST HOLIDAY VPN deal!",
-    "channel": "Cybernews",
-    "channel_id": "UCCsREoj8rSRkEvxWqxr74rQ",
+    "video_id": "T0hcBMVPw-w",
+    "title": "Moment of Sinus // Opinions That are Facts We Can't Prove [138]",
+    "channel": "Regulation Podcast",
+    "channel_id": "UCPP6JksBPYY3MeFQn5yanIw",
     "lang": "en",
     "published": "2026-12-30"
    }
   ]
  },
  {
-  "id": "b80b2b1416",
-  "brand": "NordVPN",
-  "brand_domain": "nordvpn.com",
+  "id": "cf5fbd6778",
+  "brand": "Surfshark",
+  "brand_domain": "surfshark.com",
   "category": "VPN & sécurité",
-  "link": "https://nordvpn.sjv.io/OY2ByK",
-  "discount": "-70%",
+  "link": "https://cnews.link/surfshark-desconto-2/3fZv5y4CzzA/",
+  "discount": "-91%",
   "detail": null,
   "expires": null,
-  "lang": "it",
-  "first_seen": "2026-12-29",
+  "lang": "pt",
+  "first_seen": "2026-12-16",
   "last_seen": "2026-12-30",
   "sources": [
    {
-    "video_id": "ffS1V-eMzb8",
-    "title": "Come vedere la TV italiana all'estero",
-    "channel": "IP Lab 🇮🇹",
-    "channel_id": "UCAp9UmwP9wy7jxDZZhYB3-A",
-    "lang": "it",
+    "video_id": "3fZv5y4CzzA",
+    "title": "MELHOR Comparação de VPN | Testei e Classifiquei as TOP 5 VPNs de 2027!",
+    "channel": "Cybernews Brasil",
+    "channel_id": "UC8_W_WL1cQm4jYTb2Cv6KLQ",
+    "lang": "pt",
     "published": "2026-12-30"
    }
   ]
  },
  {
-  "id": "6d71e8dacc",
-  "brand": "NordVPN",
-  "brand_domain": "nordvpn.com",
-  "category": "VPN & sécurité",
-  "link": "https://cnews.link/nordvpn-deal/xR9TTNEYAm8/",
-  "discount": "Jusqu'à -78%",
-  "detail": null,
+  "id": "bed3276794",
+  "brand": "Systeme.io",
+  "brand_domain": "systeme.io",
+  "category": "Logiciels & services",
+  "link": "https://Systeme.io",
+  "discount": "2 mois offerts",
+  "detail": "on the yearly Startup plan",
   "expires": null,
   "lang": "en",
-  "first_seen": "2026-12-23",
+  "first_seen": "2026-12-30",
   "last_seen": "2026-12-30",
   "sources": [
    {
-    "video_id": "xR9TTNEYAm8",
-    "title": "How to use NordVPN | The ONLY NordVPN tutorial you NEED!",
-    "channel": "Cybernews",
-    "channel_id": "UCCsREoj8rSRkEvxWqxr74rQ",
+    "video_id": "tVwWqxKXTUc",
+    "title": "Systeme.io Pricing 2027: Get Started for Free",
+    "channel": "FlowPoint",
+    "channel_id": "UCjFrMtfk39rIQC-aH7Px8vQ",
+    "lang": "en",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "id": "bda465a728",
+  "brand": "Canva",
+  "brand_domain": "canva.com",
+  "category": "Logiciels & services",
+  "link": "https://partner.canva.com/rachelleea",
+  "discount": "Lien partenaire",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "F65SVcx2bAQ",
+    "title": "DEEP CLEANING my entire apartment before 2027! | Cleaning motivation",
+    "channel": "Rachelleea",
+    "channel_id": "UCJCgaQzY5z5sA-xwkwibygw",
+    "lang": "en",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "id": "bac4888dcb",
+  "brand": "DeleteMe",
+  "brand_domain": "joindeleteme.com",
+  "category": "VPN & sécurité",
+  "link": "https://www.joindeleteme.com/delony",
+  "discount": "-20%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "P7zepv-8uiU",
+    "title": "My Son Is Throwing Away Our Plans for Him",
+    "channel": "The Dr. John Delony Show",
+    "channel_id": "UC4HiMKM8WLcNbt9ae_XNRNQ",
+    "lang": "en",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "id": "b9ed6ada38",
+  "brand": "Ridge",
+  "brand_domain": "ridge.com",
+  "category": "Mode & vêtements",
+  "link": "https://Ridge.com/CHRISSYCHAOS",
+  "discount": "-10%",
+  "detail": "your order",
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "B0kiUMLjvic",
+    "title": "Ali Siddiq on Life After Prison, Selling Out Arenas & Raising Kids | Chris Distefano Chrissy Chaos",
+    "channel": "chrisdcomedy",
+    "channel_id": "UCon_vk_hDDMjhecQq-9Dc4Q",
+    "lang": "en",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "id": "b6af4f6e23",
+  "brand": "Holy",
+  "brand_domain": "holy.com",
+  "category": "Alimentation & boissons",
+  "link": "https://de.holy.com/discount/HEDWIG?ref=HEDWIGGEDOENSRAT",
+  "discount": "-10%",
+  "detail": null,
+  "expires": null,
+  "lang": "de",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "kqCkS6WcdOo",
+    "title": "ACTION LIVE-RUNDGANG 😍 Wochenangebote & NEUHEITEN Ostern und Frühjahr 2027 🌸",
+    "channel": "Hedwig Gedönsrat",
+    "channel_id": "UCqVZiFeCnJjTDb3dYhCldVQ",
+    "lang": "de",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "id": "adef552a44",
+  "brand": "ExpressVPN",
+  "brand_domain": "expressvpn.com",
+  "category": "VPN & sécurité",
+  "link": "https://cnews.link/expressvpn-desconto-2/3fZv5y4CzzA/",
+  "discount": "-80%",
+  "detail": null,
+  "expires": null,
+  "lang": "pt",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "3fZv5y4CzzA",
+    "title": "MELHOR Comparação de VPN | Testei e Classifiquei as TOP 5 VPNs de 2027!",
+    "channel": "Cybernews Brasil",
+    "channel_id": "UC8_W_WL1cQm4jYTb2Cv6KLQ",
+    "lang": "pt",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "id": "9ff6dd8315",
+  "brand": "DeleteMe",
+  "brand_domain": "joindeleteme.com",
+  "category": "VPN & sécurité",
+  "link": "https://www.joindeleteme.com/Ramsey",
+  "discount": "-20%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "QAi6xZpj3uc",
+    "title": "The Best Ramsey Show Calls from July 2026",
+    "channel": "The Ramsey Show",
+    "channel_id": "UCzpwkXk_GlfmWntZ9v4l3Tg",
+    "lang": "en",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "id": "9c49b024c5",
+  "brand": "NordVPN",
+  "brand_domain": "nordvpn.com",
+  "category": "VPN & sécurité",
+  "link": "https://nordvpn.com/kevinbukkart",
+  "discount": "4 mois offerts",
+  "detail": null,
+  "expires": null,
+  "lang": "fr",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "otB-DfRHkMw",
+    "title": "AVENGERS SECRET WARS : LE REBOOT DE MARVEL",
+    "channel": "Kevin Bukkart",
+    "channel_id": "UCnUiNjxobt87xkhf9Fo7_Dw",
+    "lang": "fr",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "id": "8b3f2ff12f",
+  "brand": "LMNT",
+  "brand_domain": "drinklmnt.com",
+  "category": "Sport & nutrition",
+  "link": "http://drinkLMNT.com/INDIGO",
+  "discount": "Lien partenaire",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-11-28",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "S5_lXs0OiYc",
+    "title": "🩸 Testing my blood sugar with #FreshlyMilled Grain & Sourdough 🌾🍞",
+    "channel": "Indigo Nili",
+    "channel_id": "UCrz1B4nIZhWMGQ9CnXEVvNg",
+    "lang": "en",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "id": "83b0ed9436",
+  "brand": "TEVEO",
+  "brand_domain": "teveo.com",
+  "category": "Mode & vêtements",
+  "link": "https://teveo.com/fr-fr/collections/entrainement-homme",
+  "discount": "-10%",
+  "detail": "sur tout TEVEO",
+  "expires": null,
+  "lang": "fr",
+  "first_seen": "2026-12-19",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "vjAtfL0H4Gc",
+    "title": "La Sueur MMA Awards 2026",
+    "channel": "La Sueur+",
+    "channel_id": "UCVYOaMJ5S-s2Ae7g1ZoaLVA",
+    "lang": "fr",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "id": "82ab2c088c",
+  "brand": "NordVPN",
+  "brand_domain": "nordvpn.com",
+  "category": "VPN & sécurité",
+  "link": "https://cnews.link/nordvpn-desconto-1/3fZv5y4CzzA/",
+  "discount": "-76%",
+  "detail": null,
+  "expires": null,
+  "lang": "pt",
+  "first_seen": "2026-11-28",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "3fZv5y4CzzA",
+    "title": "MELHOR Comparação de VPN | Testei e Classifiquei as TOP 5 VPNs de 2027!",
+    "channel": "Cybernews Brasil",
+    "channel_id": "UC8_W_WL1cQm4jYTb2Cv6KLQ",
+    "lang": "pt",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "id": "74b64a0bba",
+  "brand": "AG1",
+  "brand_domain": "drinkag1.com",
+  "category": "Sport & nutrition",
+  "link": "http://drinkag1.com/thenewbys",
+  "discount": "-40%",
+  "detail": "on your first month of AG1 Next Gen to kick off 2027",
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-11-29",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "yORFxxe967o",
+    "title": "The Final Touches on Our Stone House Build",
+    "channel": "TheNewbys",
+    "channel_id": "UCpN6XuNxJK12U8iICxlMXeA",
     "lang": "en",
     "published": "2026-12-30"
    }
@@ -161,24 +1173,70 @@
   ]
  },
  {
-  "id": "4f6239937e",
-  "brand": "ExpressVPN",
-  "brand_domain": "expressvpn.com",
-  "category": "VPN & sécurité",
-  "link": "https://cnews.link/expressvpn-deal/WrIdoAwZpLo/",
-  "discount": "-80%",
-  "detail": null,
+  "id": "5faca6bcfc",
+  "brand": "Erborian",
+  "brand_domain": "erborian.com",
+  "category": "Beauté & soin",
+  "link": "http://rwrd.io/ipi2m47?e",
+  "discount": "10€ offerts",
+  "detail": "dès 40€ d’achat",
   "expires": null,
-  "lang": "en",
-  "first_seen": "2026-12-29",
+  "lang": "fr",
+  "first_seen": "2026-12-30",
   "last_seen": "2026-12-30",
   "sources": [
    {
-    "video_id": "pCrcb2q_71g",
-    "title": "The BEST ExpressVPN coupon code | Grab an EXCLUSIVE Holiday deal!",
-    "channel": "Cybernews",
-    "channel_id": "UCCsREoj8rSRkEvxWqxr74rQ",
-    "lang": "en",
+    "video_id": "XoWQoYQSKFA",
+    "title": "MES CADEAUX DE NOËL 2026 ! 🎁",
+    "channel": "Abigael_le",
+    "channel_id": "UCKYioa0Lsza6LQdI5HdV0-Q",
+    "lang": "fr",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "id": "4b4e5d719a",
+  "brand": "YoungLA",
+  "brand_domain": "youngla.com",
+  "category": "Mode & vêtements",
+  "link": "https://www.youngla.com",
+  "discount": "-15%",
+  "detail": null,
+  "expires": null,
+  "lang": "es",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "ukcRuIDPa5s",
+    "title": "ÚLTIMO día en ARGENTINA entreno de BRAZOS con @leakesler y @valenzfit *Check FINAL*",
+    "channel": "Mauro Fialho",
+    "channel_id": "UCdgY8_qF1hpaCmAZsGabYRA",
+    "lang": "es",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "id": "4b1bcdf629",
+  "brand": "Wild",
+  "brand_domain": "shopwildrefill.com",
+  "category": "Beauté & soin",
+  "link": "https://shopwildrefill.com/chadmomm33-1",
+  "discount": "-20%",
+  "detail": null,
+  "expires": null,
+  "lang": "fr",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "uNapFlRTqkw",
+    "title": "MES FAVORIS & DÉCOUVERTES DE 2026 ❤️ Bilan d'une année où je me suis retrouvée",
+    "channel": "ChadMom33",
+    "channel_id": "UC-77Jllw_awDlgKuoRdraog",
+    "lang": "fr",
     "published": "2026-12-30"
    }
   ]
@@ -207,6 +1265,52 @@
   ]
  },
  {
+  "id": "439e60b6a2",
+  "brand": "Proton",
+  "brand_domain": "proton.me",
+  "category": "VPN & sécurité",
+  "link": "https://cnews.link/protonvpn-desconto-1/3fZv5y4CzzA/",
+  "discount": "-70%",
+  "detail": null,
+  "expires": null,
+  "lang": "pt",
+  "first_seen": "2026-12-16",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "3fZv5y4CzzA",
+    "title": "MELHOR Comparação de VPN | Testei e Classifiquei as TOP 5 VPNs de 2027!",
+    "channel": "Cybernews Brasil",
+    "channel_id": "UC8_W_WL1cQm4jYTb2Cv6KLQ",
+    "lang": "pt",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "id": "41db11cc82",
+  "brand": "Scuf",
+  "brand_domain": "scuf.co",
+  "category": "Tech & gaming",
+  "link": "http://scuf.co/swagg",
+  "discount": "Lien partenaire",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-30",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "V-dk3KOS9Fw",
+    "title": "He Robbed GTA 6's SECRET Billionaires and Nobody Noticed",
+    "channel": "Swagg",
+    "channel_id": "UCW1CGYCjfKhNLGp_Os1g_Pg",
+    "lang": "en",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
   "id": "3ecf787c4b",
   "brand": "Ridge",
   "brand_domain": "ridge.com",
@@ -224,29 +1328,6 @@
     "title": "Anthony Davis Is a Warrior: The End of an Era & the Start of a New One",
     "channel": "Light Years",
     "channel_id": "UCOaDH_4_yi3NGdgZ62i3utQ",
-    "lang": "en",
-    "published": "2026-12-30"
-   }
-  ]
- },
- {
-  "id": "3520456710",
-  "brand": "Enhauto",
-  "brand_domain": "enhauto.com",
-  "category": "Auto & mobilité",
-  "link": "https://enhauto.com/?utm_source=youtube&utm_medium=social&utm_campaign=bjorn&promo=bjorn",
-  "discount": "-10%",
-  "detail": null,
-  "expires": null,
-  "lang": "en",
-  "first_seen": "2026-12-30",
-  "last_seen": "2026-12-30",
-  "sources": [
-   {
-    "video_id": "pGbmCL3kFQQ",
-    "title": "Denza Z9GT Performance trip from Bangkok to Chiang Dao",
-    "channel": "Bjørn Nyland",
-    "channel_id": "UCG1QcV31eoSaX4rE8avQL4A",
     "lang": "en",
     "published": "2026-12-30"
    }
@@ -276,24 +1357,70 @@
   ]
  },
  {
-  "id": "01d54f299e",
-  "brand": "Eneba",
-  "brand_domain": "eneba.com",
-  "category": "Jeux vidéo",
-  "link": "https://ene.ba/Morttimer-GP",
-  "discount": "-70%",
+  "id": "2322286de1",
+  "brand": "Proton",
+  "brand_domain": "proton.me",
+  "category": "VPN & sécurité",
+  "link": "https://proton.me/davesmith",
+  "discount": "Réduction exclusive",
   "detail": null,
   "expires": null,
-  "lang": "es",
+  "lang": "en",
   "first_seen": "2026-12-30",
   "last_seen": "2026-12-30",
   "sources": [
    {
-    "video_id": "ERLpSLzaff8",
-    "title": "MI MÉTODO para hincharme a DIVINOS en Path of Exile 2",
-    "channel": "Morttimer",
-    "channel_id": "UCyhwBqNisZaVKlLIj-v4Tdg",
-    "lang": "es",
+    "video_id": "MDgI_f4g-Po",
+    "title": "Dave Smith | Scott Horton | Part Of The Problem 1479",
+    "channel": "Dave Smith",
+    "channel_id": "UCEfe80CP2cs1eLRNQazffZw",
+    "lang": "en",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "id": "20e8725c42",
+  "brand": "AG1",
+  "brand_domain": "drinkag1.com",
+  "category": "Sport & nutrition",
+  "link": "https://drinkag1.com/FABRATS",
+  "discount": "Lien partenaire",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-11-25",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "FYeuUduibjE",
+    "title": "We Knew This Day Would Come.....And It's Not Good!",
+    "channel": "Fab Rats",
+    "channel_id": "UCm6Enc4guGzJyAnQmq9BUSw",
+    "lang": "en",
+    "published": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "id": "14620fac2c",
+  "brand": "Natura",
+  "brand_domain": "natura.com",
+  "category": "Beauté & soin",
+  "link": "https://www.minhaloja.natura.com/s/produtos?busca=una+sol%C3%A8r&consultoria=tamirescamargo&marca=natura",
+  "discount": "-3%",
+  "detail": null,
+  "expires": null,
+  "lang": "pt",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-30",
+  "sources": [
+   {
+    "video_id": "BBjfphVrY10",
+    "title": "PRIMEIRO LANÇAMENTO DE 2027 | UNA SOLÈR | FICOU IGUAL AO UNA BLUSH EM MIM?",
+    "channel": "Tamires Camargo",
+    "channel_id": "UC6Gq3Uwb2NRjXpYuQJc6kyg",
+    "lang": "pt",
     "published": "2026-12-30"
    }
   ]
@@ -316,98 +1443,6 @@
     "title": "Cozy Scalp and Hair Care ✨ ASMR",
     "channel": "Its_Bunnii ASMR",
     "channel_id": "UC4bOYyhQgBVzk-neOMHJilQ",
-    "lang": "en",
-    "published": "2026-12-29"
-   }
-  ]
- },
- {
-  "id": "f4421425e9",
-  "brand": "BetterHelp",
-  "brand_domain": "betterhelp.com",
-  "category": "Logiciels & services",
-  "link": "https://www.betterhelp.com/delony",
-  "discount": "-10%",
-  "detail": "your first month of BetterHelp",
-  "expires": null,
-  "lang": "en",
-  "first_seen": "2026-12-29",
-  "last_seen": "2026-12-29",
-  "sources": [
-   {
-    "video_id": "Q-aOZn0fJ0c",
-    "title": "Everyone Is Getting Pregnant . . . But Me",
-    "channel": "The Dr. John Delony Show",
-    "channel_id": "UC4HiMKM8WLcNbt9ae_XNRNQ",
-    "lang": "en",
-    "published": "2026-12-29"
-   }
-  ]
- },
- {
-  "id": "e30cf31d45",
-  "brand": "Helix Sleep",
-  "brand_domain": "helixsleep.com",
-  "category": "Maison",
-  "link": "https://www.helixsleep.com/Ramsey",
-  "discount": "Jusqu'à -50%",
-  "detail": null,
-  "expires": null,
-  "lang": "en",
-  "first_seen": "2026-12-29",
-  "last_seen": "2026-12-29",
-  "sources": [
-   {
-    "video_id": "PKcY4gTa8gs",
-    "title": "The Best Ramsey Show Calls from June 2026",
-    "channel": "The Ramsey Show",
-    "channel_id": "UCzpwkXk_GlfmWntZ9v4l3Tg",
-    "lang": "en",
-    "published": "2026-12-29"
-   }
-  ]
- },
- {
-  "id": "e2939569e3",
-  "brand": "Trip.com",
-  "brand_domain": "trip.com",
-  "category": "Voyage",
-  "link": "https://Trip.com",
-  "discount": "Jusqu'à -52%",
-  "detail": null,
-  "expires": null,
-  "lang": "en",
-  "first_seen": "2026-12-29",
-  "last_seen": "2026-12-29",
-  "sources": [
-   {
-    "video_id": "2zpQgBWFAnU",
-    "title": "Trip.com Cancun Deals 2027 – Cheap Hotels, Flights & Tours (Up to 52% Off)",
-    "channel": "Ryan Skye",
-    "channel_id": "UCy_RVEg69Bb08s58g_l5NNw",
-    "lang": "en",
-    "published": "2026-12-29"
-   }
-  ]
- },
- {
-  "id": "e1f61861b4",
-  "brand": "BetterHelp",
-  "brand_domain": "betterhelp.com",
-  "category": "Logiciels & services",
-  "link": "https://www.betterhelp.com/Ramsey",
-  "discount": "-10%",
-  "detail": "your first month of BetterHelp",
-  "expires": null,
-  "lang": "en",
-  "first_seen": "2026-12-29",
-  "last_seen": "2026-12-29",
-  "sources": [
-   {
-    "video_id": "PKcY4gTa8gs",
-    "title": "The Best Ramsey Show Calls from June 2026",
-    "channel": "The Ramsey Show",
-    "channel_id": "UCzpwkXk_GlfmWntZ9v4l3Tg",
     "lang": "en",
     "published": "2026-12-29"
    }
@@ -483,29 +1518,6 @@
   ]
  },
  {
-  "id": "bac4888dcb",
-  "brand": "DeleteMe",
-  "brand_domain": "joindeleteme.com",
-  "category": "VPN & sécurité",
-  "link": "https://www.joindeleteme.com/delony",
-  "discount": "-20%",
-  "detail": null,
-  "expires": null,
-  "lang": "en",
-  "first_seen": "2026-12-29",
-  "last_seen": "2026-12-29",
-  "sources": [
-   {
-    "video_id": "Q-aOZn0fJ0c",
-    "title": "Everyone Is Getting Pregnant . . . But Me",
-    "channel": "The Dr. John Delony Show",
-    "channel_id": "UC4HiMKM8WLcNbt9ae_XNRNQ",
-    "lang": "en",
-    "published": "2026-12-29"
-   }
-  ]
- },
- {
   "id": "afa3c8fcfc",
   "brand": "Wild",
   "brand_domain": "shopwildrefill.com",
@@ -523,52 +1535,6 @@
     "title": "COSA MANGIO LA DOMENICA ❤️ #whatieatinaday #cosamangio",
     "channel": "Giulia Ambrosino",
     "channel_id": "UCD3U6FtzMkjpZXNC_G08RSg",
-    "lang": "en",
-    "published": "2026-12-29"
-   }
-  ]
- },
- {
-  "id": "a2554fdb53",
-  "brand": "BetterHelp",
-  "brand_domain": "betterhelp.com",
-  "category": "Logiciels & services",
-  "link": "https://www.betterhelp.com/BlessedJess/​",
-  "discount": "-10%",
-  "detail": "your first month",
-  "expires": null,
-  "lang": "en",
-  "first_seen": "2026-12-29",
-  "last_seen": "2026-12-29",
-  "sources": [
-   {
-    "video_id": "mup-gIN7RNM",
-    "title": "Well, That's Not Good | You Can't Take Me Anywhere | Vlogmas Day 29",
-    "channel": "Blessed Jess",
-    "channel_id": "UCeLPlq-TR1mAyhNdVdVouJg",
-    "lang": "en",
-    "published": "2026-12-29"
-   }
-  ]
- },
- {
-  "id": "9ff6dd8315",
-  "brand": "DeleteMe",
-  "brand_domain": "joindeleteme.com",
-  "category": "VPN & sécurité",
-  "link": "https://www.joindeleteme.com/Ramsey",
-  "discount": "-20%",
-  "detail": null,
-  "expires": null,
-  "lang": "en",
-  "first_seen": "2026-12-29",
-  "last_seen": "2026-12-29",
-  "sources": [
-   {
-    "video_id": "PKcY4gTa8gs",
-    "title": "The Best Ramsey Show Calls from June 2026",
-    "channel": "The Ramsey Show",
-    "channel_id": "UCzpwkXk_GlfmWntZ9v4l3Tg",
     "lang": "en",
     "published": "2026-12-29"
    }
@@ -782,24 +1748,24 @@
   ]
  },
  {
-  "id": "14620fac2c",
-  "brand": "Natura",
-  "brand_domain": "natura.com",
+  "id": "14d4af7049",
+  "brand": "Olive Young",
+  "brand_domain": "oliveyoung.com",
   "category": "Beauté & soin",
-  "link": "https://www.minhaloja.natura.com/p/geleia-de-banho-sabonete-em-gel-para-o-corpo-humor-proprio/NATBRA-123205?position=1&listTitle=search+suggest+showcase+-+destaques+para+voc%C3%AA%3A&consultoria=tamirescamargo&marca=natura",
-  "discount": "-3%",
+  "link": "https://global.oliveyoung.com/if/rd?su=LM11TOP9",
+  "discount": "-5%",
   "detail": null,
   "expires": null,
-  "lang": "pt",
+  "lang": "en",
   "first_seen": "2026-12-22",
   "last_seen": "2026-12-29",
   "sources": [
    {
-    "video_id": "ipWsnx-wjbM",
-    "title": "GELÉIA DE BANHO HUMOR PRÓPRIO",
-    "channel": "Tamires Camargo",
-    "channel_id": "UC6Gq3Uwb2NRjXpYuQJc6kyg",
-    "lang": "pt",
+    "video_id": "xzgap-djOZc",
+    "title": "HUGE SHEIN HAUL DECEMBER 2026! 😍 PLUS SIZE TRY ON HAUL | UK SIZE 16 | AFFORDABLE FASHION",
+    "channel": "Clare Walch",
+    "channel_id": "UCldytZeIniyeoUzL4JB4WgQ",
+    "lang": "en",
     "published": "2026-12-29"
    }
   ]
@@ -897,29 +1863,6 @@
   ]
  },
  {
-  "id": "edf7ffa807",
-  "brand": "1st Phorm",
-  "brand_domain": "1stphorm.com",
-  "category": "Sport & nutrition",
-  "link": "https://www.1stphorm.com/borderland⁠⁠",
-  "discount": "Livraison offerte",
-  "detail": "on any orders over $75",
-  "expires": null,
-  "lang": "en",
-  "first_seen": "2026-12-28",
-  "last_seen": "2026-12-28",
-  "sources": [
-   {
-    "video_id": "9UAo4z_k0x0",
-    "title": "La Línea: The Ultra-Violent Cartel Faction Embedded in the U.S. That Controls Trafficking Routes",
-    "channel": "IRONCLAD",
-    "channel_id": "UCmK3k1U3D3fqPZWcnAaa-Vg",
-    "lang": "en",
-    "published": "2026-12-28"
-   }
-  ]
- },
- {
   "id": "eb50dc1c87",
   "brand": "NordVPN",
   "brand_domain": "nordvpn.com",
@@ -960,29 +1903,6 @@
     "title": "MARIN TAM DOWN COUNTRY BIKE REVIEW",
     "channel": "Pinned TV",
     "channel_id": "UC-xVJ5j44pojtW6dxMEMLhw",
-    "lang": "en",
-    "published": "2026-12-28"
-   }
-  ]
- },
- {
-  "id": "921f974528",
-  "brand": "AG1",
-  "brand_domain": "drinkag1.com",
-  "category": "Sport & nutrition",
-  "link": "https://drinkag1.com/TUCKER",
-  "discount": "-27%",
-  "detail": "your first subscription purchase",
-  "expires": null,
-  "lang": "en",
-  "first_seen": "2026-12-28",
-  "last_seen": "2026-12-28",
-  "sources": [
-   {
-    "video_id": "9cUyfI_C_wc",
-    "title": "Bioweapons, the Lies of WWII, US Weapons Sold to Hamas, and the Next Global Mind Virus",
-    "channel": "Tucker Carlson",
-    "channel_id": "UCGttrUON87gWfU6dMWm1fcA",
     "lang": "en",
     "published": "2026-12-28"
    }
@@ -1053,29 +1973,6 @@
     "channel": "VPNzo",
     "channel_id": "UCbCi4Hsy3kkq72_S0wVbJGw",
     "lang": "de",
-    "published": "2026-12-28"
-   }
-  ]
- },
- {
-  "id": "3789a62d12",
-  "brand": "Bitdefender",
-  "brand_domain": "bitdefender.fr",
-  "category": "VPN & sécurité",
-  "link": "https://cnews.link/bitdefender-deal/1OOA_2gzRzc/",
-  "discount": "-78%",
-  "detail": null,
-  "expires": null,
-  "lang": "en",
-  "first_seen": "2026-12-28",
-  "last_seen": "2026-12-28",
-  "sources": [
-   {
-    "video_id": "R27GgmpnpyE",
-    "title": "Grab Bitdefender coupon code | BEST HOLIDAY DEALS",
-    "channel": "Cybernews",
-    "channel_id": "UCCsREoj8rSRkEvxWqxr74rQ",
-    "lang": "en",
     "published": "2026-12-28"
    }
   ]
@@ -1242,29 +2139,6 @@
   ]
  },
  {
-  "id": "5d2d2a6273",
-  "brand": "Manucurist",
-  "brand_domain": "manucurist.com",
-  "category": "Beauté & soin",
-  "link": "https://www.manucurist.com/JENNIFERGUILLAUME",
-  "discount": "-15%",
-  "detail": null,
-  "expires": null,
-  "lang": "fr",
-  "first_seen": "2026-12-27",
-  "last_seen": "2026-12-27",
-  "sources": [
-   {
-    "video_id": "lTQ2eQui5Bo",
-    "title": "INFLUENCEE PART2 ✨ NOUVELLE PALETTE GLITCH BEAUTY, COMBO LEVRES MARTINE COSMETICS & CHOCOLATS !",
-    "channel": "Beauty with Jenny",
-    "channel_id": "UCQ1sG7yRMHY3dd65-2R4JGg",
-    "lang": "fr",
-    "published": "2026-12-27"
-   }
-  ]
- },
- {
   "id": "40b7e4c2ab",
   "brand": "AG1",
   "brand_domain": "drinkag1.com",
@@ -1328,6 +2202,29 @@
     "title": "I Lost My Job… So I Became a YouTuber!",
     "channel": "Jooshy's Workshop",
     "channel_id": "UCkNwDjuQFwhAgox2mOuOuYg",
+    "lang": "en",
+    "published": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "id": "1aa70197d8",
+  "brand": "ExpressVPN",
+  "brand_domain": "expressvpn.com",
+  "category": "VPN & sécurité",
+  "link": "https://expressvpn.com/unitedgamer",
+  "discount": "Jusqu'à -80%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-27",
+  "last_seen": "2026-12-27",
+  "sources": [
+   {
+    "video_id": "AACPP1cT3B0",
+    "title": "Choose Your Baby Pokemon, Then Fuse with a MEGA!",
+    "channel": "UnitedGamer",
+    "channel_id": "UCOxdVScJgZHg7FlMv_CVsGA",
     "lang": "en",
     "published": "2026-12-27"
    }
@@ -1443,6 +2340,29 @@
     "title": "Can Tesla FSD V15 Survive a Blizzard?",
     "channel": "FrozenTesla",
     "channel_id": "UC4mHiWesUkkw5qMSt7rvIOQ",
+    "lang": "en",
+    "published": "2026-12-26"
+   }
+  ]
+ },
+ {
+  "id": "56825bc64f",
+  "brand": "Dose",
+  "brand_domain": "dosedaily.co",
+  "category": "Sport & nutrition",
+  "link": "https://dosedaily.co/UNSUB",
+  "discount": "-35%",
+  "detail": "your first subscription",
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-26",
+  "last_seen": "2026-12-26",
+  "sources": [
+   {
+    "video_id": "luoEUVaQjCo",
+    "title": "Unsubscribe Podcast - BEST OF 2026",
+    "channel": "Unsubscribe Podcast",
+    "channel_id": "UCEk2RXhmy1ocxgGK-zNU-sQ",
     "lang": "en",
     "published": "2026-12-26"
    }
@@ -1863,6 +2783,29 @@
   ]
  },
  {
+  "id": "8589b2677a",
+  "brand": "Quince",
+  "brand_domain": "quince.com",
+  "category": "Mode & vêtements",
+  "link": "https://quince.com/chrissy",
+  "discount": "Livraison offerte",
+  "detail": "on your order",
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-23",
+  "last_seen": "2026-12-23",
+  "sources": [
+   {
+    "video_id": "_HzTBGTqXzM",
+    "title": "Joe List and Dave Attell Get Banged on The Chaos Bus | Chris Distefano is Chrissy Chaos",
+    "channel": "chrisdcomedy",
+    "channel_id": "UCon_vk_hDDMjhecQq-9Dc4Q",
+    "lang": "en",
+    "published": "2026-12-23"
+   }
+  ]
+ },
+ {
   "id": "6adb4d2c29",
   "brand": "Hostinger",
   "brand_domain": "hostinger.fr",
@@ -1955,12 +2898,12 @@
   ]
  },
  {
-  "id": "1d916a6385",
-  "brand": "Surfshark",
-  "brand_domain": "surfshark.com",
-  "category": "VPN & sécurité",
-  "link": "https://cnews.link/surfshark-deal/U6s2zg1nZZk/",
-  "discount": "-89%",
+  "id": "2597f213af",
+  "brand": "AG1",
+  "brand_domain": "drinkag1.com",
+  "category": "Sport & nutrition",
+  "link": "https://ag1.yt.link/a8jXTfR",
+  "discount": "-20$",
   "detail": null,
   "expires": null,
   "lang": "en",
@@ -1968,10 +2911,10 @@
   "last_seen": "2026-12-23",
   "sources": [
    {
-    "video_id": "HBP9azvLBKA",
-    "title": "The BEST Surfshark coupon code | Unlock the BIGGEST HOLIDAY discount",
-    "channel": "Cybernews",
-    "channel_id": "UCCsREoj8rSRkEvxWqxr74rQ",
+    "video_id": "Ey5lpuRc0bk",
+    "title": "Choose Your Starter Pokemon, But 1 Letter Decides EVERYTHING!",
+    "channel": "UnitedGamer",
+    "channel_id": "UCOxdVScJgZHg7FlMv_CVsGA",
     "lang": "en",
     "published": "2026-12-23"
    }
@@ -2019,6 +2962,29 @@
     "channel": "Cybernews en Français",
     "channel_id": "UC6VU3w1kFiBuXdPabVT2jCA",
     "lang": "fr",
+    "published": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "id": "106fb69815",
+  "brand": "Shopify",
+  "brand_domain": "shopify.com",
+  "category": "Logiciels & services",
+  "link": "https://shopify.com/regulation",
+  "discount": "Lien partenaire",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-23",
+  "last_seen": "2026-12-23",
+  "sources": [
+   {
+    "video_id": "XnroV16lkSA",
+    "title": "Homeland Security Calls Geoff // Practical Effects Movie Club [137]",
+    "channel": "Regulation Podcast",
+    "channel_id": "UCPP6JksBPYY3MeFQn5yanIw",
+    "lang": "en",
     "published": "2026-12-23"
    }
   ]
@@ -2093,6 +3059,29 @@
   ]
  },
  {
+  "id": "c5b704b6b1",
+  "brand": "The Farmer's Dog",
+  "brand_domain": "thefarmersdog.com",
+  "category": "Animaux",
+  "link": "https://www.thefarmersdog.com/rogan",
+  "discount": "-50%",
+  "detail": "your first box",
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22",
+  "sources": [
+   {
+    "video_id": "PRnW9EGr7Rk",
+    "title": "Joe Rogan Experience #2600 - Matt McCusker",
+    "channel": "PowerfulJRE",
+    "channel_id": "UCzQUP1qoWDoEbmsQxvdjxgQ",
+    "lang": "en",
+    "published": "2026-12-22"
+   }
+  ]
+ },
+ {
   "id": "9b1a0ac6d8",
   "brand": "ESN",
   "brand_domain": "esn.com",
@@ -2111,6 +3100,29 @@
     "channel": "Tom Stockton",
     "channel_id": "UCPqvIsOdWLa2Wvty8YE5Fdw",
     "lang": "en",
+    "published": "2026-12-22"
+   }
+  ]
+ },
+ {
+  "id": "9370aefb10",
+  "brand": "Minastorm",
+  "brand_domain": "minastorm.com",
+  "category": "Mode & vêtements",
+  "link": "https://minastorm.com/",
+  "discount": "-10%",
+  "detail": "sur tout le site",
+  "expires": null,
+  "lang": "fr",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22",
+  "sources": [
+   {
+    "video_id": "Slbx6WUCcGs",
+    "title": "BILAN & OBJECTIFS 2027 - faisons le point honnêtement",
+    "channel": "Loupche",
+    "channel_id": "UC0yXdXO2JkzhPzKQOIyF-Dw",
+    "lang": "fr",
     "published": "2026-12-22"
    }
   ]
@@ -2179,29 +3191,6 @@
     "title": "In 1952 a Famous Philosopher Spent $1 Million Creating this Learning System",
     "channel": "Python Programmer",
     "channel_id": "UC68KSmHePPePCjW4v57VPQg",
-    "lang": "en",
-    "published": "2026-12-22"
-   }
-  ]
- },
- {
-  "id": "14d4af7049",
-  "brand": "Olive Young",
-  "brand_domain": "oliveyoung.com",
-  "category": "Beauté & soin",
-  "link": "https://global.oliveyoung.com/if/rd?su=LM11TOP9",
-  "discount": "-5%",
-  "detail": null,
-  "expires": null,
-  "lang": "en",
-  "first_seen": "2026-12-22",
-  "last_seen": "2026-12-22",
-  "sources": [
-   {
-    "video_id": "w6weduzTSnM",
-    "title": "8 WEEKS USING EVENSKYN MICROINFUSION… HERE'S WHAT REALLY HAPPENED!",
-    "channel": "Clare Walch",
-    "channel_id": "UCldytZeIniyeoUzL4JB4WgQ",
     "lang": "en",
     "published": "2026-12-22"
    }
@@ -2369,6 +3358,29 @@
   ]
  },
  {
+  "id": "53b602eb86",
+  "brand": "Cycplus",
+  "brand_domain": "cycplus.com",
+  "category": "Auto & mobilité",
+  "link": "https://www.cycplus.com/?ref=tnkshpzf",
+  "discount": "-5%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-21",
+  "last_seen": "2026-12-21",
+  "sources": [
+   {
+    "video_id": "t8qkO3Pzm4o",
+    "title": "How the Best Cyclists in the World Train in 2027",
+    "channel": "Carl Pettersson",
+    "channel_id": "UCFxyPDfT3tSB7e8HdOPpSvA",
+    "lang": "en",
+    "published": "2026-12-21"
+   }
+  ]
+ },
+ {
   "id": "2da781068b",
   "brand": "Shein",
   "brand_domain": "shein.com",
@@ -2415,6 +3427,29 @@
   ]
  },
  {
+  "id": "007cfafa8d",
+  "brand": "Lameda",
+  "brand_domain": "lameda.cc",
+  "category": "Beauté & soin",
+  "link": "https://www.lameda.cc/sv?srsltid=AY6E963Y-Hs95U5bi8HJGKgEjx_MRdO227svmqUl2G2PhJ5cZVCBjAdI",
+  "discount": "-25%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-21",
+  "last_seen": "2026-12-21",
+  "sources": [
+   {
+    "video_id": "t8qkO3Pzm4o",
+    "title": "How the Best Cyclists in the World Train in 2027",
+    "channel": "Carl Pettersson",
+    "channel_id": "UCFxyPDfT3tSB7e8HdOPpSvA",
+    "lang": "en",
+    "published": "2026-12-21"
+   }
+  ]
+ },
+ {
   "id": "c4e02facaf",
   "brand": "Holafly",
   "brand_domain": "holafly.com",
@@ -2433,6 +3468,29 @@
     "channel": "Kenneths Teknik",
     "channel_id": "UCWhUQhZUHHrsSEkTjrZTXDA",
     "lang": "xx",
+    "published": "2026-12-20"
+   }
+  ]
+ },
+ {
+  "id": "814d52b32a",
+  "brand": "Babbel",
+  "brand_domain": "babbel.com",
+  "category": "Logiciels & services",
+  "link": "https://babbel.yt.link/IscU6Im",
+  "discount": "-20%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-20",
+  "last_seen": "2026-12-20",
+  "sources": [
+   {
+    "video_id": "oNWor2sQZqk",
+    "title": "We Went to Brussels, Belgium for Christmas! Was It Worth the Trip?",
+    "channel": "Adventures of Matt and Nat",
+    "channel_id": "UCoXoFzBXnT6zRIKuxbisrlA",
+    "lang": "en",
     "published": "2026-12-20"
    }
   ]
@@ -2480,29 +3538,6 @@
     "channel_id": "UCCThUYykrz0TLuPbOVByrcw",
     "lang": "fr",
     "published": "2026-12-20"
-   }
-  ]
- },
- {
-  "id": "83b0ed9436",
-  "brand": "TEVEO",
-  "brand_domain": "teveo.com",
-  "category": "Mode & vêtements",
-  "link": "https://teveo.com/fr-fr/collections/entrainement-homme",
-  "discount": "-10%",
-  "detail": "sur tout TEVEO",
-  "expires": null,
-  "lang": "fr",
-  "first_seen": "2026-12-19",
-  "last_seen": "2026-12-19",
-  "sources": [
-   {
-    "video_id": "KmANivc7BK4",
-    "title": "Alex Lohoré réagit à sa victoire contre Oualy Tandia - PFL Lyon",
-    "channel": "La Sueur+",
-    "channel_id": "UCVYOaMJ5S-s2Ae7g1ZoaLVA",
-    "lang": "fr",
-    "published": "2026-12-19"
    }
   ]
  },
@@ -2967,29 +4002,6 @@
   ]
  },
  {
-  "id": "cf5fbd6778",
-  "brand": "Surfshark",
-  "brand_domain": "surfshark.com",
-  "category": "VPN & sécurité",
-  "link": "https://cnews.link/surfshark-desconto-1/ZqZCsIcQpEs/",
-  "discount": "-91%",
-  "detail": null,
-  "expires": null,
-  "lang": "pt",
-  "first_seen": "2026-12-16",
-  "last_seen": "2026-12-16",
-  "sources": [
-   {
-    "video_id": "_rMc4SQ1uAY",
-    "title": "Surfshark Cupom de Desconto🔥 | Aproveite a SUPER Oferta de Fim de Ano!",
-    "channel": "Cybernews Brasil",
-    "channel_id": "UC8_W_WL1cQm4jYTb2Cv6KLQ",
-    "lang": "pt",
-    "published": "2026-12-16"
-   }
-  ]
- },
- {
   "id": "9d7c297b29",
   "brand": "RhinoShield",
   "brand_domain": "rhinoshield.fr",
@@ -3146,29 +4158,6 @@
     "channel": "Cybernews en Español",
     "channel_id": "UCVtZ4U4OpcZwrXuF3xDS2vA",
     "lang": "es",
-    "published": "2026-12-16"
-   }
-  ]
- },
- {
-  "id": "439e60b6a2",
-  "brand": "Proton",
-  "brand_domain": "proton.me",
-  "category": "VPN & sécurité",
-  "link": "https://cnews.link/protonvpn-desconto-1/RifzJb_XiwM/",
-  "discount": "-70%",
-  "detail": null,
-  "expires": null,
-  "lang": "pt",
-  "first_seen": "2026-12-16",
-  "last_seen": "2026-12-16",
-  "sources": [
-   {
-    "video_id": "lw2jTKM05Xk",
-    "title": "Proton VPN Cupom de Desconto⚡ | Ofertas Especiais para Economizar de Verdade!",
-    "channel": "Cybernews Brasil",
-    "channel_id": "UC8_W_WL1cQm4jYTb2Cv6KLQ",
-    "lang": "pt",
     "published": "2026-12-16"
    }
   ]
@@ -3634,6 +4623,29 @@
   ]
  },
  {
+  "id": "b3a4f7a2ea",
+  "brand": "Paula's Choice",
+  "brand_domain": "paulaschoice.com",
+  "category": "Beauté & soin",
+  "link": "https://go.shopmy.us/p-112342000",
+  "discount": "-7%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-13",
+  "last_seen": "2026-12-13",
+  "sources": [
+   {
+    "video_id": "Npz0hJJcP_Y",
+    "title": "2 STEP SKIN PREP is a GAME CHANGER to have the best FOUNDATION OVER 50! No More Cakey Makeup!",
+    "channel": "Graceful Beauty",
+    "channel_id": "UCTRUB2otFFPY0C1xpWJJJmg",
+    "lang": "en",
+    "published": "2026-12-13"
+   }
+  ]
+ },
+ {
   "id": "75ef83c446",
   "brand": "Quince",
   "brand_domain": "quince.com",
@@ -3864,6 +4876,29 @@
   ]
  },
  {
+  "id": "294454d1b5",
+  "brand": "Equip Foods",
+  "brand_domain": "equipfoods.com",
+  "category": "Sport & nutrition",
+  "link": "https://www.equipfoods.com/CONNIE",
+  "discount": "-15%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-12",
+  "last_seen": "2026-12-12",
+  "sources": [
+   {
+    "video_id": "xEkXUM5nWms",
+    "title": "How to Avoid Winter Weight Gain Over 40 (and Keep Your Muscle) #FatLossOver40 #MaintainMuscle",
+    "channel": "Over 50 Fat Blast",
+    "channel_id": "UCYPsWzQOqvBSYrbjClUQvZw",
+    "lang": "en",
+    "published": "2026-12-12"
+   }
+  ]
+ },
+ {
   "id": "13c88e180e",
   "brand": "Incogni",
   "brand_domain": "incogni.com",
@@ -3933,6 +4968,29 @@
   ]
  },
  {
+  "id": "b79558daba",
+  "brand": "Helix Sleep",
+  "brand_domain": "helixsleep.com",
+  "category": "Maison",
+  "link": "https://helixsleep.com/unitedgamer",
+  "discount": "-25%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-11",
+  "last_seen": "2026-12-11",
+  "sources": [
+   {
+    "video_id": "0dPTW3YpAlA",
+    "title": "Choose Your Mega Pokemon, BUT Shinies are INSANELY POWERFUL!",
+    "channel": "UnitedGamer",
+    "channel_id": "UCOxdVScJgZHg7FlMv_CVsGA",
+    "lang": "en",
+    "published": "2026-12-11"
+   }
+  ]
+ },
+ {
   "id": "b168175990",
   "brand": "Quince",
   "brand_domain": "quince.com",
@@ -3979,46 +5037,23 @@
   ]
  },
  {
-  "id": "5c26aa2f04",
-  "brand": "Surfshark",
-  "brand_domain": "surfshark.com",
-  "category": "VPN & sécurité",
-  "link": "https://cnews.link/surfshark-deal/PM73WoY4ipI/",
-  "discount": "-89%",
-  "detail": null,
+  "id": "02d96cff87",
+  "brand": "Rugiet",
+  "brand_domain": "rugiet.com",
+  "category": "Beauté & soin",
+  "link": "https://Rugiet.com/THEMOVE",
+  "discount": "-15%",
+  "detail": "your order",
   "expires": null,
   "lang": "en",
   "first_seen": "2026-12-11",
   "last_seen": "2026-12-11",
   "sources": [
    {
-    "video_id": "PM73WoY4ipI",
-    "title": "What is the best VPN for Firestick? | Best VPN with Fire TV",
-    "channel": "Cybernews Reviews",
-    "channel_id": "UCozi60Qxb43aS-tPXzyS_Jg",
-    "lang": "en",
-    "published": "2026-12-11"
-   }
-  ]
- },
- {
-  "id": "522643f234",
-  "brand": "Proton",
-  "brand_domain": "proton.me",
-  "category": "VPN & sécurité",
-  "link": "https://cnews.link/protonvpn-deal/PM73WoY4ipI/",
-  "discount": "-70%",
-  "detail": null,
-  "expires": null,
-  "lang": "en",
-  "first_seen": "2026-12-11",
-  "last_seen": "2026-12-11",
-  "sources": [
-   {
-    "video_id": "PM73WoY4ipI",
-    "title": "What is the best VPN for Firestick? | Best VPN with Fire TV",
-    "channel": "Cybernews Reviews",
-    "channel_id": "UCozi60Qxb43aS-tPXzyS_Jg",
+    "video_id": "w9dEkME9vyE",
+    "title": "Did the UCI's Decision Just Kill Picnic-PostNL? | THEMOVE+",
+    "channel": "WEDŪ",
+    "channel_id": "UCtsqiJ1WTJkoj4c_SZkyBMg",
     "lang": "en",
     "published": "2026-12-11"
    }
@@ -4186,6 +5221,29 @@
   ]
  },
  {
+  "id": "28e81b03f6",
+  "brand": "Squarespace",
+  "brand_domain": "squarespace.com",
+  "category": "Logiciels & services",
+  "link": "https://www.squarespace.com/ROGAN",
+  "discount": "-10%",
+  "detail": "your first purchase of a website or domain",
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "sources": [
+   {
+    "video_id": "3SgEFvDzIxs",
+    "title": "Joe Rogan Experience #2595 - Jessica Jackson & Josh Dubin",
+    "channel": "PowerfulJRE",
+    "channel_id": "UCzQUP1qoWDoEbmsQxvdjxgQ",
+    "lang": "en",
+    "published": "2026-12-10"
+   }
+  ]
+ },
+ {
   "id": "edcba17f82",
   "brand": "Proton",
   "brand_domain": "proton.me",
@@ -4227,6 +5285,29 @@
     "channel": "Torsten Heinrich",
     "channel_id": "UCduox_XKINCmbRsZwgMeLEA",
     "lang": "de",
+    "published": "2026-12-09"
+   }
+  ]
+ },
+ {
+  "id": "9f2e7e7ef0",
+  "brand": "Quince",
+  "brand_domain": "quince.com",
+  "category": "Mode & vêtements",
+  "link": "https://www.Quince.com",
+  "discount": "Réduction exclusive",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-09",
+  "last_seen": "2026-12-09",
+  "sources": [
+   {
+    "video_id": "tlIsBUogNr0",
+    "title": "Nate Marshall + Shawn Gardini - Stuff Island #263",
+    "channel": "Stuff Island",
+    "channel_id": "UC1kI0RBRjGt7s81C2NS1-Fw",
+    "lang": "en",
     "published": "2026-12-09"
    }
   ]
@@ -4301,6 +5382,29 @@
   ]
  },
  {
+  "id": "44e5b32f16",
+  "brand": "HelloFresh",
+  "brand_domain": "hellofresh.com",
+  "category": "Alimentation & boissons",
+  "link": "https://www.hellofresh.com/?c=GRACEBORG",
+  "discount": "-40$",
+  "detail": "your first order",
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-08",
+  "last_seen": "2026-12-08",
+  "sources": [
+   {
+    "video_id": "-GvSjpZU-rw",
+    "title": "Money Maker | CVS Extreme Couponing Haul | 12/06 - 12/12 | Dec 07 2026",
+    "channel": "Couponing with Grace",
+    "channel_id": "UC6SGgSEIYggNNUPY_xgUrTA",
+    "lang": "en",
+    "published": "2026-12-08"
+   }
+  ]
+ },
+ {
   "id": "02c601473b",
   "brand": "Mint Mobile",
   "brand_domain": "mintmobile.com",
@@ -4364,6 +5468,29 @@
     "title": "Mikayla Nogueira’s “Generosity” Has Become Absolutely DYSTOPIAN",
     "channel": "Susannah Friesen",
     "channel_id": "UC2B2zhu2C0iGiRIZ6qzXg5Q",
+    "lang": "en",
+    "published": "2026-12-07"
+   }
+  ]
+ },
+ {
+  "id": "42361cacf7",
+  "brand": "Quince",
+  "brand_domain": "quince.com",
+  "category": "Mode & vêtements",
+  "link": "http://www.Quince.com",
+  "discount": "Réduction exclusive",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-07",
+  "last_seen": "2026-12-07",
+  "sources": [
+   {
+    "video_id": "SGmke1PkBx8",
+    "title": "Playing James Bond Was the BEST Job Ever",
+    "channel": "Mythfits Podcast",
+    "channel_id": "UCjp5QN8e3nk2f4u9JdcpAgQ",
     "lang": "en",
     "published": "2026-12-07"
    }
@@ -4531,6 +5658,52 @@
   ]
  },
  {
+  "id": "29ed77118c",
+  "brand": "Helix Sleep",
+  "brand_domain": "helixsleep.com",
+  "category": "Maison",
+  "link": "https://helixsleep.com/themove",
+  "discount": "Jusqu'à -30%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "sources": [
+   {
+    "video_id": "oIYLpAcld94",
+    "title": "Would Targeting the Tour Be a Mistake for Felix Gall? | THEMOVE+",
+    "channel": "WEDŪ",
+    "channel_id": "UCtsqiJ1WTJkoj4c_SZkyBMg",
+    "lang": "en",
+    "published": "2026-12-04"
+   }
+  ]
+ },
+ {
+  "id": "1b583575ab",
+  "brand": "Quince",
+  "brand_domain": "quince.com",
+  "category": "Mode & vêtements",
+  "link": "https://Quince.com/THEMOVE",
+  "discount": "Livraison offerte",
+  "detail": "on your order",
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "sources": [
+   {
+    "video_id": "oIYLpAcld94",
+    "title": "Would Targeting the Tour Be a Mistake for Felix Gall? | THEMOVE+",
+    "channel": "WEDŪ",
+    "channel_id": "UCtsqiJ1WTJkoj4c_SZkyBMg",
+    "lang": "en",
+    "published": "2026-12-04"
+   }
+  ]
+ },
+ {
   "id": "a1a6a8f727",
   "brand": "NordVPN",
   "brand_domain": "nordvpn.com",
@@ -4596,6 +5769,29 @@
     "channel_id": "UCm6Enc4guGzJyAnQmq9BUSw",
     "lang": "en",
     "published": "2026-12-02"
+   }
+  ]
+ },
+ {
+  "id": "903d55b75e",
+  "brand": "Neewer",
+  "brand_domain": "neewer.com",
+  "category": "Tech & gaming",
+  "link": "https://geni.us/NEEWERAM-BF26-KOL",
+  "discount": "Jusqu'à -50%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-12-01",
+  "last_seen": "2026-12-01",
+  "sources": [
+   {
+    "video_id": "KldvkslFc9M",
+    "title": "Your Pocket 4P needs these accessories!",
+    "channel": "TerryWarfield",
+    "channel_id": "UCGvcwEPKxOe_Tue_gwiK8Bw",
+    "lang": "en",
+    "published": "2026-12-01"
    }
   ]
  },
@@ -4669,6 +5865,29 @@
   ]
  },
  {
+  "id": "c6726cd855",
+  "brand": "HelloFresh",
+  "brand_domain": "hellofresh.fr",
+  "category": "Alimentation & boissons",
+  "link": "https://www.filify.co/SHs7B",
+  "discount": "Jusqu'à -85€",
+  "detail": null,
+  "expires": "2026-12-21",
+  "lang": "fr",
+  "first_seen": "2026-11-29",
+  "last_seen": "2026-11-29",
+  "sources": [
+   {
+    "video_id": "Y8U0OBTnVHU",
+    "title": "ꓦ𐌋𐌏Ᏽ ✦ Des fourneaux aux dérives de l'égo…",
+    "channel": "Au pays de Jenny",
+    "channel_id": "UCK_j8oeic7VxzkJ5eJroP3g",
+    "lang": "fr",
+    "published": "2026-11-29"
+   }
+  ]
+ },
+ {
   "id": "7cc41bab13",
   "brand": "HelloFresh",
   "brand_domain": "hellofresh.fr",
@@ -4715,29 +5934,6 @@
   ]
  },
  {
-  "id": "74b64a0bba",
-  "brand": "AG1",
-  "brand_domain": "drinkag1.com",
-  "category": "Sport & nutrition",
-  "link": "http://drinkag1.com/thenewbys",
-  "discount": "-25%",
-  "detail": null,
-  "expires": null,
-  "lang": "en",
-  "first_seen": "2026-11-29",
-  "last_seen": "2026-11-29",
-  "sources": [
-   {
-    "video_id": "xIEtah_tfbI",
-    "title": "Securing the Future of our African Homestead",
-    "channel": "TheNewbys",
-    "channel_id": "UCpN6XuNxJK12U8iICxlMXeA",
-    "lang": "en",
-    "published": "2026-11-29"
-   }
-  ]
- },
- {
   "id": "61dff42ecf",
   "brand": "Mint Mobile",
   "brand_domain": "mintmobile.com",
@@ -4755,6 +5951,29 @@
     "title": "Your Mom & Dad: Dancing with the Stars FINALE!",
     "channel": "Your Mom & Dad",
     "channel_id": "UCzx2N1qxFObhvSvf9tp7ayQ",
+    "lang": "en",
+    "published": "2026-11-29"
+   }
+  ]
+ },
+ {
+  "id": "2367121e98",
+  "brand": "Babbel",
+  "brand_domain": "babbel.com",
+  "category": "Logiciels & services",
+  "link": "https://babbel.yt.link/GzSekYo",
+  "discount": "-20%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-11-29",
+  "last_seen": "2026-11-29",
+  "sources": [
+   {
+    "video_id": "wdZV-d4I1-A",
+    "title": "Anchoring in Conditions We Never Expected On The illinois River",
+    "channel": "Mathers On The Map",
+    "channel_id": "UCdO-iaDj8lu0NRIzCdOJ8Ig",
     "lang": "en",
     "published": "2026-11-29"
    }
@@ -4807,52 +6026,6 @@
   ]
  },
  {
-  "id": "8b3f2ff12f",
-  "brand": "LMNT",
-  "brand_domain": "drinklmnt.com",
-  "category": "Sport & nutrition",
-  "link": "http://drinkLMNT.com/INDIGO",
-  "discount": "Lien partenaire",
-  "detail": null,
-  "expires": null,
-  "lang": "en",
-  "first_seen": "2026-11-28",
-  "last_seen": "2026-11-28",
-  "sources": [
-   {
-    "video_id": "FDcENTTaCJI",
-    "title": "🥩I stopped eating meat... and something frustrating happened...",
-    "channel": "Indigo Nili",
-    "channel_id": "UCrz1B4nIZhWMGQ9CnXEVvNg",
-    "lang": "en",
-    "published": "2026-11-28"
-   }
-  ]
- },
- {
-  "id": "82ab2c088c",
-  "brand": "NordVPN",
-  "brand_domain": "nordvpn.com",
-  "category": "VPN & sécurité",
-  "link": "https://cnews.link/nordvpn-desconto-1/JJX5OD52DKM/",
-  "discount": "-76%",
-  "detail": null,
-  "expires": null,
-  "lang": "pt",
-  "first_seen": "2026-11-28",
-  "last_seen": "2026-11-28",
-  "sources": [
-   {
-    "video_id": "JJX5OD52DKM",
-    "title": "🔥 CUPOM DE DESCONTO VPN 2026! NordVPN, Surfshark e Proton VPN",
-    "channel": "Cybernews Brasil",
-    "channel_id": "UC8_W_WL1cQm4jYTb2Cv6KLQ",
-    "lang": "pt",
-    "published": "2026-11-28"
-   }
-  ]
- },
- {
   "id": "69d03e80c5",
   "brand": "Proton",
   "brand_domain": "proton.me",
@@ -4895,6 +6068,29 @@
     "channel_id": "UCAhaFPP6v3WCfK5Tjao0B7A",
     "lang": "fr",
     "published": "2026-11-28"
+   }
+  ]
+ },
+ {
+  "id": "c1d8045f13",
+  "brand": "Insta360",
+  "brand_domain": "insta360.com",
+  "category": "Tech & gaming",
+  "link": "https://geni.us/AttachableMount",
+  "discount": "-20%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-11-27",
+  "last_seen": "2026-11-27",
+  "sources": [
+   {
+    "video_id": "VhVjtX6m8QY",
+    "title": "the ONLY accessories for your Insta360 Luna Ultra",
+    "channel": "TerryWarfield",
+    "channel_id": "UCGvcwEPKxOe_Tue_gwiK8Bw",
+    "lang": "en",
+    "published": "2026-11-27"
    }
   ]
  },
@@ -5014,6 +6210,29 @@
   ]
  },
  {
+  "id": "6f03375843",
+  "brand": "Quince",
+  "brand_domain": "quince.com",
+  "category": "Mode & vêtements",
+  "link": "https://www.quince.com/POTP",
+  "discount": "Livraison offerte",
+  "detail": "on your Quince order",
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-11-26",
+  "last_seen": "2026-11-26",
+  "sources": [
+   {
+    "video_id": "Xzxka5QQISM",
+    "title": "Dave Smith | A Response To The ADL | Part Of The Problem 1468",
+    "channel": "Dave Smith",
+    "channel_id": "UCEfe80CP2cs1eLRNQazffZw",
+    "lang": "en",
+    "published": "2026-11-26"
+   }
+  ]
+ },
+ {
   "id": "441766174f",
   "brand": "Higgsfield",
   "brand_domain": "higgsfield.ai",
@@ -5031,6 +6250,29 @@
     "title": "24 Hour Dropshipping Challenge ($0 - $1,000)",
     "channel": "Jordan Blackie",
     "channel_id": "UCIeUgXmYi-fcfeQ2T424wSw",
+    "lang": "en",
+    "published": "2026-11-26"
+   }
+  ]
+ },
+ {
+  "id": "376a63f4ca",
+  "brand": "Raycon",
+  "brand_domain": "buyraycon.com",
+  "category": "Tech & gaming",
+  "link": "https://buyraycon.com/tronnBC",
+  "discount": "Jusqu'à -50%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-11-26",
+  "last_seen": "2026-11-26",
+  "sources": [
+   {
+    "video_id": "OqyUt53m2-0",
+    "title": "Bisexual Men Make Terrible Partners",
+    "channel": "Tronn",
+    "channel_id": "UCRKQgqO-uM7qJN6ssMPiy7w",
     "lang": "en",
     "published": "2026-11-26"
    }
@@ -5129,6 +6371,29 @@
   ]
  },
  {
+  "id": "b7cd4e52a3",
+  "brand": "Raycon",
+  "brand_domain": "buyraycon.com",
+  "category": "Tech & gaming",
+  "link": "https://buyraycon.com/CHILLYSUBC",
+  "discount": "Jusqu'à -50%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-11-25",
+  "last_seen": "2026-11-25",
+  "sources": [
+   {
+    "video_id": "Ep_8Uj3vh6I",
+    "title": "The Many Oddities of Mario Kart 7",
+    "channel": "chillysu",
+    "channel_id": "UCgVQuiB8KDoNoEDRwreZ7jA",
+    "lang": "en",
+    "published": "2026-11-25"
+   }
+  ]
+ },
+ {
   "id": "b0b3ec681d",
   "brand": "Dreame",
   "brand_domain": "dreame.tech",
@@ -5175,12 +6440,12 @@
   ]
  },
  {
-  "id": "20e8725c42",
-  "brand": "AG1",
-  "brand_domain": "drinkag1.com",
-  "category": "Sport & nutrition",
-  "link": "https://drinkag1.com/FABRATS",
-  "discount": "-25%",
+  "id": "25434571f4",
+  "brand": "Helix Sleep",
+  "brand_domain": "helixsleep.com",
+  "category": "Maison",
+  "link": "https://helixsleep.com/elvisthealien",
+  "discount": "Jusqu'à -30%",
   "detail": null,
   "expires": null,
   "lang": "en",
@@ -5188,10 +6453,10 @@
   "last_seen": "2026-11-25",
   "sources": [
    {
-    "video_id": "DRNta76E_7M",
-    "title": "Our Monster Tow Truck Build Just Got Serious! Plus, JEEPSTER Update!",
-    "channel": "Fab Rats",
-    "channel_id": "UCm6Enc4guGzJyAnQmq9BUSw",
+    "video_id": "Hh3olzEZ90s",
+    "title": "OTHER MOMMY - Don't worry, Jessica Chastain isn't real, she can't hurt you",
+    "channel": "Elvis The Alien",
+    "channel_id": "UChc-m3saf8K2oJHDSsnsj_A",
     "lang": "en",
     "published": "2026-11-25"
    }
@@ -5359,6 +6624,29 @@
   ]
  },
  {
+  "id": "c10240fa60",
+  "brand": "Helix Sleep",
+  "brand_domain": "helixsleep.com",
+  "category": "Maison",
+  "link": "https://helixsleep.com/BIGMONEY",
+  "discount": "Jusqu'à -30%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-11-23",
+  "last_seen": "2026-11-23",
+  "sources": [
+   {
+    "video_id": "DDdfU5tjOsY",
+    "title": "Internet Comment Etiquette: \"Honeypot Girlfriends\"",
+    "channel": "Internet Comment Etiquette with Erik",
+    "channel_id": "UCyWDmyZRjrGHeKF-ofFsT5Q",
+    "lang": "en",
+    "published": "2026-11-23"
+   }
+  ]
+ },
+ {
   "id": "976398448e",
   "brand": "NordVPN",
   "brand_domain": "nordvpn.com",
@@ -5451,6 +6739,29 @@
   ]
  },
  {
+  "id": "7de13aa599",
+  "brand": "Raycon",
+  "brand_domain": "buyraycon.com",
+  "category": "Tech & gaming",
+  "link": "https://buyraycon.com/unitedgamerBC",
+  "discount": "Jusqu'à -50%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-11-22",
+  "last_seen": "2026-11-22",
+  "sources": [
+   {
+    "video_id": "13IkeWdpb4o",
+    "title": "Choose Your Starter Pokemon, But They BLINDLY Get NERFED!",
+    "channel": "UnitedGamer",
+    "channel_id": "UCOxdVScJgZHg7FlMv_CVsGA",
+    "lang": "en",
+    "published": "2026-11-22"
+   }
+  ]
+ },
+ {
   "id": "dbc9de1255",
   "brand": "DeleteMe",
   "brand_domain": "joindeleteme.com",
@@ -5491,6 +6802,29 @@
     "title": "Incogni vs DeleteMe | Finding the best data removal service",
     "channel": "Cybernews Reviews",
     "channel_id": "UCozi60Qxb43aS-tPXzyS_Jg",
+    "lang": "en",
+    "published": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "84527d1be9",
+  "brand": "AG1",
+  "brand_domain": "drinkag1.com",
+  "category": "Sport & nutrition",
+  "link": "https://drinkag1.com/unsubscribe",
+  "discount": "-25%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-11-21",
+  "last_seen": "2026-11-21",
+  "sources": [
+   {
+    "video_id": "uplEP84g56A",
+    "title": "Combat Medics Share Their Craziest Deployment Stories | Unsubscribe Podcast Ep 291",
+    "channel": "Unsubscribe Podcast",
+    "channel_id": "UCEk2RXhmy1ocxgGK-zNU-sQ",
     "lang": "en",
     "published": "2026-11-21"
    }
@@ -5612,6 +6946,29 @@
   ]
  },
  {
+  "id": "7bf99f5f52",
+  "brand": "Raycon",
+  "brand_domain": "buyraycon.com",
+  "category": "Tech & gaming",
+  "link": "https://buyraycon.com/tmeBC",
+  "discount": "Jusqu'à -50%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-11-19",
+  "last_seen": "2026-11-19",
+  "sources": [
+   {
+    "video_id": "dob-I0etqLA",
+    "title": "This Case Will Likely Never Be Solved - The Disappearance Of Barbara Bolick",
+    "channel": "The Missing Enigma",
+    "channel_id": "UC6SHHgG7Xeh-3g1sUu8Fn3A",
+    "lang": "en",
+    "published": "2026-11-19"
+   }
+  ]
+ },
+ {
   "id": "e450679174",
   "brand": "Quince",
   "brand_domain": "quince.com",
@@ -5700,6 +7057,29 @@
     "channel_id": "UCINloqVbu5kyYzBScAUJV_A",
     "lang": "en",
     "published": "2026-11-17"
+   }
+  ]
+ },
+ {
+  "id": "d103b5db33",
+  "brand": "Raycon",
+  "brand_domain": "buyraycon.com",
+  "category": "Tech & gaming",
+  "link": "https://buyraycon.com/elvisthealienYTBC",
+  "discount": "Jusqu'à -50%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-11-16",
+  "last_seen": "2026-11-16",
+  "sources": [
+   {
+    "video_id": "b4OP2q20xGo",
+    "title": "The Rise and Fall of James Gunn's DCU",
+    "channel": "Elvis The Alien",
+    "channel_id": "UChc-m3saf8K2oJHDSsnsj_A",
+    "lang": "en",
+    "published": "2026-11-16"
    }
   ]
  },
@@ -5819,6 +7199,52 @@
   ]
  },
  {
+  "id": "6f24690c9d",
+  "brand": "Ridge",
+  "brand_domain": "ridge.com",
+  "category": "Mode & vêtements",
+  "link": "https://Ridge.com/UNSUB",
+  "discount": "Jusqu'à -49%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-11-14",
+  "last_seen": "2026-11-14",
+  "sources": [
+   {
+    "video_id": "q4hOZvwb9VA",
+    "title": "Brandon Lost… | Unsubscribe Podcast Ep 290",
+    "channel": "Unsubscribe Podcast",
+    "channel_id": "UCEk2RXhmy1ocxgGK-zNU-sQ",
+    "lang": "en",
+    "published": "2026-11-14"
+   }
+  ]
+ },
+ {
+  "id": "649271b796",
+  "brand": "Raycon",
+  "brand_domain": "buyraycon.com",
+  "category": "Tech & gaming",
+  "link": "https://buyraycon.com/bigmoneyBC",
+  "discount": "Jusqu'à -50%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-11-14",
+  "last_seen": "2026-11-14",
+  "sources": [
+   {
+    "video_id": "sj-lPdLhcwQ",
+    "title": "Internet Comment Etiquette: \"I'm Horny\"",
+    "channel": "Internet Comment Etiquette with Erik",
+    "channel_id": "UCyWDmyZRjrGHeKF-ofFsT5Q",
+    "lang": "en",
+    "published": "2026-11-14"
+   }
+  ]
+ },
+ {
   "id": "bc68f4e118",
   "brand": "Quince",
   "brand_domain": "quince.com",
@@ -5836,6 +7262,29 @@
     "title": "Encounters with Strange Creatures on Military Bases",
     "channel": "Wartime Stories",
     "channel_id": "UCrJdCKIddUxHExmbMN6gZ9A",
+    "lang": "en",
+    "published": "2026-11-13"
+   }
+  ]
+ },
+ {
+  "id": "7a22d1b05b",
+  "brand": "Raycon",
+  "brand_domain": "buyraycon.com",
+  "category": "Tech & gaming",
+  "link": "https://buyraycon.com/cjyaclip",
+  "discount": "Jusqu'à -50%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-11-13",
+  "last_seen": "2026-11-13",
+  "sources": [
+   {
+    "video_id": "4SGlwZULJWM",
+    "title": "This gameshow lets them use ANY GAME in their libraries",
+    "channel": "cjya",
+    "channel_id": "UCs9m9aozFz9NztwPhM_gpTA",
     "lang": "en",
     "published": "2026-11-13"
    }
@@ -6873,6 +8322,52 @@
     "channel_id": "UCikpumVCosztN-ZUthleRug",
     "lang": "en",
     "published": "2026-08-31"
+   }
+  ]
+ },
+ {
+  "id": "6d4c54276c",
+  "brand": "Gaahleri",
+  "brand_domain": "gaahleri.com",
+  "category": "Livres & loisirs",
+  "link": "https://www.gaahleri.com/discount/SLIMEHOUSE?ref=xxkrjouu",
+  "discount": "-10%",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-08-26",
+  "last_seen": "2026-08-26",
+  "sources": [
+   {
+    "video_id": "tVDXcpUYGh8",
+    "title": "Making and selling designer toys from my DIY toy factory!",
+    "channel": "SLIME HOUSE",
+    "channel_id": "UCqK1a9jaCKuy04Se_n9GVMg",
+    "lang": "en",
+    "published": "2026-08-26"
+   }
+  ]
+ },
+ {
+  "id": "65dc51deca",
+  "brand": "NordVPN",
+  "brand_domain": "nordvpn.com",
+  "category": "VPN & sécurité",
+  "link": "https://nordvpn.com/gunscreen",
+  "discount": "Lien partenaire",
+  "detail": null,
+  "expires": null,
+  "lang": "en",
+  "first_seen": "2026-08-26",
+  "last_seen": "2026-08-26",
+  "sources": [
+   {
+    "video_id": "onoek9CX7J8",
+    "title": "Playing the scariest Japanese horror games...",
+    "channel": "Gunscreen",
+    "channel_id": "UCqHy70-cx4qH3VELR2ruYJw",
+    "lang": "en",
+    "published": "2026-08-26"
    }
   ]
  },
