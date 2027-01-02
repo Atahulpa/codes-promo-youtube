@@ -254,8 +254,8 @@
   "offers": 1
  },
  "UC-RomGOuEwPtXtJHWBLOOEw": {
-  "codes": 2,
-  "last_code": "2026-12-29",
+  "codes": 5,
+  "last_code": "2027-01-02",
   "name": "Coupon Vault",
   "lang": "en",
   "subs": 4,
@@ -275,7 +275,7 @@
  },
  "UC-W2TmgeL6tEzvtvUU7cptg": {
   "codes": 5,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "CHGO Sports ",
   "lang": "en",
   "subs": 121000,
@@ -345,7 +345,7 @@
  },
  "UC-aRGbW6KMrAWfQ6o6UobXw": {
   "codes": 1,
-  "last_code": "2026-12-29",
+  "last_code": "2027-01-02",
   "name": "Leissik",
   "lang": "en",
   "subs": 88700,
@@ -383,6 +383,15 @@
   "avatar": "https://yt3.googleusercontent.com/gvUh5phnqFDMt2QauS6sU2BoMQ_DGjJglmUqi9_crrR2mkTMDHPZ7x2na-xkqCOW1z9nETX5m6g",
   "checked": "2027-01-01",
   "offers": 1
+ },
+ "UC-hLoSfgZuPYKFOCO5cxgzA": {
+  "name": "Vinícius Pires - Vida de Programador",
+  "lang": "pt",
+  "offers": 1,
+  "subs": 2230,
+  "country": "Brazil",
+  "avatar": "https://yt3.googleusercontent.com/2DHazm2qpK7dliFxXCIRRmwKdsqUPhke76QlwWAJQFv-MGIb6-PRgKwtL6A2SqySgtB7xxoBVKE",
+  "checked": "2027-01-02"
  },
  "UC-hwhyYuL3es6I_FjVq9d5g": {
   "codes": 1,
@@ -426,7 +435,7 @@
  },
  "UC-lyWvUQ5r1FgUGHQ1ZpJ4A": {
   "codes": 1,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "Bruno Santos",
   "lang": "pt",
   "subs": 170000,
@@ -507,7 +516,7 @@
  },
  "UC0Cbaofl1u2ZSCUjZ9yy-wg": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Gerard Romero",
   "lang": "es",
   "subs": 278000,
@@ -646,9 +655,20 @@
   "avatar": "https://yt3.googleusercontent.com/JvfNsAPu2SqxcDj7In811gz4hQuE_0e13A2qQ-WiXMCGa0kWTpW560s5Z9dam5GpjbsIGp1b",
   "checked": "2027-01-01"
  },
+ "UC0WwqJtmjPKF5ayuC5hUBxw": {
+  "codes": 6,
+  "last_code": "2027-01-02",
+  "name": "Living the life you love",
+  "lang": "en",
+  "offers": 2,
+  "subs": 94000,
+  "country": "United Kingdom",
+  "avatar": "https://yt3.googleusercontent.com/yHA29PRZ1njJI6X-g6Pou6ganQ4Hlvcf-RSka8b5fGdfPHhPAuM-O484nLVvV5n0sMnsNOLCG_c",
+  "checked": "2027-01-02"
+ },
  "UC0Xuyhv0xzZVYqkd_2oEh9A": {
   "codes": 8,
-  "last_code": "2026-12-25",
+  "last_code": "2027-01-01",
   "name": "Nikki Delventhal",
   "lang": "en",
   "subs": 1040000,
@@ -668,7 +688,7 @@
  },
  "UC0ZNFRBhEvofEL4uyyWGWKA": {
   "codes": 30,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Fteck Informática",
   "lang": "pt",
   "subs": 12800,
@@ -776,7 +796,7 @@
  },
  "UC0r3a85C10WuDBLPmWp92lQ": {
   "codes": 9,
-  "last_code": "2026-12-25",
+  "last_code": "2027-01-01",
   "name": "Two Dead Center",
   "lang": "en",
   "subs": 269000,
@@ -907,7 +927,7 @@
  },
  "UC18d-ZUlOCx1jzVfQ4YvM-w": {
   "name": "Elisa Brt",
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "codes": 5,
   "lang": "fr",
   "subs": 42900,
@@ -917,7 +937,7 @@
  },
  "UC19O5ANzU-Zsi-rT8tAuO1A": {
   "codes": 3,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "DoomPrep | UK Prepper",
   "lang": "en",
   "subs": 14500,
@@ -985,9 +1005,19 @@
   "avatar": "https://yt3.googleusercontent.com/OTG50yN11qPigr9LZN0rgsxjpwrru11YUpxUFQM5yggERVI3EUYeLW3onweR35mkiyMYNJd8Mg",
   "checked": "2027-01-01"
  },
+ "UC1ISju79BvNmlHvs05d_D2w": {
+  "codes": 1,
+  "last_code": "2026-12-31",
+  "name": "Gregory Clarke DMin | Master Coach ",
+  "lang": "en",
+  "subs": 5430,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/0MNd5iB9-36fgmrTMWMXOp53gg6ek85EQGd10Uyoe360Csr_EX7HTe54MoJI1MKiNJxJ_MEj_m4",
+  "checked": "2027-01-02"
+ },
  "UC1K4ujt_epYbQANOppRj3Nw": {
   "codes": 4,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "FalaXii",
   "lang": "de",
   "subs": 54500,
@@ -1016,8 +1046,8 @@
   "checked": "2027-01-01"
  },
  "UC1QqCqhygcdeQA4jJsEmZeA": {
-  "codes": 9,
-  "last_code": "2026-12-30",
+  "codes": 10,
+  "last_code": "2027-01-01",
   "name": "Arleta Watral",
   "lang": "pl",
   "subs": 13700,
@@ -1047,7 +1077,7 @@
  },
  "UC1SPXR_C8x7TyspZNC1tvxQ": {
   "codes": 2,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Lynne Rankin",
   "lang": "en",
   "subs": 12100,
@@ -1158,7 +1188,7 @@
  },
  "UC1iaQ8aFrDS6n_lytS4fBBA": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Paul Cheon",
   "lang": "en",
   "subs": 53600,
@@ -1239,7 +1269,7 @@
  },
  "UC1oFVIcRGbevcVe-0IjvG8A": {
   "codes": 4,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Emma Voysey Health",
   "lang": "en",
   "subs": 100000,
@@ -1311,17 +1341,17 @@
   "subs": 15200,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/_oDI6YqKCfZETW_Y5TWTlXuYzf_Gw5EqZPD3RbuPociFGlfEYEqnBWqq4SwDqmdCYHE6OqKjqQ",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC1zwmWYq7BhSDmF4LHCN1ig": {
   "name": "Le Monde de Mélou Coutures et Créations",
-  "last_code": "2026-12-23",
+  "last_code": "2027-01-02",
   "codes": 3,
   "lang": "fr",
-  "subs": 423000,
+  "subs": 424000,
   "country": "France",
   "avatar": "https://yt3.googleusercontent.com/TToKrJGUWbR2TYX2cEPA85BCu_AT-_7nr6NfsYAOvRfqHXXnQsb6kfvOsDWCwxqR8tvLemaYbiw",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC2-lGic-8x3vip6DkYD5vtw": {
   "codes": 3,
@@ -1331,18 +1361,18 @@
   "subs": 67900,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/Y_WZ6BOrW6NLM6RM3VYCVoSnPgTxPsJwUbH7zXzeyz__M6F8ZND4iJcQa1lwkFbgauP6z1G0Vw",
-  "checked": "2026-12-29",
+  "checked": "2027-01-02",
   "offers": 1
  },
  "UC20D8rjUvUkcj8rZSNy4Hbg": {
   "name": "MakaRSR",
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "codes": 6,
   "lang": "fr",
-  "subs": 6280,
+  "subs": 6350,
   "country": "France",
   "avatar": "https://yt3.googleusercontent.com/6aeYeqdXv4vSBgZZkaG1jZPyg7My3_FG5Be2F7ugrHRc9P6RZugB3VUqpBV9g19Bbg3Dd7jMvw",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC22tFD4XzWM2HZELac7YGNQ": {
   "codes": 3,
@@ -1352,7 +1382,7 @@
   "subs": 223000,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/-4kQrJzzud0itjza8GAePcPzIRtg6Wll7h-V_iN9Wo0dxbDxEMKN9xuidl-2GeF4f_nwMtZsGLg",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC285C_vQqwusMGagpN1QYbw": {
   "codes": 3,
@@ -1366,13 +1396,13 @@
  },
  "UC28k_E3gmXbgo6sS5-mg-aQ": {
   "codes": 1,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": " Global Coupon Offers",
   "lang": "en",
   "subs": 3,
   "country": null,
   "avatar": "https://yt3.googleusercontent.com/sBvbdBI50OBcwjfU8LP94g6trSZNOBqABKb1yqJz_GQtImHZs7YmWcvGrX80XTEqC2Nd1yCF2w",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC29ju8bIPH5as8OGnQzwJyA": {
   "codes": 3,
@@ -1392,17 +1422,17 @@
   "subs": 375000,
   "country": "India",
   "avatar": "https://yt3.googleusercontent.com/Fsyyb86vMPifZ9664z4Rm91q_noI2dXKCLMHMet8vMtcoWqxbxTgrWBQZdjgQwVY4k0qzbDe",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC2B2zhu2C0iGiRIZ6qzXg5Q": {
   "codes": 4,
   "last_code": "2026-11-30",
   "name": "Susannah Friesen",
   "lang": "en",
-  "subs": 193000,
+  "subs": 194000,
   "country": "Canada",
   "avatar": "https://yt3.googleusercontent.com/5qUc8jZizAWgY1RoOTdtn2mjwb9MvY6amML-gmv-amThDh9vLDkhzGLJuo60_g0ncUXRJ8dUbw",
-  "checked": "2026-12-29",
+  "checked": "2027-01-02",
   "offers": 2
  },
  "UC2FljhY3O_8k4rD4RrhBWGg": {
@@ -1410,10 +1440,10 @@
   "last_code": "2026-12-29",
   "name": "Golden Daze",
   "lang": "en",
-  "subs": 5470,
+  "subs": 5480,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/HztvMm9w8b1QxYej2UB1zffGxOA2pVOB9YlQqv1oC7PHeoyhPWurOkLdzoJQH8-0AEio7xorXA",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC2HcaGYdio1RRuu3lh9_mHA": {
   "codes": 8,
@@ -1423,7 +1453,7 @@
   "subs": 285000,
   "country": "Brazil",
   "avatar": "https://yt3.googleusercontent.com/PMkVcIUW0jnnGPKFdyZarXoz7oa9xBsO3zMUJYODuoD4eIKYR5m0jaLLZ-bT9uCJswbkE3QorA",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC2KVnGvOAWutbCnf1kqWuCQ": {
   "codes": 1,
@@ -1440,20 +1470,20 @@
   "last_code": "2026-12-16",
   "name": "Lunasterknit",
   "lang": "nl",
-  "subs": 2300,
+  "subs": 2290,
   "country": "Netherlands",
   "avatar": "https://yt3.googleusercontent.com/J_jbWhHkUmGGvTIWjcfKytjUeCHrEOpoUOY8qC1eXjrtWC7xMDpp6hsXv7SvFHHcp_E2Zcp4cg",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC2LlGemF2c00KFLDhnqwCNg": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "LaudelinoRJ",
   "lang": "pt",
   "subs": 168000,
   "country": "Brazil",
   "avatar": "https://yt3.googleusercontent.com/X9sOFxNXrVBHhQUqrIH6U8M6bYErpssUj2izPWx6A_lC3yXF5w84hfz4UUP2aJQG755WSRTl",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC2PcZfmy7CYrKmFH2-yx_wQ": {
   "codes": 1,
@@ -1463,7 +1493,7 @@
   "subs": 225000,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/eyDWvqC-pQY1zxaBx-UPK1rAmF5DEibRj_SQ_ulNyUBczTUByjuezHzRCfsek82CBHUVQ1K8Ug",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC2Qe44yRHIuL94ZCf891pgg": {
   "codes": 2,
@@ -1473,7 +1503,7 @@
   "subs": 315000,
   "country": "Brazil",
   "avatar": "https://yt3.googleusercontent.com/2XHGI5yz2yv0ndASYKnuRaWG4TccXzkYsUEI-psEHRiPisDtRKXwKlJzA-dj_xZf-B-N1eA5wQ",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC2QfE65w8G547_vt5iZpblg": {
   "codes": 1,
@@ -1490,10 +1520,10 @@
   "last_code": "2026-12-29",
   "name": "Hexied",
   "lang": "en",
-  "subs": 16000,
+  "subs": 16100,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/-V5mOrL8Kuiq93pNjlrjfIMzcKcREcDb2tTmJ0hK39b7sLADBP8XT9_ojwQ_1D0j0MA9g5eg",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC2R8m4VdylpissDeVEaeXYw": {
   "name": "Julien Massey",
@@ -1503,22 +1533,22 @@
   "subs": 40400,
   "country": "France",
   "avatar": "https://yt3.googleusercontent.com/z0MGcylH-4yKhNTza0ewwnwKpviF2MIXdcD9wulZyz_Mpf0UdS4z4zQt3K96z5eP7kt_Pf_0Qw",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC2ROgo09TdQ-_BiEsek_wsA": {
   "name": "Audrey INHO",
-  "last_code": "2026-12-29",
+  "last_code": "2027-01-01",
   "codes": 10,
   "lang": "fr",
   "subs": 11300,
   "country": "France",
   "avatar": "https://yt3.googleusercontent.com/ko6KMnlY0fbsux-NZ912_xe8rGIpDLSSxVxiXhW3zKi7wCRk_tsqqkATMUf5VYx99YH_GdqdDA",
-  "checked": "2026-12-29",
+  "checked": "2027-01-02",
   "offers": 1
  },
  "UC2Rz19NIgvxW8Z38oI4GqmA": {
-  "codes": 2,
-  "last_code": "2026-12-28",
+  "codes": 3,
+  "last_code": "2027-01-01",
   "name": "Discount Code Hub",
   "lang": "de",
   "subs": 1,
@@ -1531,10 +1561,10 @@
   "last_code": "2026-12-26",
   "name": "camillygava",
   "lang": "pt",
-  "subs": 396,
+  "subs": 413,
   "country": null,
   "avatar": "https://yt3.googleusercontent.com/1niHs2m2jE2MfE5M53UVedZ9xQIkNOCtgio4y1DVH9qeT_44kYu57NLkjJ_gOKGMXyzOarFc_w",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC2VrA-oteANZQ07TquwBvAQ": {
   "codes": 1,
@@ -1560,7 +1590,7 @@
   "subs": 6420,
   "country": "Italy",
   "avatar": "https://yt3.googleusercontent.com/17BuVKyAjej1vBoYdiGurGuK8SqUkaxvBBmFCMoR4-u81p-MluQGqXE5N6UP0N4ghEj_vMBLSQ",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC2cL1yShFjfEbDKUfpqMcug": {
   "codes": 1,
@@ -1570,7 +1600,17 @@
   "subs": 30800,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/lwn3jGNsRD1GjDP5frHwn2Tx_X9s4V3KJlQpdaUcctlXVab3tOoSk6YsNPvghiH1AJRja_fd",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
+ },
+ "UC2cgULFpBAjI4BZc5ooevoA": {
+  "codes": 9,
+  "last_code": "2026-12-26",
+  "name": "Nutrivi",
+  "lang": "fr",
+  "subs": 33400,
+  "country": "France",
+  "avatar": "https://yt3.googleusercontent.com/KCAaNQZx8FlIlyPM39Y6GAynbth0lQ7upFzGFCGT0qIiEpYV0Dv3lPyaAzUCxb1eX4eYjQ6vOJM",
+  "checked": "2027-01-02"
  },
  "UC2earAjUy_z4RFLTI_ybnqA": {
   "codes": 1,
@@ -1580,7 +1620,7 @@
   "subs": 12900,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/Z59amAHNvMsPPYoNh_kCHNJ-1Kkrslau7xSHexfsMPLj0YCRKt7ZUPMwXL4t8VZhruQxWpybgw",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC2gZOctzhgaRNwSWKfQAANA": {
   "codes": 14,
@@ -1590,7 +1630,7 @@
   "subs": 25300,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/wFib-qVTSZRS9oQY0VzxJuUyC7dUGw4memayxofPOw4kTF5hSl-0jDl8i2yqxm4dQJ1nVnnDSw",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC2gvBK0M42dkoTloN001-_Q": {
   "codes": 2,
@@ -1610,17 +1650,17 @@
   "subs": 131000,
   "country": "France",
   "avatar": "https://yt3.googleusercontent.com/UWzHjjb8McXbolacHuOmfQkn7TCjN9nzrSNae-QiJ7VTJMyQSO7ubMj-EhVga7XnvCNIJRiDqw",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC2l-ioxjvYBB-jzfR45aSIg": {
   "codes": 2,
   "last_code": "2026-12-19",
   "name": "Wirklich Dracon",
   "lang": "de",
-  "subs": 14100,
+  "subs": 14200,
   "country": "Germany",
   "avatar": "https://yt3.googleusercontent.com/y-bRuK37-wdo9tc7yrJ9DouJeHfG7OqODLIn0QSsb4VxQgegZoDVkUEcLBF80C49zbBoMtO9JuY",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC2o7YGiwc9ImZtL7mtoqm8w": {
   "codes": 2,
@@ -1637,10 +1677,10 @@
   "last_code": "2026-12-31",
   "name": "Nate Herk | AI Automation",
   "lang": "en",
-  "subs": 1200000,
+  "subs": 1210000,
   "country": null,
   "avatar": "https://yt3.googleusercontent.com/rjiskq1h4EjTgsqvP_BOsnpwCdHUHKvSo00RmUraoWqDuHQN6RAUMdo1ircHs0ZcKQrrWNvukEs",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC2zJXw-kUnbL6RrZpnZd6bA": {
   "codes": 2,
@@ -1660,7 +1700,7 @@
   "subs": 16000,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/4bnEui2hbV2sPeJkNbDQ6azsZvQrIfB1IA4H1WjtWZqQrV-RIid5VKSh21cUoLLECOBPQBlxjQ",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3-u62U9PcK49Uw2GBKAj6A": {
   "codes": 2,
@@ -1670,7 +1710,7 @@
   "subs": 135000,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/JSFmaZXd9pwpZsXcR64rPJogOVD2KK_7Bk8vrd7brZF3fED25_XOXw7teo1pfR5y9w7D5STM",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC30rIxnwK3dM0rVJ6R_mVng": {
   "codes": 1,
@@ -1680,27 +1720,27 @@
   "subs": 12200,
   "country": "Belgium",
   "avatar": "https://yt3.googleusercontent.com/5kHl3uDtBYHJmduSyiP2UWUDonBovpOoZPSHxBoiQ98GxNKRDOxRUKmGWIK1PCfFegWiujX5",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC32gdc7fVlRRLKtHoQl5Mew": {
   "codes": 7,
   "last_code": "2026-12-26",
   "name": "Planning with Crystal",
   "lang": "en",
-  "subs": 17100,
+  "subs": 17200,
   "country": "United Kingdom",
   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_ki6lOE6uF2nuRV_0PuwQF2gTRocKmQCVhhRykQd7B13ww",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC370JytPo4oDXJcz1BJAwvg": {
   "codes": 2,
   "last_code": "2026-12-24",
   "name": "Danielle Vlogt",
   "lang": "nl",
-  "subs": 4330,
+  "subs": 4340,
   "country": "Netherlands",
   "avatar": "https://yt3.googleusercontent.com/2QhwSR0AZUdC0fyG8d_UZzqNCB8uiObEIoFU9Up6bRv5U7bBB4BMWSLhb2ipiGIbXx3QK7_t",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3BOxNb9PLUwdzBJ_sLcupg": {
   "codes": 1,
@@ -1710,7 +1750,7 @@
   "subs": 15300,
   "country": "Bangladesh",
   "avatar": "https://yt3.googleusercontent.com/JXFjgOMAV_WNup3HvwCVIMtYMuNJ0lH-r1XT0xRLOWhU_-81rMXrSv1zALta03F9FCyIY-hkG1w",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3CiJOzVdSr60jwkL9NC1nQ": {
   "codes": 2,
@@ -1730,7 +1770,7 @@
   "subs": 1,
   "country": null,
   "avatar": "https://yt3.googleusercontent.com/25sS7lA9UGK6KByeAmZA36_8boTzhILBgzgGmmEVjnfISRP2c80CuOKfBdHo716a_9ojMa06",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3Cv_-li9yagpZ7OkeCbCcw": {
   "codes": 3,
@@ -1740,7 +1780,7 @@
   "subs": 378000,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/VPxmkBxiB9y6uuoKpIzYyI2ld1yW4dy0FNdBo0kvrQsL4oKHClkmotXMqGfJB4vLpwnBNoTyAA",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3Du9GxcppcyKFi4I3-zKjg": {
   "codes": 14,
@@ -1750,7 +1790,7 @@
   "subs": 1220,
   "country": "United Kingdom",
   "avatar": "https://yt3.googleusercontent.com/hcPaFX_rdetZvJ9XXCjjqEdQ8Z55hrco1xzbAQMJkgNRZ6UPSjtQvfs3F9TPm70vzMGDHkjdt74",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3FfDDWVc36OJp8jefDQz4A": {
   "codes": 1,
@@ -1767,10 +1807,10 @@
   "last_code": "2026-12-26",
   "name": "Roman Atwood",
   "lang": "en",
-  "subs": 860000,
+  "subs": 861000,
   "country": null,
   "avatar": "https://yt3.googleusercontent.com/rqOLq0mEjamB9hXERU5KH15rkJlH5cJO0vGs3wLcNHXKp0MGbPFiBn2zzm7HhkJUexN5bjlx",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3H7ccR8ZIPM_KW_6AA8wMQ": {
   "codes": 1,
@@ -1787,10 +1827,10 @@
   "last_code": "2026-12-21",
   "name": "ThePersonTube",
   "lang": "es",
-  "subs": 231000,
+  "subs": 232000,
   "country": "Spain",
   "avatar": "https://yt3.googleusercontent.com/tHlKrUjx3CrwDCa6KtyuacbtcN480ifohNaVZFkUVnwS00Y1vqxW-OvutBvw6l7p53mrgv_ZSmE",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3KJ7C-we6Nzb6SUaJkFIug": {
   "codes": 1,
@@ -1800,7 +1840,7 @@
   "subs": 3490,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kxhcP6qNXdOTqUw-wF_7oHdRXGfs5U4ZmUWV48WZ28TVfh",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3Mr_B43ZHl-jHRYcgxuRFA": {
   "codes": 1,
@@ -1810,7 +1850,7 @@
   "subs": 14300,
   "country": null,
   "avatar": "https://yt3.googleusercontent.com/dXt62OyLpN5xfnBTuwGaengyQiGuRHQISPDILqWhm5-r_rqHkf0M0UeFF3H_-45oGAxpF-9XiA",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3PyxGKt94kLzVqkkjEgRFw": {
   "codes": 3,
@@ -1820,7 +1860,7 @@
   "subs": 283000,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/Vk-txaly5ZM76kAMBetoHElXlU9Yfu8onGrI4xucVOXOGEUnDCM0Z638Dt6eioSBrJpkTl0iyw",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3QSLS31P8c2fKqhNNpOPhw": {
   "name": "Vertigo30 - VTG30",
@@ -1830,7 +1870,7 @@
   "subs": 32900,
   "country": "France",
   "avatar": "https://yt3.googleusercontent.com/KMnBl1Wc6OKVgyib3dhwo7C2V_QdrxEk8WnURfx7Wxew6mVtJ_Fpaj0lohuBW6Sdpf2VTHe3Qq8",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3SLk50bvlivTtnFZqk-bHQ": {
   "codes": 2,
@@ -1844,7 +1884,7 @@
  },
  "UC3SrZlqz-7ok_8MZVtMtMJw": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "Sammys collectable toys hall",
   "lang": "en",
   "subs": 25300,
@@ -1857,10 +1897,10 @@
   "last_code": "2026-12-28",
   "name": "Carissa Burnside",
   "lang": "en",
-  "subs": 31900,
+  "subs": 32000,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/e3Sq5cDxqnqJv5LDXCUVESb190nKlpZwis49enzHOmP9_hJEZbZzaGKo1MfdeDb3K3qzqsBI_sk",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3U6RoEv45JDHBSMG7cLQbw": {
   "codes": 2,
@@ -1870,7 +1910,7 @@
   "subs": 20900,
   "country": "Brazil",
   "avatar": "https://yt3.googleusercontent.com/tsZnvmS_vCIE9Sy3Cl2iFx9O_9oNg4bc5koQzg2rnqylhOg3CIbuoaWZxZK1vQvd7jLd4D4TEw",
-  "checked": "2026-12-29",
+  "checked": "2027-01-02",
   "offers": 1
  },
  "UC3VMPrcrITusNMA6FJjlxqA": {
@@ -1878,10 +1918,10 @@
   "last_code": "2026-12-02",
   "name": "Clarke Life",
   "lang": "en",
-  "subs": 3320,
+  "subs": 3310,
   "country": "United Kingdom",
   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nma0WsWf99zYSOMcSFJF7Y2QP8ujVezeE02MEKCKKEly1J",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3Y28kCGrJxTKza1Z3mBOkA": {
   "name": "RYU Gaming",
@@ -1891,7 +1931,7 @@
   "subs": 24400,
   "country": "Belgium",
   "avatar": "https://yt3.googleusercontent.com/52erVdJpMPJCSX0kZHKXjOfV9WIvgI2qmhclXhJzuuVJuT9--fMcgOkSQXcANN-xeLmNnlzDHA",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3YeNKJxBJT4TJM_-VVwPfg": {
   "codes": 12,
@@ -1908,30 +1948,30 @@
   "last_code": "2026-12-28",
   "name": "By The Water",
   "lang": "en",
-  "subs": 261000,
+  "subs": 262000,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/yRckgBVYYXCvUnQvVdfrQ9oesJwpOMo4JbeQRl498o2AZE8Vd9PEP8eAt4n8orQu2CS6uRXGdA",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3Zu0_nBX245ZvVc93Fg2Yg": {
   "codes": 3,
   "last_code": "2027-01-01",
   "name": "Deep South Homestead at Pecan Grove",
   "lang": "en",
-  "subs": 43900,
+  "subs": 44000,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/mjbijIyB6HOShIm1M-Tit4nXZOLXTed_lH-JsVO-KlEnmKJELws4OwhDB9vpgPnZqzHDbSrdAg",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3_1NCqJD5Ba9QYWhihksbw": {
-  "codes": 2,
-  "last_code": "2026-12-29",
+  "codes": 3,
+  "last_code": "2027-01-01",
   "name": "Tutorial Stack",
   "lang": "en",
-  "subs": 22100,
+  "subs": 22300,
   "country": "Czechia",
   "avatar": "https://yt3.googleusercontent.com/vwh0PL-T2pm8JhwaG8ZICPwHMKDB0zdUH-2aYnOKKfBWJ_yY7j0BDls99DStb4Opboq-sKPDWw",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3aibrF48j5vw-QjHAAdEHg": {
   "codes": 1,
@@ -1945,13 +1985,13 @@
  },
  "UC3cmEfpy4XED7YYEe69nIMA": {
   "codes": 1,
-  "last_code": "2026-12-29",
+  "last_code": "2027-01-02",
   "name": "Oliver Janich",
   "lang": "de",
-  "subs": 156000,
+  "subs": 155000,
   "country": null,
   "avatar": "https://yt3.googleusercontent.com/yAhuPQJdng_q6bIfAGO0A4oCC79Yr6Lz-1yuBjZ2G-dOmQ1trQHNtvlVrZrf-a24ns8NhJR4RA",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3dohZSBRJwoLDY-Muu6BSg": {
   "name": "Jimseuh 🦍🏴 Large Ou Rien ‼️",
@@ -1961,7 +2001,7 @@
   "subs": 51700,
   "country": null,
   "avatar": "https://yt3.googleusercontent.com/8-h-JhGtNwrPgUiOg7EmjjjohBQCWNx4As9ypLHGOVNiPIUp3Q1KorJpU5h5BHsvhp7Ms6Hq0Q",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3foM0e36orvRcIRM0w8i-g": {
   "codes": 8,
@@ -1971,17 +2011,17 @@
   "subs": 38900,
   "country": "Italy",
   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nkF2deIyIHh1vVHetwj7bS1x_ZxDwL6ABLYaBolTB7WWk",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3jyuf2CniYnpjmwZ4nLuSg": {
   "name": "JFR900 / Khain H",
-  "last_code": "2026-11-19",
-  "codes": 4,
+  "last_code": "2027-01-02",
+  "codes": 5,
   "lang": "fr",
-  "subs": 40100,
+  "subs": 40200,
   "country": "France",
   "avatar": "https://yt3.googleusercontent.com/_HsphlkRGBI29t08w4zRwNRa52XWWfE7D51CDZkS6J9o80_vHrFF0QCTTm2A0CtT2E6Wlkt8-g",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3kqQNV0xmeJs7Xx2SZcLeg": {
   "codes": 2,
@@ -1995,13 +2035,13 @@
  },
  "UC3m8srE2uGs9Fz4VS0iqnEg": {
   "codes": 4,
-  "last_code": "2026-12-29",
+  "last_code": "2027-01-01",
   "name": "Blog Haja Visto",
   "lang": "pt",
   "subs": 8310,
   "country": "Brazil",
   "avatar": "https://yt3.googleusercontent.com/FNC06qoy43U9mOwt_Olkd_P4zySE8Q1bCHH6ZJ9HxhmxqZWpABWNF1cPxKtqGOxci6miwxSHd-Q",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3m_vIinUVE71MVQSrQZ4QQ": {
   "codes": 1,
@@ -2011,7 +2051,7 @@
   "subs": 2,
   "country": null,
   "avatar": "https://yt3.googleusercontent.com/4kshuibselSHbM2jFkdoCmIUi959Ah9-91qNfavjHOcXCFT3CJpPzqM7SLqo6D-hPwr2jDdDqw",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3nzh_N0AIsqpdOXy_5JbzA": {
   "codes": 2,
@@ -2028,20 +2068,20 @@
   "last_code": "2026-12-11",
   "name": "Lello Bello Official",
   "lang": "it",
-  "subs": 22700,
+  "subs": 22800,
   "country": "Italy",
   "avatar": "https://yt3.googleusercontent.com/Lkvlc9QUgjoPa97QqHy9zMMTGwavyVjNjX6rN-c4MkX4G_SWSXO5o3WJ0mnQRLek6FTnSSgYnXI",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3tzYFi7dI2J6G9cAYUxVFQ": {
   "codes": 1,
   "last_code": "2026-12-24",
   "name": "PSSL Company",
   "lang": "pl",
-  "subs": 40,
+  "subs": 41,
   "country": "India",
   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_n5vuNol1s33obemFn6mRZmQbXXJFGPADAhZn56jTlmEg",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3u1dWkDdoEYOjGGKpahCQQ": {
   "codes": 1,
@@ -2051,7 +2091,7 @@
   "subs": 17200,
   "country": "Türkiye",
   "avatar": "https://yt3.googleusercontent.com/WnYgWtqbifQmiGMnSX98ruCNF-x7VfOyEOTAr622FR1Yi1AvCi-GI3SPERrxuQ_qwhRmBuLG",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3x_QwTf9hazVJH0lNNcGXA": {
   "codes": 3,
@@ -2061,31 +2101,31 @@
   "subs": 33700,
   "country": "United Kingdom",
   "avatar": "https://yt3.googleusercontent.com/z49qP9Hfzq21nYnYGrWD32oy9wtWwUOnMLR6B-7mubft8U0vGTb6WKfpZjJUpe3xyAtNqhgZ4g",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3xhW4Z7KhqPWQpCQlYm0jw": {
   "codes": 1,
   "last_code": "2026-12-31",
   "name": "Planta's With Noraiza",
   "lang": "nl",
-  "subs": 791,
+  "subs": 809,
   "country": "Netherlands",
   "avatar": "https://yt3.googleusercontent.com/lr96_w8UrHOGePW-Bn-mgtMuOZ7hmzzmxtPMLGC1evw6d6Mhx5o5niNbliE9jRL4AMP1Z8Lb",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC3zAPwVDMfBo-SQdmymRXjg": {
   "codes": 3,
   "last_code": "2026-12-28",
   "name": "Block Party",
   "lang": "en",
-  "subs": 47500,
+  "subs": 47800,
   "country": "United Kingdom",
   "avatar": "https://yt3.googleusercontent.com/m5F45iT6zMaRka7DOL6tPK400tyG5Ua9qOIE7CxFC-xJbHcg6R_MDNJgBMVpM4wbF8T2uHLOpA",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4-N3ltaSaOEU5dOdtxRn9A": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "EOM Reacts",
   "lang": "en",
   "subs": 113000,
@@ -2101,17 +2141,17 @@
   "subs": 13300,
   "country": "United Kingdom",
   "avatar": "https://yt3.googleusercontent.com/6JMsc4OONOS5gYh2cjKaSscRVhSAkHu6tLYBY21SNUTcsqW7Y5eWmZ3k4y74uSWtEq8JVmwayA",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC41KfEK05U6C-Z1JVg6j3vA": {
   "codes": 2,
-  "last_code": "2026-12-28",
+  "last_code": "2027-01-01",
   "name": "Gear Lab",
   "lang": "en",
   "subs": 2050,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/G8WZKcJbkAtOJzm3-2SoVKq3XKFzU2wUWifcfQAR757pyu2Icm0aU5hEO4xUfOHtWz7mrfWfmw",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC43EaMgXl5G3RQQshCkws2w": {
   "codes": 1,
@@ -2131,17 +2171,17 @@
   "subs": 246,
   "country": "Netherlands",
   "avatar": "https://yt3.googleusercontent.com/wlpdD-5yFkCkvML19S7j1hBKH2rfJOHCBGpEXoAghJHbvrqIKe2OeBwwbxnSs6Ozho73UqVGeg",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC46edTNZryY2Wc62jVe1AoA": {
   "codes": 4,
   "last_code": "2026-12-30",
   "name": "Marissa McNamara",
   "lang": "xx",
-  "subs": 233000,
+  "subs": 234000,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/Uwecbi3lohrteuqwEV1t7FnZuePvPCDghKKNflL44pspp0hDbDj9tus4mOoJljY3SIl65OYZ",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC46u-LJGbPn8d4W6OozYhYQ": {
   "codes": 4,
@@ -2171,7 +2211,7 @@
   "subs": 46900,
   "country": "France",
   "avatar": "https://yt3.googleusercontent.com/2ff6IDfqRn1_F3qgK9kBcnyUj6QEpdzZlxy0ENoxAqIMS_eB-pn6lSgPbfMt5DZMNgICDTEy5-8",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4DRUh4X4lNz22WBbmkdiQQ": {
   "codes": 1,
@@ -2195,13 +2235,13 @@
  },
  "UC4HiMKM8WLcNbt9ae_XNRNQ": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "The Dr. John Delony Show",
   "lang": "en",
   "subs": 1640000,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/vvEI9uscP9mwGQMza_nktfngL_ECeIYv9oPItO720YwSWxInTztwurXNjS_gzO_JncQPJs6Ghw",
-  "checked": "2026-12-29",
+  "checked": "2027-01-02",
   "offers": 2
  },
  "UC4I8WYQtX-h7J5u0xz5tLLA": {
@@ -2212,7 +2252,7 @@
   "subs": 907000,
   "country": "Netherlands",
   "avatar": "https://yt3.googleusercontent.com/1pLN7hVLYadvOD4M-r4sKEt-r3fLiT9d2PehzrgiEMPQbRctULB3XrHm0c__BeFlSzMKrjxDk6k",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4JDgO-WWbD5VjQb7BbX5SA": {
   "codes": 2,
@@ -2222,7 +2262,7 @@
   "subs": 11300,
   "country": "Italy",
   "avatar": "https://yt3.googleusercontent.com/NIg3KymGffoowqkcELzH2oP6PX5SIq56wNkyH7JMB_GlhGLDradWIFOL6Gk7ExWw5RG-buKj",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4JX40jDee_tINbkjycV4Sg": {
   "name": "Tech With Tim",
@@ -2242,17 +2282,17 @@
   "subs": 18700000,
   "country": "Spain",
   "avatar": "https://yt3.googleusercontent.com/drvdm39kBVbqdiyNMrcp6D2ma3Dv-t4MDK3DlY26ZdadGwuD-gZ103_XTw__iNua9Bl2GUdaAeg",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4NT4uxVD4bLfiQNM7Z6GtQ": {
   "codes": 4,
   "last_code": "2026-10-01",
   "name": "Chaewonka",
   "lang": "pl",
-  "subs": 754,
+  "subs": 753,
   "country": "Poland",
   "avatar": "https://yt3.googleusercontent.com/E-DT0_3mu2XJwxIMI8Zs-gD5vTuD-645J6ODufCmfZjo3V3pNPzsgBd89wk-Gq2kOrqv5ZXWUA",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4OCBMhWnNSUSZqQ4b2J0jA": {
   "codes": 7,
@@ -2262,7 +2302,7 @@
   "subs": 22700,
   "country": "France",
   "avatar": "https://yt3.googleusercontent.com/eHlGN3L4_kGCdur44cAnMHT0tZyCXqWlxuTN5VREmHxfOr0_n8ghnsTPx_ooFNcfSy2zF1971w",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4P2e9cGWiMBr8JwnIzmPqQ": {
   "codes": 3,
@@ -2272,7 +2312,7 @@
   "subs": 24000,
   "country": "France",
   "avatar": "https://yt3.googleusercontent.com/edIDCANieJau_nwEL75nHT-uPMHAaCRnV8FdFfL_mTyHm-WKJAzclJ6NObr27Bo_AFE7W0kr",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4PnaMspDNwZRW3hV797TSA": {
   "codes": 1,
@@ -2282,37 +2322,37 @@
   "subs": 58500,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/SNvSyBv0XaOwcdLdPTQu87MjkWmmY1YYY7UVVQiyi7uS6iiyEn1IHiUv7J-JG7Z_C0EotFwV-T4",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4RWT9c0f9b6XbxSUnIcz_A": {
   "codes": 5,
   "last_code": "2026-12-29",
   "name": "Grains In Small Places",
   "lang": "en",
-  "subs": 54600,
+  "subs": 54700,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/rB1330b7LTKRi53IUzPEx4BqUDnz9HV85d47aw4fzSVAqj_uMOLGcCrubMzIjL6idxpjGo64",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4SV3mvnHRNJJqv5abvZzfg": {
   "codes": 1,
   "last_code": "2026-12-29",
   "name": "Kristine Yu",
   "lang": "en",
-  "subs": 536000,
+  "subs": 537000,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/QkluwKr33Qzpfj7crd-2_EVBvmWQorI-HrZBkmQScrjUmq_gJtovVEh5_W9G3-xi4ijLsDnu5FE",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4VxfX9sbwLZOqLTdQ82VEw": {
   "codes": 1,
   "last_code": "2026-12-29",
   "name": "Cynthia_tralala",
   "lang": "fr",
-  "subs": 1450,
+  "subs": 1460,
   "country": "France",
   "avatar": "https://yt3.googleusercontent.com/j_JFiLoc1KSLp4GOggiKJ3QeRQIqBpli60un8WtSmMhE44gGQA1p8M5g1RDhTKHM0RBIrr8p",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4WS4kq1DgiCpmWS-x1l6FQ": {
   "codes": 11,
@@ -2333,7 +2373,7 @@
   "subs": 246,
   "country": "Poland",
   "avatar": "https://yt3.googleusercontent.com/z08vaqRonIEoOkk6aJBWrt8Q_EhFT2fwDBguUhmmBGg0K-kM1VJ4LDz_GjW-4C2Ri4oJ8Cfv",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4_DS_DgMFRTW0EmLSgvbVg": {
   "codes": 2,
@@ -2343,17 +2383,17 @@
   "subs": 5650,
   "country": null,
   "avatar": "https://yt3.googleusercontent.com/qk6IeepQHtUqZW0nEDFWnuZg_QO4hkMkdrG2112qDbEUWzKJ_bkGNgAGTDNZ7aQ4qNZD31bs",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4_PQN1WX3jIoUjnweIN8Ng": {
   "codes": 4,
   "last_code": "2026-12-23",
   "name": "Jenna Hong",
   "lang": "en",
-  "subs": 70400,
+  "subs": 70500,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/lJKxj9DlsmkhgwpIczZGZTvDw1Jiyt6S3SiVCYt5r_RvYvVMVEYuI65UaKGwFmIS-QDzgzZgLQg",
-  "checked": "2026-12-29",
+  "checked": "2027-01-02",
   "offers": 2
  },
  "UC4_PqTcas4NLEeSY4Fs72Zw": {
@@ -2375,7 +2415,7 @@
   "subs": 223,
   "country": null,
   "avatar": "https://yt3.googleusercontent.com/r8if-MUbnWU3If-QweVw2tWL4xfm4KfXNwpvJnsSvFXtpMZ4MlNj20u83-cqT47o2CVYxq9ybn0",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4bOYyhQgBVzk-neOMHJilQ": {
   "codes": 1,
@@ -2396,27 +2436,27 @@
   "subs": 109000,
   "country": null,
   "avatar": "https://yt3.googleusercontent.com/8cBDs116oA6licBBSY5RTnmR6Od7xMBJnzo8GX29qGaYS2aP46vTc8zlCzns6NDjPDTSlxWNcA",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4ca6RUffub6Ji4qLVpcTMw": {
   "codes": 2,
   "last_code": "2026-12-29",
   "name": "California Clipper",
   "lang": "en",
-  "subs": 3600,
+  "subs": 3610,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/PfS7uS93IhZAduTmpVHcme2FV2bk4U2DBwyEa5d0lkvmDgO1jfwXuZlmdynuOPgNxPQck4XA_g",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4dUs0q7hxsNjIcaJoZSumg": {
   "codes": 2,
   "last_code": "2026-12-29",
   "name": "Gluhammer",
   "lang": "pl",
-  "subs": 4660,
+  "subs": 4740,
   "country": "Poland",
   "avatar": "https://yt3.googleusercontent.com/YKFQGo1oMUwg5N71XQ9VWFL2cajS8I0E2IbA2gXUse48dBKStMuJUw7HWrxhfsSunSPp5ObyrA",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4fVoJsvLxbLwbl_YzPchuQ": {
   "codes": 2,
@@ -2426,7 +2466,7 @@
   "subs": 132000,
   "country": "Brazil",
   "avatar": "https://yt3.googleusercontent.com/RyKplLarpqbL6DrBgkMHXB0CNWo6HqbC_ELi9j3JlmyF_B9Sw9Bo4HAXiddf_ajMsDpfinFjVxk",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4ii4_aeS8iOFzsHuhJTq2w": {
   "codes": 3,
@@ -2446,7 +2486,7 @@
   "subs": 4560000,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mpCv-nGurUMcHMNljVnKPO6g7bF79U6Bn1N9klH5Uq6ZY",
-  "checked": "2026-12-29",
+  "checked": "2027-01-02",
   "offers": 1
  },
  "UC4kjDjhexSVuC8JWk4ZanFw": {
@@ -2467,27 +2507,27 @@
   "subs": 165000,
   "country": "Spain",
   "avatar": "https://yt3.googleusercontent.com/wbX-DPRGIDx4oWXsJvQLKLdrYhkXSdz6l8QbzYYNbSEeg0_cb0rQt3xqI4erUz_6nVpvZBacrg",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4lcMdvaMjYeGxNoh9WYkXA": {
   "codes": 1,
   "last_code": "2026-12-24",
   "name": "Deniz & Masha",
   "lang": "en",
-  "subs": 18400,
+  "subs": 18500,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/ompVW65JqF0WrQYqHOSZ0hkmRcezm-HrBZ2YQ8rRvVIsxpS_L5mF5hiCXES00PLlzOvUzyHBUA",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4mHiWesUkkw5qMSt7rvIOQ": {
   "codes": 12,
   "last_code": "2027-01-01",
   "name": "FrozenTesla",
   "lang": "en",
-  "subs": 12200,
+  "subs": 12300,
   "country": "Canada",
   "avatar": "https://yt3.googleusercontent.com/ZS4y2GcpMRlR2iLBrfsoGyKIcCKOTb12zvCTKBoPRdgfYk1TOrNQSnut6IPEkuIgIoN7LwUBbIk",
-  "checked": "2026-12-29",
+  "checked": "2027-01-02",
   "offers": 1
  },
  "UC4myiG4KsCWW9uQ6ez9gjew": {
@@ -2498,11 +2538,11 @@
   "subs": 51,
   "country": null,
   "avatar": "https://yt3.googleusercontent.com/3MGA8QAiDP5sArqcQ81CEIIeh7J6IijQ9hrFKqRRDYlgoOQ6v_mvxMYAdQHuYGCWeu2-7cjYss8",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4n_H7r5JEVaVTfs9M-EfHw": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Chuflocka",
   "lang": "en",
   "subs": 67600,
@@ -2518,31 +2558,31 @@
   "subs": 537000,
   "country": "Poland",
   "avatar": "https://yt3.googleusercontent.com/tZuexNz3fGgq7Kv5jzFoCL_mZ4Fdeh5RXK2qHCebSIv7i5a7Vclx99VI0BG5WakfBa3y1AP9Jg",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4tzvokXSr3xxkCfnDFilBw": {
   "codes": 1,
   "last_code": "2026-12-26",
   "name": "FairDinkum Adventure",
   "lang": "en",
-  "subs": 37600,
+  "subs": 37800,
   "country": "Australia",
   "avatar": "https://yt3.googleusercontent.com/4zGFtCEQs29tHCXMXItGgG0OH56W54nKyPBbNcrTaTnkz3DY73SjuaGn4ULWDd-3UGqRWLPdPw",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4u5SwkHYET53JMLA2ImLTA": {
   "name": "French Wargame Studio",
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-02",
   "codes": 7,
   "lang": "fr",
   "subs": 115000,
   "country": "France",
   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_lLuX32_gZuerWroCZlkQ8YvFF4luskr4xMMMEwNXKM_Cc",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4w7Wl5Ptq4A10attECLflg": {
   "codes": 2,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "KnicksFanTV",
   "lang": "en",
   "subs": 113000,
@@ -2558,17 +2598,17 @@
   "subs": 2600,
   "country": "France",
   "avatar": "https://yt3.googleusercontent.com/-F_uhBfLes2vVRuq6L1O5AMBRDj9XArrJ3zDI9WJNkMHr2nZfViLeCYGptP-4bHSx_kl-LhafKs",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4yFUEcq0SGs3_BHxF9q5Ww": {
   "codes": 1,
   "last_code": "2026-12-31",
   "name": "Joseph Martin",
   "lang": "en",
-  "subs": 53400,
+  "subs": 53500,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/0Yvxuj45qmWABVsG9sCaweTo_yk9a0G0qYdpwcRtjYgsLv3wDgEy4SecyiJ9_EcILKQRzp0dIg",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC4yLvgv9F7UctjBElF6ACbw": {
   "codes": 2,
@@ -2578,7 +2618,7 @@
   "subs": 77,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/kt_oBx7uO3MKBP-xKSstmsdlB1k8fJuz3cwmN0bPZPjCvTv3_ae6CFcVyCgvcGF1aLbSszZEPg",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC5-0lqRCJrAj1hs7wDakmXA": {
   "codes": 5,
@@ -2610,6 +2650,16 @@
   "avatar": "https://yt3.googleusercontent.com/mROrIwIB_kNawWghAPU31Kg9xV1EBAX6HDZcdu9R-HVNBeBgphgDTQoszXKsaa8HQjHKegOQ4Q",
   "checked": "2026-12-31"
  },
+ "UC53NGgwqc3kV02Lsybpg79w": {
+  "codes": 1,
+  "last_code": "2026-10-27",
+  "name": "Rita Fit",
+  "lang": "it",
+  "subs": 972,
+  "country": null,
+  "avatar": "https://yt3.googleusercontent.com/IR7j5saYlHicAkuYdsWiFLK_CaioBJGsDnCQKwcdsamfh_te9rTTzLBPpC12nSYAhUHe6F0b",
+  "checked": "2027-01-02"
+ },
  "UC54VR-KYqGY7hbSxGJAkvOg": {
   "codes": 2,
   "last_code": "2026-12-14",
@@ -2618,7 +2668,7 @@
   "subs": 59200,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/-SchiwGwkoNBzSApribBwC5B0Vhcdwtv1pMsAq1SuHA9UUz1ChPRnmxyKIY1VoJSgYTqyNRS",
-  "checked": "2026-12-29",
+  "checked": "2027-01-02",
   "offers": 2
  },
  "UC54ndnxJQQ1_NHcnS0WcDxw": {
@@ -2629,47 +2679,53 @@
   "subs": 130000,
   "country": "Brazil",
   "avatar": "https://yt3.googleusercontent.com/D2Bdoq-dSpdp6NJPnkXsxkiGOfFKzArvsx5n2BZoXIfrZb_yd_fIi72dqSbMtWUa0InIS0Ql4g",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC5A0fXmokdcn6jUlSNWs4rA": {
   "codes": 1,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "Alan Valca Shorts",
   "lang": "it",
-  "subs": 265000,
+  "subs": 267000,
   "country": "Italy",
   "avatar": "https://yt3.googleusercontent.com/gJi5Rz2VpAfyWZWxqefWcdD5zWTB7yKFmfW92EV2f8mbRgfuf9hyT5L90HVaWmd7bIXtjg5GJQ",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC5Ak9m0LV3zRC0zGrXfkbsQ": {
   "codes": 4,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Frugal Queen in France",
   "lang": "en",
-  "subs": 50100,
+  "subs": 50200,
   "country": "France",
   "avatar": "https://yt3.googleusercontent.com/9cHxblQ9dbkq0iAj5MBpPb2LnIVXVi99i9oj7wXlNDiQFjGIEFSjUtzTiWTQ60F1n_5AeoDDUdA",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC5B-gAhIX5WD2iGMdUFqHDA": {
   "codes": 1,
   "last_code": "2026-12-04",
   "name": "gymbyfatimah",
   "lang": "en",
-  "subs": 1070,
+  "subs": 1130,
   "country": null,
   "avatar": "https://yt3.googleusercontent.com/7kWjW5XvMXJpi8j9miIYTVYOX6tPOahSu9ozfAY18hfFD-9tkG8C6DwD6hTq0ivKxNlThVd9fg",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
+ },
+ "UC5BYXEgU-9LXLWkXdGLXghA": {
+  "codes": 1,
+  "last_code": "2026-12-22",
+  "name": "Airalo Referral Codes",
+  "lang": "en"
  },
  "UC5D07rwLCy-YAPnx7F3mqJg": {
   "name": "Remake",
-  "last_code": "2026-12-26",
+  "last_code": "2027-01-01",
   "codes": 2,
   "lang": "fr",
-  "subs": 10600,
+  "subs": 10800,
   "country": "France",
   "avatar": "https://yt3.googleusercontent.com/aaOTXqmOSkMTT25akMq7Q3DS6p5l0EHAz4by1UAQuC17kutDc0dJZJE3Ya8VY3IxMt6Z7dBhPA",
-  "checked": "2026-12-29"
+  "checked": "2027-01-02"
  },
  "UC5DNT6jlCj42fAcCjCYw3Kw": {
   "codes": 4,
@@ -2721,9 +2777,19 @@
   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kEvatWqZihZE1v5Bes7Mx_aPxagFBD7P_-7hBM4xZz0dY",
   "checked": "2026-12-31"
  },
- "UC5JSKOgyoJCX53KOUaRkBhg": {
+ "UC5JGe0DTAoY2hsHbiWgLMPQ": {
   "codes": 1,
   "last_code": "2026-12-30",
+  "name": "Chris's Trains and Things",
+  "lang": "en",
+  "subs": 17400,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/3NOsdb1GiEJQF5ssWhIzzw1co5q_RC4Cb2nXX0qHfxIHj1wl97wS3ar_HR7p0IpySiX2D3Ji",
+  "checked": "2027-01-02"
+ },
+ "UC5JSKOgyoJCX53KOUaRkBhg": {
+  "codes": 1,
+  "last_code": "2027-01-01",
   "name": "Ryan Rose",
   "lang": "en",
   "subs": 267000,
@@ -2733,7 +2799,7 @@
  },
  "UC5ML_Zd_oOinur4F3J-wvEw": {
   "codes": 4,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": " GOTHAMLISA2",
   "lang": "it",
   "subs": 12200,
@@ -2863,6 +2929,17 @@
   "checked": "2026-12-29",
   "offers": 1
  },
+ "UC5XIgzc2Qm7BhWl1vjyQoQQ": {
+  "codes": 2,
+  "last_code": "2027-01-01",
+  "name": "Portable Professional (Travel Tips with Megan)",
+  "lang": "en",
+  "offers": 1,
+  "subs": 357000,
+  "country": "Canada",
+  "avatar": "https://yt3.googleusercontent.com/neen1ABz3M-5XT3tPRwRtN43IiuB4YoWi-DTYYYFyoPFTpKBbZ-hH58TfizHyHqo3e0YxhuX",
+  "checked": "2027-01-02"
+ },
  "UC5YhmSFDiIFSgCq2rRVTzbA": {
   "codes": 1,
   "last_code": "2026-12-21",
@@ -2967,7 +3044,7 @@
  },
  "UC5qSUdhxQMdFm7AjXt-QDxg": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "JDfromNY206",
   "lang": "en",
   "subs": 181000,
@@ -3027,7 +3104,7 @@
  },
  "UC5vQLhfTHKMW2dwwZlWWVWQ": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Andrew Geeson Loose Watercolours",
   "lang": "en",
   "subs": 67400,
@@ -3107,7 +3184,7 @@
  },
  "UC63anZxfVGHUEmfBAf5w7pw": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "CaseOh",
   "lang": "en",
   "subs": 12000000,
@@ -3147,6 +3224,16 @@
   "avatar": "https://yt3.googleusercontent.com/Du8huZgNbAPofnFNbtktzlMU7vWS78C8_tPANlD_7z2uB9Qpp3mPNo5Np-pVw8Z5dN3wCF080Q",
   "checked": "2026-12-29"
  },
+ "UC6Ag7q8pS1_FJ5d05JPYoHw": {
+  "codes": 8,
+  "last_code": "2027-01-02",
+  "name": "The Paint & Paper Hustle",
+  "lang": "en",
+  "subs": 42700,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/FEltwi-6f2MQVxhljMo03oQeoW2OgBABTfH6mz6H4WSt5dYEc469dmRWHKOw_neNqZY5ICtY",
+  "checked": "2027-01-02"
+ },
  "UC6Aw22qeG_G-E-gEa8EMMEA": {
   "codes": 2,
   "last_code": "2026-11-01",
@@ -3169,7 +3256,7 @@
  },
  "UC6GChOOUSIc7T1jGM1f53rg": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "Canal do Frossard",
   "lang": "pt",
   "subs": 80100,
@@ -3179,7 +3266,7 @@
  },
  "UC6Gq3Uwb2NRjXpYuQJc6kyg": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Tamires Camargo",
   "lang": "pt",
   "subs": 113000,
@@ -3240,8 +3327,8 @@
  },
  "UC6PtzxXPtE3P7MrPBkG02qA": {
   "name": "MonPetitForfait",
-  "last_code": "2026-12-31",
-  "codes": 16,
+  "last_code": "2027-01-01",
+  "codes": 17,
   "lang": "fr",
   "subs": 10500,
   "country": "France",
@@ -3250,7 +3337,7 @@
  },
  "UC6RKpfiMMylubgI6cAj2kNg": {
   "codes": 1,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Aidan Millward",
   "lang": "en",
   "subs": 116000,
@@ -3300,6 +3387,16 @@
   "avatar": "https://yt3.googleusercontent.com/Leja8xQABPBBGzw4ktr3kdPpXIgGDMwOYH_4yuyzV622v4T_NBLHaGt_lTKUz8ERjO2b85-V",
   "checked": "2026-12-29"
  },
+ "UC6U50dxjTal1ReJHKUxRKyg": {
+  "codes": 2,
+  "last_code": "2026-11-23",
+  "name": "Alvaro Bernal",
+  "lang": "es",
+  "subs": 8930,
+  "country": "Spain",
+  "avatar": "https://yt3.googleusercontent.com/O_m2pDXzgEDI_bj1fAlnT9RUQLnfleA4IT7L7X90MvI9jfHSgWmaWw4SzCIGBYyrsVj__DefxDE",
+  "checked": "2027-01-02"
+ },
  "UC6VU3w1kFiBuXdPabVT2jCA": {
   "name": "Cybernews en Français",
   "last_code": "2026-11-16",
@@ -3313,7 +3410,7 @@
  },
  "UC6XTgTU2u20-honNW2M-znQ": {
   "codes": 2,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "Bara Bahêa",
   "lang": "pt",
   "subs": 88600,
@@ -3422,8 +3519,8 @@
   "checked": "2026-12-29"
  },
  "UC6tpE5r9veF5UkV2VcvgUuA": {
-  "codes": 2,
-  "last_code": "2026-12-28",
+  "codes": 4,
+  "last_code": "2026-12-30",
   "name": "Global Selects",
   "lang": "en",
   "subs": 20,
@@ -3463,7 +3560,7 @@
  },
  "UC70oA0vYrbLIdwwyLLF4XVg": {
   "codes": 8,
-  "last_code": "2026-12-24",
+  "last_code": "2027-01-01",
   "name": "Autoalex v2",
   "lang": "en",
   "subs": 287000,
@@ -3491,9 +3588,19 @@
   "avatar": "https://yt3.googleusercontent.com/K6ELkkEpvAUvpD76nHqjoVjMiEijStH3E9lUOXhD7DpFjKJHAfJtodg9x-ejDzlpKGodqKi2",
   "checked": "2026-12-29"
  },
+ "UC72mqh7xIjxe65XL-gXVd9A": {
+  "codes": 3,
+  "last_code": "2027-01-01",
+  "name": "Keiner Chará",
+  "lang": "es",
+  "subs": 35300,
+  "country": "Colombia",
+  "avatar": "https://yt3.googleusercontent.com/VvBKPMMqxQwIJdY7y_7stTjD7ZBaUVBvYxrX2m2iQwbiFgycCjiGfVcGB5Y2QXT5PyswdtTv7Qc",
+  "checked": "2027-01-02"
+ },
  "UC79_OpH_L5_m81G0x-KuLDA": {
-  "codes": 1,
-  "last_code": "2026-12-08",
+  "codes": 2,
+  "last_code": "2026-12-31",
   "name": "Easytorial",
   "lang": "en",
   "subs": 18100,
@@ -3503,7 +3610,7 @@
  },
  "UC7EV4CaqPvUIuSoB9Gms4gQ": {
   "codes": 4,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "WHO_TEE_WHO",
   "lang": "en",
   "subs": 657000,
@@ -3562,8 +3669,8 @@
   "checked": "2026-12-29"
  },
  "UC7Npg6CH9PqqG4OTGD58s8Q": {
-  "codes": 25,
-  "last_code": "2027-01-01",
+  "codes": 34,
+  "last_code": "2027-01-02",
   "name": "Marketliva",
   "lang": "en",
   "subs": 546,
@@ -3572,8 +3679,8 @@
   "checked": "2026-12-29"
  },
  "UC7O3EaykXiadwd26Pt-9TZw": {
-  "codes": 8,
-  "last_code": "2026-12-31",
+  "codes": 10,
+  "last_code": "2027-01-01",
   "name": "MyBestSim",
   "lang": "nl",
   "subs": 4,
@@ -3892,6 +3999,16 @@
   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_ktWkmEhnpsb5FEFy43ikb0JOOhs3EJPri3vdDLuC7dIg",
   "checked": "2026-12-29"
  },
+ "UC8DhWqp00dlP67HSW5-IW2Q": {
+  "codes": 1,
+  "last_code": "2027-01-01",
+  "name": "Caketinz",
+  "lang": "en",
+  "subs": 12800,
+  "country": "United Kingdom",
+  "avatar": "https://yt3.googleusercontent.com/ECZeLjyZCrzkAeQOrxXRcMxsScndlDchgNL2PuoVE2qUNWx9kIWggLuwkwMn-3ArgfJer550IBs",
+  "checked": "2027-01-02"
+ },
  "UC8J_iIn3gc9CpUo-cibUmAg": {
   "name": "Mukzz",
   "last_code": "2026-12-23",
@@ -3924,7 +4041,7 @@
  },
  "UC8OuBSqzp2ah49nPixJYGcA": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Vaquero Podcast",
   "lang": "es",
   "subs": 218000,
@@ -3983,8 +4100,8 @@
   "checked": "2026-12-29"
  },
  "UC8UJVdKURw2c29zAjR9tvlw": {
-  "codes": 4,
-  "last_code": "2026-12-31",
+  "codes": 5,
+  "last_code": "2027-01-01",
   "name": "Descuentos Dorados",
   "lang": "es",
   "subs": 24,
@@ -4004,7 +4121,7 @@
  },
  "UC8VswLPh05_q7LZ2ci6uJmQ": {
   "codes": 1,
-  "last_code": "2026-12-29",
+  "last_code": "2027-01-02",
   "name": "Análisis Diario Bitcoin",
   "lang": "es",
   "subs": 3340,
@@ -4031,6 +4148,16 @@
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/oIobQr9NJJjO6hiZn0hoUlYUqFWx7qDAPRMNFafYukDaVIHCvjaCHkA7F2ZMmkaWG3Qy6vp4tg",
   "checked": "2026-12-29"
+ },
+ "UC8ZRTa5qrVxZ-NBnNlZMrqA": {
+  "codes": 2,
+  "last_code": "2026-12-31",
+  "name": "Jigging Jerks",
+  "lang": "en",
+  "subs": 20800,
+  "country": null,
+  "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_lpenjA8cpnFCBAwBQrg3O1nzKSUeRwz2W6XUM4d-rYIQ",
+  "checked": "2027-01-02"
  },
  "UC8_W_WL1cQm4jYTb2Cv6KLQ": {
   "name": "Cybernews Brasil",
@@ -4075,13 +4202,24 @@
  },
  "UC8h9allmvC7aqFv3cGL41KA": {
   "codes": 5,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Hakon - Reactions ",
   "lang": "de",
   "subs": 16500,
   "country": "Germany",
   "avatar": "https://yt3.googleusercontent.com/KlMtcQFDZudYvZW4SLk8S3N6yELFXBrPIbinrKaz8UaJ7ZaAaMshO8GPk2AT1xf3W6ErnOEtVtk",
   "checked": "2026-12-29"
+ },
+ "UC8jkbVLPvztz8TuE98OYo8Q": {
+  "codes": 3,
+  "last_code": "2026-12-31",
+  "name": "fpt.",
+  "lang": "en",
+  "offers": 1,
+  "subs": 609000,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/4Qt0e2sBMSTDjv1BVqI0MpMyWHOH8Y0vUJ2YsHFWiBPGL0t6LFM6TOtDUxcAPt4-TrAyzay2y6U",
+  "checked": "2027-01-02"
  },
  "UC8lWrBIWsJHW8WomZY_Fx8Q": {
   "codes": 2,
@@ -4125,7 +4263,7 @@
  },
  "UC8rv3EEvlEsk8WwqSYOCYRw": {
   "codes": 4,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Linda's Pantry",
   "lang": "en",
   "subs": 205000,
@@ -4176,7 +4314,7 @@
  },
  "UC8zEy-DDF_vkrBe6HdUWlLg": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "Pyro Phoenix",
   "lang": "de",
   "subs": 74100,
@@ -4216,7 +4354,7 @@
  },
  "UC99MdjZGlgFymmx1yvTx0dQ": {
   "name": "Lubo",
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "codes": 3,
   "lang": "fr",
   "subs": 109000,
@@ -4256,8 +4394,8 @@
  },
  "UC9HO2SAY7eCQOtXinldj60w": {
   "name": "Amandafamily",
-  "last_code": "2026-12-29",
-  "codes": 6,
+  "last_code": "2027-01-02",
+  "codes": 7,
   "lang": "fr",
   "subs": 6800,
   "country": "France",
@@ -4266,7 +4404,7 @@
  },
  "UC9INagY1Ge-snJi50-gqpmg": {
   "codes": 2,
-  "last_code": "2026-12-01",
+  "last_code": "2027-01-01",
   "name": "MamaMittens",
   "lang": "en",
   "subs": 33500,
@@ -4347,7 +4485,7 @@
  },
  "UC9SeqSlo6OiBLuHjKqnu8Pg": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Games4Real",
   "lang": "nl",
   "subs": 324000,
@@ -4454,7 +4592,7 @@
  },
  "UC9hQgg0c2iNS1_aHU-Xpp9g": {
   "codes": 8,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "DLLS Sports",
   "lang": "en",
   "subs": 51900,
@@ -4474,7 +4612,7 @@
  },
  "UC9kZ6FlOQfusBV8LS2x2fAA": {
   "codes": 1,
-  "last_code": "2026-12-28",
+  "last_code": "2027-01-02",
   "name": "Militär & Geschichte mit Torsten Heinrich",
   "lang": "de",
   "subs": 399000,
@@ -4556,7 +4694,7 @@
  },
  "UC9yoUSIruSoZuvlDslkkYTw": {
   "codes": 2,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-02",
   "name": "kesZu",
   "lang": "pl",
   "subs": 15400,
@@ -4576,7 +4714,7 @@
  },
  "UCA0eYfmteLgN7bFZaMDXGUw": {
   "codes": 1,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Victor Lelis - NOVO",
   "lang": "pt",
   "subs": 240000,
@@ -4606,7 +4744,7 @@
  },
  "UCA5yTSfXoXEG3GM6g2LZKmA": {
   "codes": 3,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "Pounders Quest",
   "lang": "en",
   "subs": 67900,
@@ -4633,6 +4771,16 @@
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/mblqDRBkZFXU0m2A3wjODroFu3REOKdSUBRcsfEOfD3MEcMe7LXItt5COKhckPR-FoC22NeZ",
   "checked": "2026-12-29"
+ },
+ "UCA9k6Z3B9ywXmwKh-zpBwfw": {
+  "codes": 3,
+  "last_code": "2026-12-14",
+  "name": "BodyFit By Amy",
+  "lang": "en",
+  "subs": 965000,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/d-8EzV4cNX-VpX8-D76SmV5seb6DLlnKoX9R6GcsdP1QN5zJmY4K6QPjuXgTs0z2cj5o6N1gAAg",
+  "checked": "2027-01-02"
  },
  "UCABaFAFhmhktpLJ5rcWOOTQ": {
   "codes": 1,
@@ -4676,9 +4824,9 @@
  },
  "UCAJ41d46i6mcNAsvsWRc9hw": {
   "codes": 2,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "CaptainSparklez 2",
-  "lang": "xx",
+  "lang": "en",
   "subs": 1020000,
   "country": null,
   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kRgAKtat508Fqse7RQc2Da35ejrbdnHVCmjYbEf2APzA",
@@ -4855,6 +5003,15 @@
   "checked": "2026-12-29",
   "offers": 1
  },
+ "UCAjIgUqvCuRtQk2f-HNs4gg": {
+  "name": "TecnoGamers",
+  "lang": "es",
+  "offers": 1,
+  "subs": 61700,
+  "country": "Argentina",
+  "avatar": "https://yt3.googleusercontent.com/GAa3aqeJRLY2WVk11oPhUP4POHMajcJImlxe0rGm7_U2n3rcMBVFXn6LzWMY91KyPBUCG_0I",
+  "checked": "2027-01-02"
+ },
  "UCAjbAPiBK_LIHoh1OlrXrPg": {
   "codes": 2,
   "last_code": "2026-12-31",
@@ -4867,7 +5024,7 @@
  },
  "UCAkM3Arfo7PUf1gl7ohDyLw": {
   "codes": 3,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "Hawk Blogger",
   "lang": "en",
   "subs": 52800,
@@ -4925,6 +5082,16 @@
   "avatar": "https://yt3.googleusercontent.com/oMkeP0-2tZrjzDFDRBeoB1Je0nAVDAmtSDXmKAB-2TpYfcKJH4X-yw_eJxozp8KWr3W18mKs6a8",
   "checked": "2026-12-29"
  },
+ "UCAszu64fi9oHIFpexKGGxlw": {
+  "codes": 6,
+  "last_code": "2027-01-01",
+  "name": "Zane Navratil Pickleball",
+  "lang": "en",
+  "subs": 70200,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/7wN5yc_5AOLBabz5-sUMJjTuuaSi5JkgFU6TgTg1GdH0CeObeWqU_ZypU2CvN9sPbmtUM8-elxk",
+  "checked": "2027-01-02"
+ },
  "UCAtY4ecIbk7xf01ajgLHPeQ": {
   "codes": 3,
   "last_code": "2026-12-20",
@@ -4937,9 +5104,9 @@
  },
  "UCAuk798iHprjTtwlClkFxMA": {
   "codes": 2,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "Sam Sulek",
-  "lang": "en",
+  "lang": "xx",
   "subs": 4590000,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/H3ehrP8Mfb5MjbV3CQ3uwFMe-GisGvVzNHPUcw_u8CL7vA3Od7lveegfGqBz6KYKVej7EncHkQ",
@@ -4967,7 +5134,7 @@
  },
  "UCB5AwR8lnqzsPS6iCzDZxwg": {
   "codes": 2,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "Marfoogle TV",
   "lang": "en",
   "subs": 215000,
@@ -4977,7 +5144,7 @@
  },
  "UCB6Q0S1gUHXMe5-Jjx0_laQ": {
   "codes": 4,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Simply Bitcoin",
   "lang": "en",
   "subs": 131000,
@@ -5078,8 +5245,8 @@
   "checked": "2026-12-29"
  },
  "UCBKfG0hw0mPIk2Okw1jKk5g": {
-  "codes": 8,
-  "last_code": "2027-01-01",
+  "codes": 9,
+  "last_code": "2027-01-02",
   "name": "Claudis Welt",
   "lang": "de",
   "subs": 78100,
@@ -5217,6 +5384,16 @@
   "avatar": "https://yt3.googleusercontent.com/V2JJqCEmk8Xxl3rjmAozXNN282n1LjOAOkONUt2ZDCfsQ8w0HkcXagyr2ih-V-4HptnoiRM6",
   "checked": "2026-12-29"
  },
+ "UCBlnCpeDgQOzioyX87QY97Q": {
+  "codes": 2,
+  "last_code": "2027-01-01",
+  "name": "SkyZii HD",
+  "lang": "fr",
+  "subs": 8890,
+  "country": "France",
+  "avatar": "https://yt3.googleusercontent.com/qHCWZTEE7F_AgGx_DWqrLTwNJktKix340DZyDGZxQ3Pa8FUwBnWsTPC8oXQK5b7Flato4nE3yQ",
+  "checked": "2027-01-02"
+ },
  "UCBmPk14FXKoG71kSaVlmbNg": {
   "codes": 1,
   "last_code": "2026-12-28",
@@ -5247,9 +5424,19 @@
   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_ne0bifSTIfBdbY-9zoCASUnkKoIUirijHUP3Y4vuwi4vo",
   "checked": "2026-12-29"
  },
+ "UCBp8msNMSedMoq5n_CUJK3Q": {
+  "codes": 3,
+  "last_code": "2027-01-01",
+  "name": "Matteo Conti - Ermes",
+  "lang": "it",
+  "subs": 11400,
+  "country": "Italy",
+  "avatar": "https://yt3.googleusercontent.com/jRFtjU6pERc5IZB7V1p1o_UEN1Ucdxp1n9s4LZe1cttz55ICoWZ0HN2g49cZf8RDwUJ1CuaHlA",
+  "checked": "2027-01-02"
+ },
  "UCBqYyDusSFntU7k2UnFGsBA": {
   "name": "Giga Content",
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "codes": 4,
   "lang": "fr",
   "subs": 26800,
@@ -5299,7 +5486,7 @@
  },
  "UCBth2zWbXeQSZ-xtNTZFRgg": {
   "codes": 4,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Charlie Marilyn ",
   "lang": "en",
   "subs": 7040,
@@ -5367,6 +5554,16 @@
   "avatar": "https://yt3.googleusercontent.com/M_dehfNFHwR7kSximlBV0xU7nrZGnVKUBjUnmrP96lbl7pC_oTu-kGZ7UM_aRsJVFBFhC06vcA",
   "checked": "2026-12-31"
  },
+ "UCC58mOOzruIIDe6VMhnjz-g": {
+  "codes": 1,
+  "last_code": "2027-01-02",
+  "name": "FS_Noyan",
+  "lang": "pl",
+  "subs": 17000,
+  "country": "Poland",
+  "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kcjgoeOUXNX3tvMedeCWSB2UIICESyWFLotrlO9UATBPA",
+  "checked": "2027-01-02"
+ },
  "UCC5Xqy9FD7QV7OJJIhl7EIg": {
   "name": "Petite Chriss Slow life ",
   "last_code": "2026-12-30",
@@ -5386,6 +5583,16 @@
   "country": "United Kingdom",
   "avatar": "https://yt3.googleusercontent.com/SFqIN5eAE-j_keet5A5LbDuDPVAeh8uS0ZT3Jdbwt9mn_Vez6JjiT616dWOQBnmXfynBehiPOg",
   "checked": "2026-12-29"
+ },
+ "UCCCVqap8Wx31tInzXghkvkg": {
+  "codes": 2,
+  "last_code": "2026-12-30",
+  "name": "Lista Kontrolna",
+  "lang": "pl",
+  "subs": 6,
+  "country": "Poland",
+  "avatar": "https://yt3.googleusercontent.com/hTbGteAs355KByakCq7WhTH2VljxTXCwyvSaLuKWYCRbOXCCO0QEQHRLTYREvHoa597GiWnt",
+  "checked": "2027-01-02"
  },
  "UCCCbfnQNHlowSzu4VTaThqQ": {
   "codes": 1,
@@ -5530,7 +5737,7 @@
  },
  "UCCSfTd3wO-MOktptp_y8XWg": {
   "codes": 4,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "GalaXii",
   "lang": "de",
   "subs": 12300,
@@ -5560,7 +5767,7 @@
  },
  "UCCXQLTxnlFYdYw35cLvCrWA": {
   "codes": 1,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-02",
   "name": "El Henry",
   "lang": "es",
   "subs": 57300,
@@ -5615,6 +5822,16 @@
   "name": "Varshini KS",
   "lang": "en"
  },
+ "UCCcGNEyOuWQIMGo9RhLWdcA": {
+  "codes": 1,
+  "last_code": "2026-12-23",
+  "name": "Richard Clark - Area Code Audio",
+  "lang": "en",
+  "subs": 22,
+  "country": null,
+  "avatar": "https://yt3.googleusercontent.com/hk3Qoer4bz3Cjx32lPNUy6i8GCGdEM8u1rLtehUNsTPC_pqU3r2EKDGHNb4sU3MNKVYxrtMxfg",
+  "checked": "2027-01-02"
+ },
  "UCCdRA4cm8GGZyWVNwKiofyg": {
   "codes": 1,
   "last_code": "2027-01-01",
@@ -5657,7 +5874,7 @@
  },
  "UCCi7Dddfnst_goLJEAD9fqw": {
   "codes": 1,
-  "last_code": "2026-12-27",
+  "last_code": "2027-01-01",
   "name": "Tutorials with Jordan",
   "lang": "en",
   "subs": 16800,
@@ -5677,7 +5894,7 @@
  },
  "UCClXJ0_2VKfARfx2mLd0-nw": {
   "codes": 5,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "Ichi, Neil, San!",
   "lang": "en",
   "subs": 1270,
@@ -5787,6 +6004,16 @@
   "checked": "2026-12-30",
   "offers": 1
  },
+ "UCCxDc11On1z_6W66sFeP5wg": {
+  "codes": 1,
+  "last_code": "2027-01-02",
+  "name": "Galaxier",
+  "lang": "en",
+  "subs": 29200,
+  "country": "United Kingdom",
+  "avatar": "https://yt3.googleusercontent.com/TE2GHiplY30GYxiLMFjVWRgaMiAnG5P1N-EllskWL_hi2-OHzD_5sC8aJnJPtZKobvglHKdORQ",
+  "checked": "2027-01-02"
+ },
  "UCCzXT3Zt9keSOy59MZQuY1g": {
   "codes": 1,
   "last_code": "2026-12-18",
@@ -5797,11 +6024,21 @@
   "avatar": "https://yt3.googleusercontent.com/bxctxxnLCX861YwWVAJ9mVKjbQJneLpoiLHmTjD05XIrgepeuIBxgOffM26YFcpsgbDv71HBKg",
   "checked": "2026-12-29"
  },
+ "UCD1SzfJRlLSShks3keiLeWA": {
+  "codes": 2,
+  "last_code": "2026-10-30",
+  "name": "Diagnostic Auto",
+  "lang": "fr",
+  "subs": 43700,
+  "country": "Belgium",
+  "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_lSDb12mJmBw0vYaMCHdzeJY9vP1pbKLlXaDuNReloYBeQ",
+  "checked": "2027-01-02"
+ },
  "UCD3U6FtzMkjpZXNC_G08RSg": {
   "codes": 2,
-  "last_code": "2026-12-29",
+  "last_code": "2026-12-30",
   "name": "Giulia Ambrosino",
-  "lang": "en",
+  "lang": "it",
   "subs": 13700,
   "country": "Italy",
   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nAStdb4Sdg_Rgj0KYR5FvyiNZLwlxQ6-EfhK_am0dcEvU",
@@ -5930,6 +6167,16 @@
   "avatar": "https://yt3.googleusercontent.com/eNFMgJqpLPeT9pmuW0qrUAiSIGyncr0vLHa9eD_De3TOW9obRnJDjmPMvfEJURcSFUy64Cuq1lQ",
   "checked": "2026-12-30"
  },
+ "UCDSslKasc2WyNAFr4UqLHQA": {
+  "codes": 1,
+  "last_code": "2027-01-01",
+  "name": "Vertinews",
+  "lang": "fr",
+  "subs": 2970,
+  "country": "France",
+  "avatar": "https://yt3.googleusercontent.com/Wsc1yulFu3s86QFMtqkSyFNOyTpgB8WAaELl7jM0DHzOqHU8ITJQrdGdujrnosc_5NtRH2uS1g",
+  "checked": "2027-01-02"
+ },
  "UCDT1xFvZRf9fKBjz2JnDlBA": {
   "codes": 1,
   "last_code": "2026-11-17",
@@ -5954,7 +6201,7 @@
   "codes": 2,
   "last_code": "2026-12-30",
   "name": "AFG Snack",
-  "lang": "nl"
+  "lang": "fr"
  },
  "UCDYNWrwZrn16T-jyTVwHYLg": {
   "codes": 4,
@@ -6088,8 +6335,8 @@
  },
  "UCDwHgQRVNIypjsie1bLUjow": {
   "name": "Aux Tours d'un Monde",
-  "last_code": "2026-12-29",
-  "codes": 18,
+  "last_code": "2027-01-01",
+  "codes": 20,
   "lang": "fr",
   "subs": 21100,
   "country": "France",
@@ -6276,6 +6523,16 @@
   "avatar": "https://yt3.googleusercontent.com/Esgh2NXbp1KsnJcfNAfecNdBn29VKP2Qk1rN-jt4ViVMh2aEQUer0ttpCZiEcZySAGzOCM5vNgM",
   "checked": "2026-12-29"
  },
+ "UCEQ8TvT7Ri7D9fDpMoUwO0g": {
+  "codes": 3,
+  "last_code": "2026-11-29",
+  "name": "Christian Varweg | ESN Code: CHRISTIAN",
+  "lang": "nl",
+  "subs": 936,
+  "country": "Netherlands",
+  "avatar": "https://yt3.googleusercontent.com/PtxAvcbhu6GlViFHuEQ5ktz1JKWqRNAg4mfOZZPddc5iptvrlq6DzBhPIsQ9ZBvanIdD8oxK",
+  "checked": "2027-01-02"
+ },
  "UCERTJ97mkcmgm0ApQy6tusg": {
   "codes": 1,
   "last_code": "2026-12-26",
@@ -6319,7 +6576,7 @@
  },
  "UCEZSguZ0r5zh4dansELwmGQ": {
   "codes": 4,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "Metal Complex",
   "lang": "en",
   "subs": 929000,
@@ -6329,7 +6586,7 @@
  },
  "UCEZlNLKMWQ7FV33gr9lpX9A": {
   "codes": 2,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "AzulGG",
   "lang": "en",
   "subs": 103000,
@@ -6382,7 +6639,7 @@
  },
  "UCEfpYb8dK_bhuphBjWDrRCA": {
   "codes": 2,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "NewMulti2k",
   "lang": "pl",
   "subs": 313000,
@@ -6414,7 +6671,7 @@
  },
  "UCEkOIpdTU2rNcY1a0iVhQig": {
   "codes": 3,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "Hazumi",
   "lang": "en",
   "subs": 48100,
@@ -6525,7 +6782,7 @@
  },
  "UCEu66fKlIRa9-JtZj27X8Vw": {
   "codes": 4,
-  "last_code": "2026-12-29",
+  "last_code": "2027-01-01",
   "name": "BARNATURALS",
   "lang": "en",
   "subs": 43600,
@@ -6675,7 +6932,7 @@
  },
  "UCFPKS50MEF94s1Q0hNbF6Nw": {
   "codes": 3,
-  "last_code": "2026-12-17",
+  "last_code": "2027-01-01",
   "name": "greenfra1",
   "lang": "it",
   "subs": 6640,
@@ -6863,6 +7120,16 @@
   "avatar": "https://yt3.googleusercontent.com/4r4Bzfc53AxiR-nGKLclZ5DJDtZn_Pg-k0hIew0Zf5AhJApV_PDxIHRyWd9c89Wtn_OSPzmo",
   "checked": "2027-01-01"
  },
+ "UCFtNmxu30quYY_RpyaC35Jw": {
+  "codes": 3,
+  "last_code": "2026-12-23",
+  "name": "Saddam Kassim",
+  "lang": "en",
+  "subs": 1070000,
+  "country": "India",
+  "avatar": "https://yt3.googleusercontent.com/XWqkkMZWHK5ORN3ExjwtHmeMbVIBUBL1ROSgAbqhffBMUIDCFBa398UwMZIJxwj1ScjFLfqFZA",
+  "checked": "2027-01-02"
+ },
  "UCFwGKg_UkHJcaTE8d7E7jzw": {
   "codes": 1,
   "last_code": "2026-12-27",
@@ -6884,7 +7151,7 @@
   "checked": "2026-12-29"
  },
  "UCFxrL1zE1Yn4k-MiD-QME4g": {
-  "codes": 2,
+  "codes": 1,
   "last_code": "2026-12-30",
   "name": "AI Murah Indonesia",
   "lang": "de",
@@ -6915,6 +7182,17 @@
   "checked": "2026-12-30",
   "offers": 1
  },
+ "UCG1S6VT2B52I-VGCyhGCH2g": {
+  "codes": 2,
+  "last_code": "2026-12-30",
+  "name": "Michela Consiglia 💖 ",
+  "lang": "it",
+  "offers": 1,
+  "subs": 4880,
+  "country": "Italy",
+  "avatar": "https://yt3.googleusercontent.com/_0mXCfdl-1MJOhUZ-QQD0MNQZJnnsQZzopEeBg3sTaXMx91EowS67RjK7XzoYfY7WWs4qfERdw",
+  "checked": "2027-01-02"
+ },
  "UCG2ONGx8bCGBwYfr_dB-LXw": {
   "codes": 7,
   "last_code": "2026-12-24",
@@ -6934,6 +7212,16 @@
   "country": "Netherlands",
   "avatar": "https://yt3.googleusercontent.com/gB3UIB_Dgsrzn79_jynsEQewYTGbJrUJm5qcCUxXuQe38Py0YW10OQ1wnMD7NFkpl9Eq_Kvj",
   "checked": "2026-12-29"
+ },
+ "UCG4GP37rlKNlBA-t7g8UEGQ": {
+  "codes": 1,
+  "last_code": "2027-01-02",
+  "name": "Nomade Digitale Tech",
+  "lang": "it",
+  "subs": 7,
+  "country": null,
+  "avatar": "https://yt3.googleusercontent.com/sCiI7BhJDZg29xGWTWCp2K_mu5GEl0qMGjvw2jL4ZdRSKT2rWUVniHmioxerrVVrpnjOPqKe",
+  "checked": "2027-01-02"
  },
  "UCG4b6vRKo-jcYSnnfrbubIw": {
   "codes": 1,
@@ -7037,7 +7325,7 @@
  },
  "UCGIaiz5OLxlfuH9gkqbejnQ": {
   "codes": 6,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Stella Cini",
   "lang": "en",
   "subs": 974000,
@@ -7107,7 +7395,7 @@
  },
  "UCGRryxFxjXbVAtBPE9EbyMg": {
   "codes": 1,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Joe Bartolozzi",
   "lang": "en",
   "subs": 6650000,
@@ -7127,7 +7415,7 @@
  },
  "UCGTNyr1bNLfHrc6pDb8T89w": {
   "codes": 4,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "rebeccastv",
   "lang": "de",
   "subs": 20800,
@@ -7237,6 +7525,16 @@
   "avatar": "https://yt3.googleusercontent.com/egxIPbiFKwCoHGbuhkIaywfMH1Dou67xtwNQf9sE2LLOd8GEhqqBr3BBrzW2QtPhevAQTHrQRA",
   "checked": "2026-12-31"
  },
+ "UCGzyw0aUIbRPfHR0ThS1nNw": {
+  "codes": 1,
+  "last_code": "2026-12-31",
+  "name": "launders",
+  "lang": "xx",
+  "subs": 174000,
+  "country": "Canada",
+  "avatar": "https://yt3.googleusercontent.com/X4RccK9Ln-ec1tYLPTAz4PBgR6Hyy9HpE9kSUW-H1JzAJeVr7ztyLuQSaUeDJ-vYxHfr2my-6A",
+  "checked": "2027-01-02"
+ },
  "UCH0Kx807FRqvGyYGEHsNsnw": {
   "codes": 2,
   "last_code": "2026-12-29",
@@ -7299,7 +7597,7 @@
  },
  "UCH3LVli8sQEDv5g_nsV6s9Q": {
   "codes": 2,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Universo Darp",
   "lang": "es",
   "subs": 93700,
@@ -7377,6 +7675,26 @@
   "country": null,
   "avatar": "https://yt3.googleusercontent.com/5AmrOVnGl1SN6BceyCuOCmPoUjmDTpuUeyAwoR6Ppe1KeuELVelw6nyzWBXpBm0rNQjGrT4HD9U",
   "checked": "2026-12-31"
+ },
+ "UCHIsdgPBzV7BGx_Bv5gCn3A": {
+  "codes": 2,
+  "last_code": "2027-01-01",
+  "name": "Kajetan 'Koza Sport' Kaźmierski",
+  "lang": "pl",
+  "subs": 562000,
+  "country": null,
+  "avatar": "https://yt3.googleusercontent.com/X3YGMnJEsPzYthiXg79s2I4KAodjHj8xOk-HxvvN6T5GQZj6D4MpOXGtR7fcdaZTql1qs4xV",
+  "checked": "2027-01-02"
+ },
+ "UCHJmpIMX9dwq8OQZHwZPipA": {
+  "codes": 3,
+  "last_code": "2027-01-01",
+  "name": "ReloadsAndReps",
+  "lang": "en",
+  "subs": 1820,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/nUzbUDJ__W38yZg3E2ogC_0slG8B8Zboxec8xkstxCxpyNynswbk0rzp_vB7W5EJcoUc8lvuFw",
+  "checked": "2027-01-02"
  },
  "UCHKMBoWjOZjkVeI9u385XIw": {
   "name": "Amslow",
@@ -7470,6 +7788,16 @@
   "avatar": "https://yt3.googleusercontent.com/flNL3jttH-LUzvIwl0hhqzeAC12-rerB_aTAGakGCDaCX7R3Zvgk8Ei9rIlr5Pixz5PGTGl2SA",
   "checked": "2026-12-29"
  },
+ "UCHSfJPTX3JhCrS9yuU94Hlw": {
+  "codes": 3,
+  "last_code": "2026-12-31",
+  "name": "imKay",
+  "lang": "en",
+  "subs": 1430000,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/eD7f0tJq_ecCshyF6JvEduGPaiVbeXef_V7aCjjUwkTnGwDztA4qxtePABJBMBQFs1JWkmpPsRk",
+  "checked": "2027-01-02"
+ },
  "UCHTtW_LZQrW46RpVaHG31HA": {
   "codes": 2,
   "last_code": "2026-12-29",
@@ -7553,7 +7881,7 @@
  },
  "UCHkYOD-3fZbuGhwsADBd9ZQ": {
   "codes": 2,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Lawrence Systems",
   "lang": "en",
   "subs": 409000,
@@ -7563,7 +7891,7 @@
  },
  "UCHl8pJyAMfw-uSid6O70YJQ": {
   "codes": 2,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "Peek's Peak Hobby Homestead",
   "lang": "en",
   "subs": 113000,
@@ -7572,7 +7900,7 @@
   "checked": "2026-12-31"
  },
  "UCHlFeDkt3w0DXhrItDtS2_g": {
-  "codes": 18,
+  "codes": 19,
   "last_code": "2027-01-01",
   "name": "Carnivore Revolution",
   "lang": "en",
@@ -7590,6 +7918,16 @@
   "country": "New Zealand",
   "avatar": "https://yt3.googleusercontent.com/qX3sxFw7_VuvZLyL1ng7hi1HIFy575Skd-omXf_mE3E3MqBYapfIdDKphQjx1--6F81NCKLVEg",
   "checked": "2026-12-29"
+ },
+ "UCHrp8Lvbs0RXfn7OQun-sww": {
+  "codes": 1,
+  "last_code": "2027-01-02",
+  "name": "DDayCobra 2",
+  "lang": "en",
+  "subs": 47900,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/o4ynxziFo_izaIgXWdjd60zavECzzq9kYfbYDOx7J1JLkMLbtmLR04ojw9KJQaLTnvZwUi2mdg",
+  "checked": "2027-01-02"
  },
  "UCHvz_0Z9Mo5l1RII6qIyOag": {
   "codes": 1,
@@ -7633,7 +7971,7 @@
  },
  "UCHybpuO5V6OAW-7_JKKjZsw": {
   "codes": 4,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-02",
   "name": "Carolina Gomes da Silva",
   "lang": "pt",
   "subs": 4140,
@@ -7673,7 +8011,7 @@
  },
  "UCI6Cgd0dLaPLWU7PyvvdfaQ": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "CRACKBOL",
   "lang": "es",
   "subs": 95200,
@@ -7700,6 +8038,16 @@
   "country": "Poland",
   "avatar": "https://yt3.googleusercontent.com/kIxxR5Mdsqdnm3iw6Qdk5d1pJwdue5frktHEDGRkpUE09mEflkH1kSOjdLMExtfST3qbtK24bw",
   "checked": "2026-12-31"
+ },
+ "UCIARV84aJC-SGObOm-GxHMg": {
+  "codes": 2,
+  "last_code": "2027-01-02",
+  "name": "Moc Naszych Serc",
+  "lang": "pl",
+  "subs": 74500,
+  "country": "Poland",
+  "avatar": "https://yt3.googleusercontent.com/Ohm9uPDXPU6LXbrmCja7s6QervvM2tJ5qdu5JPrn5bnL-Ev51yzSromO8h745_8CYMfBm7Ihm08",
+  "checked": "2027-01-02"
  },
  "UCIBvslykR-RVd9QSXlG4PGQ": {
   "name": "Moussa ",
@@ -7772,8 +8120,8 @@
   "checked": "2026-12-29"
  },
  "UCILwgMbCebOqPR_6H_1m8vA": {
-  "codes": 4,
-  "last_code": "2026-12-29",
+  "codes": 5,
+  "last_code": "2027-01-01",
   "name": "SwitchUp",
   "lang": "en",
   "subs": 435000,
@@ -7884,8 +8232,8 @@
   "checked": "2026-12-29"
  },
  "UCIYx4Zm463zaczyOAyF0fjA": {
-  "codes": 2,
-  "last_code": "2026-12-29",
+  "codes": 4,
+  "last_code": "2027-01-01",
   "name": "Twisted Gypsy",
   "lang": "en",
   "subs": 55100,
@@ -7894,8 +8242,8 @@
   "checked": "2026-12-29"
  },
  "UCI_qTjp3bWQz4Eiei7oKZWw": {
-  "codes": 4,
-  "last_code": "2026-12-14",
+  "codes": 5,
+  "last_code": "2027-01-02",
   "name": "TeluguTipsDeals (Rafee)",
   "lang": "xx",
   "subs": 34200,
@@ -7947,7 +8295,7 @@
  },
  "UCIjcCE1WBQnMHUNXy4IGEYg": {
   "codes": 1,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-02",
   "name": "ODYNIEC SENIOR",
   "lang": "pl",
   "subs": 47100,
@@ -7967,7 +8315,7 @@
  },
  "UCIo7VtPLEz9ZBkb_I4Q49FA": {
   "codes": 1,
-  "last_code": "2026-12-28",
+  "last_code": "2027-01-01",
   "name": "DangerseekerLP",
   "lang": "de",
   "subs": 1520,
@@ -8106,6 +8454,16 @@
   "avatar": "https://yt3.googleusercontent.com/yGq_DR6kp6LMbur4nRK2HueKAa8gViT0WYAaUrYFlhsZdbJ2xwRv-bLyIEdpwd4zxW_juWTaX6I",
   "checked": "2026-12-29"
  },
+ "UCJ4Sa3hBwpGErx4JZQDIgeg": {
+  "codes": 12,
+  "last_code": "2027-01-01",
+  "name": "Ella Kinkley",
+  "lang": "en",
+  "subs": 8340,
+  "country": null,
+  "avatar": "https://yt3.googleusercontent.com/kGLdD57qhs3nXbP6lwrENch6CIsCtQUCZJfdUqs0G3LTYQCRVTXXXcXRPYROvCyCP86XjypMyg",
+  "checked": "2027-01-02"
+ },
  "UCJ6ArxNrLdJoYs17N6fMFLA": {
   "codes": 1,
   "last_code": "2026-12-29",
@@ -8125,6 +8483,16 @@
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/9QUw6N8Mm0hZnZx6rVSiM0197ARn4CClwNwFgahJJarHdWuP768Bi622IDHDUR3mt6rXoy7G",
   "checked": "2026-12-29"
+ },
+ "UCJ7fPzYcTi-w42I58bZBSSw": {
+  "codes": 2,
+  "last_code": "2027-01-01",
+  "name": "Thor Motor Werks",
+  "lang": "en",
+  "subs": 4860,
+  "country": "United Kingdom",
+  "avatar": "https://yt3.googleusercontent.com/Ut9RanaRI0X6tOXscJChFhfLVX1d5K-Zg1BvMo67fRHFCDdMgRuWYb9c4gWYoxG5rsuKibIvmHg",
+  "checked": "2027-01-02"
  },
  "UCJ89SS2dJDvy0ugtTpRyHxw": {
   "codes": 2,
@@ -8219,11 +8587,11 @@
   "last_code": "2026-12-19",
   "name": "Binging with Babish",
   "lang": "en",
-  "offers": 1,
   "subs": 10500000,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/AlCRk3X8JvmNqHC7R3c7yVDQaGyUvMAd3GXY77vTgzGS1Qa_vlVFY0ZNSH56otpeBKDq3gF-yw",
-  "checked": "2027-01-01"
+  "checked": "2027-01-01",
+  "offers": 1
  },
  "UCJHT8Fl7pUeW9eI94oCeYLQ": {
   "name": "Léana Fishing",
@@ -8265,6 +8633,16 @@
   "avatar": "https://yt3.googleusercontent.com/Ybe9go17y506_eG5ig24wyEP7fwhgXcJDGZznVTJrDvdJ41xEZhFHTxKKSsbroHJ7s__Zwju",
   "checked": "2026-12-29"
  },
+ "UCJRQzWMZk6e5O0_W-V-dmmg": {
+  "codes": 1,
+  "last_code": "2026-12-31",
+  "name": "Veronika Caskova",
+  "lang": "en",
+  "subs": 14,
+  "country": null,
+  "avatar": "https://yt3.googleusercontent.com/UinomBt08zzRsOd8d4OiarUoV7bkVPxrZsZZZUesXbZ8f2CR3ag7b0Vuz5lbVLkpWWbnBJyuyA",
+  "checked": "2027-01-02"
+ },
  "UCJWZORFe6gDi45QcwxpBzug": {
   "name": "Transition Vélo",
   "last_code": "2026-12-18",
@@ -8274,6 +8652,16 @@
   "country": "France",
   "avatar": "https://yt3.googleusercontent.com/KuLbsRaRvfxlsgBHaW32ejWdZOIISOX62H0BjbzMAxXfG89lJx2iVZ75hdC-UdccYNdtFE9nHw",
   "checked": "2026-12-29"
+ },
+ "UCJbFKuWxnRD9x_jAGiAk2CA": {
+  "codes": 1,
+  "last_code": "2026-12-31",
+  "name": "PropScope español",
+  "lang": "es",
+  "subs": 15,
+  "country": null,
+  "avatar": "https://yt3.googleusercontent.com/1chkLEmtMYnia3iobraIcXt0wtBNQ_Y26AEs0bRj1T3_93nIXu_LFR5ZRd0PjdV8JhQLcyDPw8M",
+  "checked": "2027-01-02"
  },
  "UCJcZ6AEashQKuta6BwbT2Xg": {
   "codes": 4,
@@ -8298,7 +8686,7 @@
  },
  "UCJeeBnNWzlLoC9VuUFlPKcA": {
   "codes": 1,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-02",
   "name": "Panduan AI Murah",
   "lang": "es",
   "subs": 22,
@@ -8326,6 +8714,16 @@
   "avatar": "https://yt3.googleusercontent.com/viU5KgO3egC1OqLIYaTXi6L5CYFJ35nCjJ1rDmuH8wf4AWRimAcJCTwqUeBmUQid2iuVK7MsnIo",
   "checked": "2026-12-29"
  },
+ "UCJgfH80pZsOHjTHyPQEXu8A": {
+  "codes": 4,
+  "last_code": "2027-01-01",
+  "name": "The Grateful Queen",
+  "lang": "en",
+  "subs": 17100,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_m130ixFDaWhYFkVaHJpFVgo53xDW3Q2ECki2ku7mMMOjc",
+  "checked": "2027-01-02"
+ },
  "UCJhIDn6-H87c1E7cifNc9mw": {
   "codes": 3,
   "last_code": "2026-12-06",
@@ -8345,6 +8743,16 @@
   "country": "Australia",
   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_moAuemmWPwA-vT4XgOnm_rfYuhM3cA8pvtZmcTJgCG6ck",
   "checked": "2026-12-29"
+ },
+ "UCJqC8Y95CBmUTSh32IngDRA": {
+  "codes": 7,
+  "last_code": "2027-01-01",
+  "name": "Gillian Berry",
+  "lang": "en",
+  "subs": 242000,
+  "country": "Canada",
+  "avatar": "https://yt3.googleusercontent.com/2LEAbdk9et1G_fwrccSNXJw4XMLulajfhUsZC638uKPHk8YpUX_uShMu54qwcfVBZiV7lv1ECg4",
+  "checked": "2027-01-02"
  },
  "UCJujXZhIibAVO2kIG8gsPEA": {
   "codes": 1,
@@ -8418,7 +8826,7 @@
  },
  "UCK3NkZPs0BurxabhtnSDa3g": {
   "codes": 1,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Souzones",
   "lang": "pt",
   "subs": 1350000,
@@ -8427,7 +8835,7 @@
   "checked": "2026-12-29"
  },
  "UCK3inMNRNAVUleEbpDU1k2g": {
-  "codes": 1,
+  "codes": 0,
   "last_code": "2026-07-05",
   "name": "SEB",
   "lang": "fr",
@@ -8436,6 +8844,16 @@
   "avatar": "https://yt3.googleusercontent.com/rvhrWfq5r2kSDFm8FWblEvHEaC-sMHFkcO2cci0Dmkp3TIAMXbGXp97nW27orkfv0Qd5auCC1A",
   "checked": "2026-12-30",
   "offers": 2
+ },
+ "UCK5RJIObR5VVHnjcwvkZGRA": {
+  "codes": 2,
+  "last_code": "2026-12-31",
+  "name": "Sandy Jackson",
+  "lang": "de",
+  "subs": 4600,
+  "country": null,
+  "avatar": "https://yt3.googleusercontent.com/87p3ugs_T3HjwPXbBEPnmwrAxxNF1HwCZOJjAo293JMuyj4-s02u2YgV2_S9g8uhQi2VMuxXCA",
+  "checked": "2027-01-02"
  },
  "UCK7tunSaHLe_M4p15lU56LQ": {
   "codes": 11,
@@ -8527,6 +8945,16 @@
   "avatar": "https://yt3.googleusercontent.com/q6-OXR71dR6TC5DifLTUTVATxl7b6fbXY3YDpTXBcLgUejFTgRaAayYUYxgPHIbdzws3LaAWZA",
   "checked": "2026-12-29"
  },
+ "UCKDtHvvy1WWHibtuzjPvZpQ": {
+  "codes": 1,
+  "last_code": "2027-01-02",
+  "name": "Attrix",
+  "lang": "it",
+  "subs": 118000,
+  "country": "Italy",
+  "avatar": "https://yt3.googleusercontent.com/KQL56-RnIguCP36q0QQX3kj6T7kUrTf7VKZE1PY1H-IQ-mR48KpaAyTFotcEKi6yhvvK249Mxpo",
+  "checked": "2027-01-02"
+ },
  "UCKHg64fOtN8U-TdPjb_nX2Q": {
   "codes": 1,
   "last_code": "2026-11-22",
@@ -8569,7 +8997,7 @@
  },
  "UCKLtS9wy6fHujYhCEX9fUjw": {
   "codes": 3,
-  "last_code": "2026-12-27",
+  "last_code": "2027-01-01",
   "name": "Manfred Welding",
   "lang": "de",
   "subs": 247000,
@@ -8589,7 +9017,7 @@
  },
  "UCKOFGeE1jyL0qql6j17om7Q": {
   "name": "L' pirate 02",
-  "last_code": "2026-12-29",
+  "last_code": "2027-01-01",
   "codes": 6,
   "lang": "fr",
   "subs": 5050,
@@ -8609,7 +9037,7 @@
  },
  "UCKPuFsMeKDI7cZccnvBTy0Q": {
   "name": "Vykker",
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "codes": 2,
   "lang": "fr",
   "subs": 85600,
@@ -8636,6 +9064,16 @@
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/sw07_ffCWQX88L9p_a5irIeX6iFsEeY0cT8QRFTGahImLxZqEva-sr0laKNiAXAXAn9x70aIzA",
   "checked": "2026-12-29"
+ },
+ "UCKVkBf-bW2X76m3TwdJw1tw": {
+  "codes": 3,
+  "last_code": "2027-01-01",
+  "name": "TARTAMILLO",
+  "lang": "it",
+  "subs": 23700,
+  "country": "Italy",
+  "avatar": "https://yt3.googleusercontent.com/YYxGrLPzhPe9qxLxcjgCSXrtoCVlesQ8rgCR1SsKB8ELMgMw9HPdqKd2zfPMI1BJvBndT_FVSQ",
+  "checked": "2027-01-02"
  },
  "UCKWFxVMwoUBVeUfia59kSrg": {
   "codes": 4,
@@ -8722,7 +9160,7 @@
  },
  "UCKaNOsKFDFFmHIdp1-j0_jg": {
   "codes": 4,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "Comparic Blockchain Space ",
   "lang": "pl",
   "subs": 19500,
@@ -8742,7 +9180,9 @@
  },
  "UCKb5vPrl_P7DKXDLdvfp3yw": {
   "name": "John mark Mutugi",
-  "lang": "xx",
+  "lang": "fr",
+  "codes": 1,
+  "last_code": "2027-01-01",
   "offers": 1
  },
  "UCKeKS0_2Ex4T9SeUmBfzS1A": {
@@ -8764,6 +9204,16 @@
   "country": "France",
   "avatar": "https://yt3.googleusercontent.com/8J9iws02XODjFws3JbaFg-Er_wlWOs8bVpWgWndTOf4ebdQKFHkiJIoK6GkXvmbiJRN7fVUGfg",
   "checked": "2026-12-29"
+ },
+ "UCKeWTL0kW9UHNnkn1G6taQg": {
+  "codes": 1,
+  "last_code": "2026-12-18",
+  "name": "SanniisWohnzimmer",
+  "lang": "de",
+  "subs": 1690,
+  "country": null,
+  "avatar": "https://yt3.googleusercontent.com/RtcMH0yt6Bewp7PIVbmpLSu6QFB4o_O07bHN62T0hQoDtZXx6QOxhv72tUAiHd0Qc34Fwnn_nmU",
+  "checked": "2027-01-02"
  },
  "UCKfZuqlgaGqShMcKs2YqRvw": {
   "codes": 2,
@@ -8828,7 +9278,7 @@
  },
  "UCKpyc_NRxiW__blD9tMSCeA": {
   "codes": 2,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Frankys Odyssey",
   "lang": "de",
   "subs": 70700,
@@ -8898,7 +9348,7 @@
  },
  "UCL6b15gobEoWaKTIdFzwXRA": {
   "name": "OrigoWorld3D",
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "codes": 9,
   "lang": "fr",
   "subs": 24100,
@@ -8959,7 +9409,7 @@
  },
  "UCLJT14_CatUkFF3TNSGOGCw": {
   "codes": 1,
-  "last_code": "2026-12-05",
+  "last_code": "2027-01-02",
   "name": "Garam Masala Beauty&Makeup",
   "lang": "it",
   "subs": 1090,
@@ -9089,7 +9539,7 @@
  },
  "UCLdZo0Mkh_z2IQZSmD8Iy0Q": {
   "codes": 7,
-  "last_code": "2026-12-28",
+  "last_code": "2027-01-02",
   "name": "World Alternative Media",
   "lang": "en",
   "subs": 147000,
@@ -9109,7 +9559,7 @@
  },
  "UCLe_q9axMaeTbjN0hy1Z9xA": {
   "codes": 2,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Caleb Hammer",
   "lang": "en",
   "subs": 4330000,
@@ -9149,8 +9599,8 @@
   "checked": "2026-12-29"
  },
  "UCLjuoEeCf_lsKyNgq-JOGhQ": {
-  "codes": 4,
-  "last_code": "2026-12-28",
+  "codes": 5,
+  "last_code": "2027-01-01",
   "name": "BMF MEDIA",
   "lang": "en",
   "subs": 644000,
@@ -9160,7 +9610,7 @@
  },
  "UCLkZbW3oqVpJtoSZNpu1tJw": {
   "codes": 2,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "LOZOFAN",
   "lang": "pt",
   "subs": 66800,
@@ -9300,7 +9750,7 @@
  },
  "UCM8KpBHVy_luxLQV7KoXFtA": {
   "codes": 5,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "La botella de Kandor",
   "lang": "es",
   "subs": 904000,
@@ -9337,6 +9787,16 @@
   "country": "United Kingdom",
   "avatar": "https://yt3.googleusercontent.com/VC2jNrMVfhtyy1s408YxgZjf64S0u6GzQZImxX7ZyZbb3uJ3qzKZ3WWyqCw2q5M2QANfGVZfy3U",
   "checked": "2027-01-01"
+ },
+ "UCMChesY4QPLn-U-EaX0YaHQ": {
+  "codes": 1,
+  "last_code": "2027-01-01",
+  "name": "Mikicg",
+  "lang": "es",
+  "subs": 68400,
+  "country": "Spain",
+  "avatar": "https://yt3.googleusercontent.com/CzlA2b-j-9ENrHSHdCz-Y5P9xf-3y0z1VMcxUHB0FaF3u6WOCO6-6MGlJlzzxkWiJll2n8-a1Q",
+  "checked": "2027-01-02"
  },
  "UCMDgD_erEoLUkrbvae4-Weg": {
   "name": "CHRIS",
@@ -9389,8 +9849,8 @@
   "checked": "2026-12-29"
  },
  "UCMIZcj2b3hEvI4c4iV-j7HA": {
-  "codes": 2,
-  "last_code": "2026-12-27",
+  "codes": 4,
+  "last_code": "2026-12-30",
   "name": "La Liste",
   "lang": "fr",
   "subs": 21,
@@ -9460,7 +9920,7 @@
  },
  "UCMPpVtxOI8RtfurfvCcxgyA": {
   "codes": 2,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Z1 Gaming",
   "lang": "en",
   "subs": 660000,
@@ -9568,6 +10028,16 @@
   "avatar": "https://yt3.googleusercontent.com/OQF7M9pFJvmOdx9uiyzrnycwJsvGxonrMgxJBa2NYV2EVQKGSpIsXoMqx0wnyNCaQNaDYuDG8yk",
   "checked": "2026-12-29"
  },
+ "UCMiJRAwDNSNzuYeN2uWa0pA": {
+  "codes": 3,
+  "last_code": "2026-12-30",
+  "name": "Mrwhosetheboss",
+  "lang": "en",
+  "subs": 23200000,
+  "country": "United Kingdom",
+  "avatar": "https://yt3.googleusercontent.com/QFI5OsUuSRHV-YpwksnVqpqWC19gjU55smnxPzLVU5Y5ohqKIkxq21nV_VfBJhvanYeMBot21A",
+  "checked": "2027-01-02"
+ },
  "UCMidDirOM3aBSuZHacN_GoQ": {
   "codes": 1,
   "last_code": "2026-12-09",
@@ -9580,7 +10050,7 @@
  },
  "UCMjMU9x0WV2YqHsXsTGNRZQ": {
   "codes": 2,
-  "last_code": "2026-12-29",
+  "last_code": "2027-01-01",
   "name": "Concorde Slackers",
   "lang": "en",
   "subs": 1000,
@@ -9658,6 +10128,16 @@
   "avatar": "https://yt3.googleusercontent.com/7M7T9r_HwrjnM0D8Puwi61iw9ZA6jRYbqSYDKW5uTWpx0WnQ32_R4LGfeLuJSgf8KmgT-2t3-g",
   "checked": "2026-12-29"
  },
+ "UCMsiElZ0jVcDLcLHvJcsYTw": {
+  "codes": 1,
+  "last_code": "2026-12-03",
+  "name": "Correr una Maratón",
+  "lang": "es",
+  "subs": 32900,
+  "country": "Spain",
+  "avatar": "https://yt3.googleusercontent.com/324Pkt7fJ2apEF9Qjkfv4ku0iZfhON7zRGt_E6xFR3aVKF01Ixm-omafIIxD0YAiiAXbu8sJ",
+  "checked": "2027-01-02"
+ },
  "UCMswWn3ZiLiX0_asQkuttUg": {
   "codes": 1,
   "last_code": "2026-11-24",
@@ -9670,7 +10150,7 @@
  },
  "UCMtgL-qFxdE3o2SKQhJF3yw": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "Musculação RADDICORE",
   "lang": "pt",
   "subs": 205000,
@@ -9678,15 +10158,15 @@
   "avatar": "https://yt3.googleusercontent.com/QMbHDiuKnMX6kwWVNvGu801oEJLzWF5jynoetRLbM2_tH1G4Nrz8LryY-4NJ9Z4USQL0xkmcFg",
   "checked": "2027-01-01"
  },
- "UCMvVQIAfsGwzrfPLxiaIG8g": {
-  "codes": 1,
-  "last_code": "2026-12-31",
-  "name": "Geeks + Gamers",
+ "UCMwAnJSUzNRPIRZRnvIFPSg": {
+  "codes": 8,
+  "last_code": "2026-12-30",
+  "name": "Ziba Shops Style",
   "lang": "en",
-  "subs": 409000,
+  "subs": 42800,
   "country": "United States",
-  "avatar": "https://yt3.googleusercontent.com/y2Uxaz3JMH3mOdpkeqEhlP4rlOMN8lTx8KHAYz66wGK5OHGvZV4pbu6950flNod5JZw9IO8g1_I",
-  "checked": "2026-12-31"
+  "avatar": "https://yt3.googleusercontent.com/JUAQR8QgRO2ch3USdlan2yNkDLxRZXDnHapZ2WwljT5T-l4PNqbyOIXbqEgX8AxYgLNYiCwiyQ",
+  "checked": "2027-01-02"
  },
  "UCMySSN6mCq8gqEY0oc8vYSA": {
   "codes": 1,
@@ -9707,6 +10187,16 @@
   "country": "Brazil",
   "avatar": "https://yt3.googleusercontent.com/vYbjjrhbUK1VDJSKbtqbSmS2bXn0PcyfMuAU5F0M_eDzcRVFAOjyYLioByxu7c09p9Mxu9xNz_E",
   "checked": "2026-12-29"
+ },
+ "UCN0fiMlSSu0A2Hv45CAOE0Q": {
+  "codes": 1,
+  "last_code": "2027-01-02",
+  "name": "LET'S DASHCAM!",
+  "lang": "de",
+  "subs": 130000,
+  "country": "Germany",
+  "avatar": "https://yt3.googleusercontent.com/mwhZaUUZGcOKl6QigOUCUrCiAJjJbhXhlBFBI02oBFg47qpry52Ok9uzsB3A-CBMZm3QxKzaGA",
+  "checked": "2027-01-02"
  },
  "UCN0mD5x2oOmtuLI3mZw1MNw": {
   "codes": 1,
@@ -9780,8 +10270,8 @@
  },
  "UCNFED93Cb1U6-QnrVXZlBkw": {
   "name": "Alex DEW - Automatisation & IA",
-  "last_code": "2026-12-26",
-  "codes": 4,
+  "last_code": "2027-01-02",
+  "codes": 5,
   "lang": "fr",
   "subs": 38000,
   "country": "France",
@@ -9790,7 +10280,7 @@
  },
  "UCNHPCpZxOh1-iIcNI8did9A": {
   "codes": 13,
-  "last_code": "2026-12-29",
+  "last_code": "2027-01-01",
   "name": "NoFate247",
   "lang": "en",
   "subs": 31500,
@@ -9828,9 +10318,19 @@
   "avatar": "https://yt3.googleusercontent.com/hTmFOl4dIr04iWp9XSWBxzc57v66S4ccQzR6SIlIP8eK0ywfVbQ8KN8eOMdtTd36aJVqC0McLf4",
   "checked": "2026-12-31"
  },
+ "UCNM9mg8ihJgFPZKIA0u9oag": {
+  "codes": 1,
+  "last_code": "2027-01-01",
+  "name": "Entrenador Personal - Malagaentrena",
+  "lang": "es",
+  "subs": 795000,
+  "country": "Spain",
+  "avatar": "https://yt3.googleusercontent.com/dqEMIgoUJPIQYwP5a1looFtOaX4Spyrp0JVHJMPJc_-U4OU2Jzppg3F3cmiuNiCZQ_2koOWy8Q",
+  "checked": "2027-01-02"
+ },
  "UCNMJiOohMtdGClWdc4LScBg": {
   "name": "ZetFar",
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "codes": 1,
   "lang": "fr",
   "subs": 2120000,
@@ -9971,6 +10471,17 @@
   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_lFdvnqZqVnd3SPffR_R1LYhuMFhVnRwcV9ac0_MaDWImM",
   "checked": "2026-12-29"
  },
+ "UCNkO6meXrE9K3rBYQnxIMwg": {
+  "codes": 2,
+  "last_code": "2026-11-30",
+  "name": "Siempre Bonitas",
+  "lang": "es",
+  "offers": 2,
+  "subs": 11000,
+  "country": "Spain",
+  "avatar": "https://yt3.googleusercontent.com/Gh-osYJ4Uv4YvIP_IcNXtbRvrN-OO9Tqxh9FYvrR0-8_nU5fIIjeuEBzHO6G76v-KpgucYvr3lI",
+  "checked": "2027-01-02"
+ },
  "UCNm2C3c-EMLJfi4i-oEcMtQ": {
   "codes": 2,
   "last_code": "2026-12-17",
@@ -10105,7 +10616,7 @@
  },
  "UCO5HT-Ue9fP-YfWKvy7epJw": {
   "name": "KO MMA LEGEND",
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "codes": 1,
   "lang": "en",
   "subs": 58100,
@@ -10223,6 +10734,16 @@
   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kho_zmDs9U-DSdm-cNgtky9Oo7acxB8b1lkD6hKJ8648k",
   "checked": "2026-12-29"
  },
+ "UCOQCDW3Dh5T9ysNMNQ1_Qew": {
+  "codes": 1,
+  "last_code": "2026-12-24",
+  "name": "DcrazyroroYT",
+  "lang": "en",
+  "subs": 2830,
+  "country": null,
+  "avatar": "https://yt3.googleusercontent.com/W9jzq4Hg20_3QS-izfS3RSqM7IBCfuQOED2_UGc1I8JMwmbjjy9hwNDXMacN7U9m7IiEr4kO",
+  "checked": "2027-01-02"
+ },
  "UCORy1ZSYEb87IWPdD7sm1Ew": {
   "codes": 2,
   "last_code": "2026-12-28",
@@ -10235,7 +10756,7 @@
  },
  "UCOTZYnilMkbv3KMwqq_QaLg": {
   "codes": 5,
-  "last_code": "2026-12-25",
+  "last_code": "2027-01-01",
   "name": "Europa acompañada",
   "lang": "es",
   "subs": 193000,
@@ -10287,7 +10808,7 @@
  },
  "UCOaufUxLV3s-ZlTh83JhlRQ": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Running Kimono",
   "lang": "en",
   "subs": 124000,
@@ -10307,7 +10828,7 @@
  },
  "UCOf2uo3R1KEcZilbrk2BXkA": {
   "name": "BBpulpeuse",
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "codes": 4,
   "lang": "fr",
   "subs": 48000,
@@ -10336,8 +10857,8 @@
   "checked": "2026-12-31"
  },
  "UCOpHKfuvYbdKAtPK0BuFdDw": {
-  "codes": 3,
-  "last_code": "2026-12-30",
+  "codes": 1,
+  "last_code": "2026-12-28",
   "name": "A Lista de Verificação",
   "lang": "pt",
   "subs": 20,
@@ -10437,8 +10958,8 @@
   "checked": "2026-12-29"
  },
  "UCP-Qcw1b4Oz0Z5luEmEhgcw": {
-  "codes": 1,
-  "last_code": "2026-12-25",
+  "codes": 11,
+  "last_code": "2027-01-02",
   "name": "colinunddennistv",
   "lang": "de",
   "subs": 15200,
@@ -10519,7 +11040,7 @@
  },
  "UCPA-m8LsWK22PTSbDgLs4Fg": {
   "codes": 1,
-  "last_code": "2026-12-29",
+  "last_code": "2026-12-31",
   "name": "jsirius",
   "lang": "it",
   "subs": 651,
@@ -10539,7 +11060,7 @@
  },
  "UCPCzLMNbPXm4s5-svpNxfug": {
   "codes": 3,
-  "last_code": "2026-12-25",
+  "last_code": "2027-01-01",
   "name": "Katie Hunt",
   "lang": "en",
   "subs": 69900,
@@ -10559,7 +11080,7 @@
  },
  "UCPE_x4ecKerb_Jr9hsfttLQ": {
   "codes": 1,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "Pepper Playz",
   "lang": "de",
   "subs": 92900,
@@ -10580,7 +11101,7 @@
  },
  "UCPFChjpOgkUqckj3378jt5w": {
   "codes": 4,
-  "last_code": "2026-12-05",
+  "last_code": "2027-01-01",
   "name": "Heliox - Rénovation & Création",
   "lang": "fr",
   "subs": 453000,
@@ -10600,7 +11121,7 @@
  },
  "UCPH3Oz99Y_jrVBCQMjQZNSg": {
   "codes": 1,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-02",
   "name": "Memorias de Pez",
   "lang": "es",
   "subs": 2970000,
@@ -10649,8 +11170,8 @@
   "offers": 2
  },
  "UCPPdjZ0so01AaDmpz27lkdw": {
-  "codes": 7,
-  "last_code": "2027-01-01",
+  "codes": 8,
+  "last_code": "2027-01-02",
   "name": "MyBestSim",
   "lang": "es",
   "subs": 17,
@@ -10668,6 +11189,16 @@
   "avatar": "https://yt3.googleusercontent.com/HiDnUQrTOa5wlnOVkIUsaUNJSdFt8FZyqrNHbvVh0kXJno5E7UBD1QqwHD4hpiyW_IJCyBM-iA",
   "checked": "2026-12-29"
  },
+ "UCPPmLA5nd2ALLUEYCrEJgUg": {
+  "codes": 2,
+  "last_code": "2027-01-01",
+  "name": "Zac Amico's Morning Zoo",
+  "lang": "en",
+  "subs": 16000,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/u2608D5_G-LJ_C6RJi34O1IJ5D2CvzOZnYkppYrkSwBGFITBIDeApELx73etKldoB8WWJD3x",
+  "checked": "2027-01-02"
+ },
  "UCPQJZNC8PRXTjy10plpNkvg": {
   "codes": 1,
   "last_code": "2026-12-29",
@@ -10680,7 +11211,7 @@
  },
  "UCPROGdJta1ujve9HFQ3xz8A": {
   "codes": 1,
-  "last_code": "2026-12-28",
+  "last_code": "2027-01-01",
   "name": "Christianity Grace & Light Global",
   "lang": "en",
   "subs": 28,
@@ -10760,7 +11291,7 @@
  },
  "UCPix8N6PMRI4KzgyjuZeF0g": {
   "codes": 1,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "Fahd Mirza",
   "lang": "en",
   "subs": 750000,
@@ -10880,7 +11411,7 @@
  },
  "UCQ6oyMXjrzwbSpyjQVH3E3Q": {
   "codes": 6,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Jim Davis",
   "lang": "en",
   "subs": 82800,
@@ -10890,7 +11421,7 @@
  },
  "UCQ7v5VIGY_X0OK6FIYgrMrg": {
   "name": "Eliott & Lilian",
-  "last_code": "2026-12-26",
+  "last_code": "2027-01-02",
   "codes": 2,
   "lang": "fr",
   "subs": 388000,
@@ -10928,6 +11459,16 @@
   "avatar": "https://yt3.googleusercontent.com/d4WqW9kjXYRKGcPer3sp1bhfZGBUbk8ByXSeWXFZdiF8ldd6cBL0il7cRfpiflL7TlKUyGrBZNY",
   "checked": "2026-12-29"
  },
+ "UCQAUar1NtFTr-y8HeLDUXnQ": {
+  "codes": 1,
+  "last_code": "2027-01-01",
+  "name": "Flambeau Turf",
+  "lang": "fr",
+  "subs": 69100,
+  "country": "France",
+  "avatar": "https://yt3.googleusercontent.com/7y4fSialQ64egeVw_MZqRobeJUCd0I74JLD3NGcrPUMPjNBwuOFcbgcMJ94JORxU0S2lK-1e",
+  "checked": "2027-01-02"
+ },
  "UCQEMadPG9uqXNUcDeGR0Qlg": {
   "codes": 2,
   "last_code": "2026-12-28",
@@ -10950,7 +11491,7 @@
  },
  "UCQOwUJlNfj57aIoYRKlWfAw": {
   "codes": 2,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "Web Hosting Master",
   "lang": "en",
   "subs": 14700,
@@ -11040,8 +11581,8 @@
   "checked": "2026-12-29"
  },
  "UCQhWrfnSDiU9TkFz2nCCqww": {
-  "codes": 3,
-  "last_code": "2026-12-24",
+  "codes": 4,
+  "last_code": "2027-01-01",
   "name": "Gi Rodrigues",
   "lang": "pt",
   "subs": 13600,
@@ -11050,8 +11591,8 @@
   "checked": "2026-12-29"
  },
  "UCQiH1iqVov8kI-W0kvJ-HDQ": {
-  "codes": 5,
-  "last_code": "2026-12-29",
+  "codes": 4,
+  "last_code": "2026-12-28",
   "name": "Sketch Inlove 🖤",
   "lang": "en",
   "subs": 71,
@@ -11081,7 +11622,7 @@
  },
  "UCQpvNT4qTmAOokbXOX0EXvw": {
   "codes": 3,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Diamonds by Teeda",
   "lang": "en",
   "subs": 11200,
@@ -11101,13 +11642,23 @@
  },
  "UCQxWq7wL4HY40mqbr3f0Z2A": {
   "codes": 1,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "UMotivo",
   "lang": "pt",
   "subs": 157000,
   "country": "Brazil",
   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_lIludJbQZhnRMzYf0Dqw-t7uS66_0WoCLZ97yLDDDrTII",
   "checked": "2026-12-29"
+ },
+ "UCQy8wuL85lkzBCet6czvy2w": {
+  "codes": 1,
+  "last_code": "2026-12-31",
+  "name": "Viciado em Compras",
+  "lang": "pt",
+  "subs": 25,
+  "country": "Portugal",
+  "avatar": "https://yt3.googleusercontent.com/TYQZrUqSC5YaS3bHXuIOrktH_z6lTMBqEv945MTjeZTG2z7xIxx7L0jE3cVjptUnrn4Jk77hMQ",
+  "checked": "2027-01-02"
  },
  "UCR0MIQPiGpVorhv54iMXLQg": {
   "codes": 1,
@@ -11190,8 +11741,8 @@
   "checked": "2026-12-29"
  },
  "UCR9KnoAxtElQeQDo1lr2rYQ": {
-  "codes": 3,
-  "last_code": "2027-01-01",
+  "codes": 4,
+  "last_code": "2027-01-02",
   "name": "MyBestSim",
   "lang": "it",
   "subs": 16,
@@ -11252,7 +11803,7 @@
  },
  "UCRJsTt5C_CCKtst-pqMzYVA": {
   "codes": 1,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-02",
   "name": "Chad Foster Explores",
   "lang": "en",
   "subs": 107000,
@@ -11262,7 +11813,7 @@
  },
  "UCRK6-v48dumdcQR4P_v_85w": {
   "codes": 6,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "IsaGaby ytb",
   "lang": "fr",
   "subs": 6660,
@@ -11343,7 +11894,7 @@
  },
  "UCRRKbx0iolMbTMpu9CpBi0g": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Antonio Masmas",
   "lang": "es",
   "subs": 320000,
@@ -11413,7 +11964,7 @@
  },
  "UCRcRAyb5Y4x3HVNKBZ9SMLA": {
   "codes": 1,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Mauro Cezar",
   "lang": "pt",
   "subs": 872000,
@@ -11463,7 +12014,7 @@
  },
  "UCRmRqmB5uzpx7wWYEVVdCNw": {
   "codes": 3,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Spain on a Fork",
   "lang": "en",
   "subs": 689000,
@@ -11594,7 +12145,7 @@
  },
  "UCS52qQKbsJqos1Cr2wSGEhQ": {
   "codes": 2,
-  "last_code": "2026-12-28",
+  "last_code": "2027-01-01",
   "name": "Sara Saffari",
   "lang": "en",
   "subs": 2780000,
@@ -11624,7 +12175,7 @@
  },
  "UCS7fkAtgKoJAgoujvNrWIIA": {
   "codes": 5,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-02",
   "name": "Fightful Wrestling With Sean Ross Sapp",
   "lang": "en",
   "subs": 232000,
@@ -11675,7 +12226,7 @@
  },
  "UCSAnOEJtv7qhtlnHlWjHYfw": {
   "codes": 2,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "Cristiano Cervigni",
   "lang": "it",
   "subs": 519000,
@@ -11694,8 +12245,8 @@
   "checked": "2026-12-29"
  },
  "UCSDZTe-a4mdYRewctsB5rEA": {
-  "codes": 10,
-  "last_code": "2026-12-08",
+  "codes": 11,
+  "last_code": "2027-01-01",
   "name": "Flash sales & Promos",
   "lang": "en",
   "subs": 4060,
@@ -11715,7 +12266,7 @@
  },
  "UCSHnfDpiKeRUp755uTA-imw": {
   "codes": 11,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "Micka Burkhart",
   "lang": "en",
   "subs": 17100,
@@ -11783,6 +12334,17 @@
   "avatar": "https://yt3.googleusercontent.com/PUJst-gPft3sbrf5xpXZh3jhK2gCfYP9OG9NGH-2bGBhW8PwGm4f-25pwcc9rtesLB22VgxXkw",
   "checked": "2026-12-31"
  },
+ "UCSRuuLSTjhNhIXb_AZC-MKg": {
+  "codes": 3,
+  "last_code": "2027-01-01",
+  "name": "Michaela Renee",
+  "lang": "en",
+  "offers": 1,
+  "subs": 7810,
+  "country": null,
+  "avatar": "https://yt3.googleusercontent.com/iSKwagAlbK03_17hC3bzRs0tPbOX6m8C8wN6mxvJJRS-ZWpxGZNdPuM0CFxFgYhPT1t1mu4Z6Q",
+  "checked": "2027-01-02"
+ },
  "UCSSfXib3EXZW45TjpC0ms_A": {
   "name": "Dans la Tête d'un Coureur ",
   "last_code": "2026-11-01",
@@ -11792,6 +12354,16 @@
   "country": "France",
   "avatar": "https://yt3.googleusercontent.com/ZZildppNy-x2CnITjU8q6oG5Q53aEgULnSxmRjMkVfQMfRS1nXsRGsRm7-Gvz3CPdb_jzj9v",
   "checked": "2026-12-29"
+ },
+ "UCST7wX1BHw7f0FhuRdTEo8A": {
+  "codes": 6,
+  "last_code": "2027-01-01",
+  "name": "onecutmedia (@rick_meloff)",
+  "lang": "en",
+  "subs": 39600,
+  "country": "Canada",
+  "avatar": "https://yt3.googleusercontent.com/AhLBi-mHas46rCRbx4MySZO45YRKLj4E_LpNQlwa1ZQkHFhmjVqygxjtrFQQnYhdWifHZu1CK_I",
+  "checked": "2027-01-02"
  },
  "UCSULDz1yaHLVQWHpm4g_GHA": {
   "codes": 2,
@@ -12006,7 +12578,7 @@
  },
  "UCT-Q2vbkAVSC7dpL_vYnmSw": {
   "codes": 3,
-  "last_code": "2026-12-29",
+  "last_code": "2027-01-01",
   "name": "John Ee",
   "lang": "en",
   "subs": 56800,
@@ -12033,6 +12605,15 @@
   "country": null,
   "avatar": "https://yt3.googleusercontent.com/Os9DShSszgv_L1hPEXaRy6U89Akwc8astQZe5h6xoye2BOAmFeli-_Cg44fXy4KcTR8Jwg27BA",
   "checked": "2026-12-29"
+ },
+ "UCT4tp1FYbtK3ylXnDOHDJOw": {
+  "name": "David Cachon MTB",
+  "lang": "es",
+  "offers": 2,
+  "subs": 25300,
+  "country": "Spain",
+  "avatar": "https://yt3.googleusercontent.com/TK7OpMS7xBkrr8g0sBh0GBnhGMG-FAsoVhpG3ww4xbr6OFVd339V8Lkvt6ryCRKMwFXE_zN_EA",
+  "checked": "2027-01-02"
  },
  "UCT6Imb3GXhF8GmjpIk6y2lg": {
   "codes": 3,
@@ -12329,13 +12910,22 @@
  },
  "UCTheFH3DkD-XxRo7p9oP9iA": {
   "name": "PUN",
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "codes": 2,
   "lang": "fr",
   "subs": 641000,
   "country": "France",
   "avatar": "https://yt3.googleusercontent.com/19dFRgzePo3RtUIsbF0G-SSZvjQPU6XsdxtF-sQU3ioLN2gjHodl-DupRTvP6F-bsEbYqKhk",
   "checked": "2026-12-29"
+ },
+ "UCThuDO3u9LDbpeUVrZzX4gg": {
+  "name": "Juanmi Bikes",
+  "lang": "es",
+  "offers": 1,
+  "subs": 4220,
+  "country": "Spain",
+  "avatar": "https://yt3.googleusercontent.com/ybozBuFRj4LOuUSu-Z0Eea_edqCiaGIUkba4rMYvPPXOI9xr9CKc98zUljF5RUS-XErx-hQR",
+  "checked": "2027-01-02"
  },
  "UCTigr1eAcYuDfvIjzUIaN4w": {
   "codes": 1,
@@ -12357,6 +12947,16 @@
   "avatar": "https://yt3.googleusercontent.com/VMcz9k2uByLgv542GyhmnmPagtwQh33cxZD8TVH0vkeWgMvfBqldmy4pz8K-gn4BnNIcHTjgQtY",
   "checked": "2026-12-29"
  },
+ "UCTkU4DbBj5usy8dU0tPgpyQ": {
+  "codes": 1,
+  "last_code": "2027-01-01",
+  "name": "Sadako Camp 🚐🐾",
+  "lang": "en",
+  "subs": 6990,
+  "country": "France",
+  "avatar": "https://yt3.googleusercontent.com/oKp6o6ElSHEQWMYwdG1lSLA2CLFrbbdsCEFSfG1x3zEMwtL6OIP1huNBI_qHRWSJhLQnb0akgQ",
+  "checked": "2027-01-02"
+ },
  "UCTkYT9IjUuhmkXbwYEohIwQ": {
   "codes": 9,
   "last_code": "2026-12-29",
@@ -12370,7 +12970,7 @@
  },
  "UCTlMUs5IIlBZQGkYMScUFyQ": {
   "codes": 5,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Gabriel Varga",
   "lang": "en",
   "subs": 395000,
@@ -12380,7 +12980,7 @@
  },
  "UCTmChTyITiscPZcM-6ABPNw": {
   "codes": 5,
-  "last_code": "2026-12-25",
+  "last_code": "2027-01-01",
   "name": "jess",
   "lang": "pt",
   "subs": 5610,
@@ -12390,13 +12990,23 @@
  },
  "UCTmgAF9th_-uVPvwQ6luP9Q": {
   "codes": 11,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Denise Sheets | Hey Wig Sister",
   "lang": "en",
   "subs": 73900,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/C3VR57GuQvMp029qvtnIT7TDJ-7L3I1fxZn0L8KkuNEWTkIEBZCoAjuydF2sZsEpNs9_5URs",
   "checked": "2026-12-31"
+ },
+ "UCTrnTm7vCsO8X0ODJGznzFg": {
+  "codes": 6,
+  "last_code": "2027-01-01",
+  "name": "Franklin Ranch Off Grid",
+  "lang": "en",
+  "subs": 4640,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/8aBjlPG2N_FGcHpclk14yOPtdfpo4Lz0_j7nrEyxa5fqBcac7CJgfxTIWmSCxyqQPbhtYvpCIMM",
+  "checked": "2027-01-02"
  },
  "UCTrsnfoHgZ9joSW2AaErbIg": {
   "codes": 1,
@@ -12419,7 +13029,7 @@
   "checked": "2026-12-29"
  },
  "UCTtIyc6AX_FoiRd6R6_mNGg": {
-  "codes": 11,
+  "codes": 12,
   "last_code": "2027-01-01",
   "name": "A to Z Form",
   "lang": "xx",
@@ -12449,8 +13059,8 @@
   "checked": "2026-12-31"
  },
  "UCTzkKo6zDOafWgmeKU6yQsA": {
-  "codes": 1,
-  "last_code": "2026-12-31",
+  "codes": 2,
+  "last_code": "2027-01-01",
   "name": "taiguara almeida",
   "lang": "pt",
   "subs": 440000,
@@ -12491,7 +13101,7 @@
  },
  "UCU1dyNS5gn4VQfsIx1SFaiQ": {
   "name": "Kentra Actu",
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "codes": 1,
   "lang": "fr",
   "subs": 149000,
@@ -12522,7 +13132,7 @@
  },
  "UCU6DUDS3CCdvAy0Hr_v5Zjw": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "Santino",
   "lang": "nl",
   "subs": 225000,
@@ -12610,16 +13220,6 @@
   "avatar": "https://yt3.googleusercontent.com/8w4nSBFnrmslWgokAxNaydPZDutVmVizSWHIhYXIctnKlLvWoRqV9TdYzu-q0AXkRCynxFV9",
   "checked": "2026-12-31"
  },
- "UCUFxQTVia0I1h7z_1Do_9bg": {
-  "name": "Splinter - League of Legends",
-  "last_code": "2026-12-31",
-  "codes": 1,
-  "lang": "fr",
-  "subs": 44700,
-  "country": "France",
-  "avatar": "https://yt3.googleusercontent.com/Dmtimz24IwU-NxCXHXcalddCJ9T6wTRj2K37WKywEG3QIQoQDba05v0rI8WRtppawbTBznXy2w",
-  "checked": "2026-12-29"
- },
  "UCUG7AC8Qu53mUCFdhskNPrA": {
   "name": "Aprende Con Ander",
   "lang": "es",
@@ -12661,8 +13261,8 @@
   "checked": "2026-12-29"
  },
  "UCUNd2bCNAFpSYJE6Om_5UpA": {
-  "codes": 2,
-  "last_code": "2026-12-27",
+  "codes": 3,
+  "last_code": "2026-12-31",
   "name": "Cassiecosmetics",
   "lang": "fr",
   "subs": 47400,
@@ -12692,7 +13292,7 @@
  },
  "UCUPDV5HrSr2H8_8tYlJ2O7w": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "ANTONIO SIN FILTROS ",
   "lang": "es",
   "subs": 154000,
@@ -12783,7 +13383,7 @@
  },
  "UCUgGoR74uILgCwS3vTlO-4A": {
   "name": "TESLA Geek",
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "codes": 32,
   "lang": "fr",
   "subs": 67800,
@@ -12913,6 +13513,26 @@
   "avatar": "https://yt3.googleusercontent.com/h_g6NGLf45pFYga2GQlhjwjQT3bOqdgKfs-cTEku5B182hNYXy2DmGxVqyNnRNL_CyIJBcBP-Q",
   "checked": "2026-12-29"
  },
+ "UCV6Dnc-fyWkirI0wlcAFLKw": {
+  "codes": 3,
+  "last_code": "2026-12-31",
+  "name": "MasXander",
+  "lang": "es",
+  "subs": 53500,
+  "country": "Mexico",
+  "avatar": "https://yt3.googleusercontent.com/jz446mVO2tzXcVQ84EirNRtwJ8mZ7Bdh6-26oj4pFRffkpUvdxDX9WETYRvS_el9Wcrjj-4Xge0",
+  "checked": "2027-01-02"
+ },
+ "UCV6KDgJskWaEckne5aPA0aQ": {
+  "codes": 2,
+  "last_code": "2026-12-21",
+  "name": "Graham Stephan",
+  "lang": "en",
+  "subs": 5190000,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_m4km0pJvdvRxT_gFN6WS16Ggl9D_eX_K8uxCdgTA_hFBo",
+  "checked": "2027-01-02"
+ },
  "UCV6dxm4pZ4Hf8LU4Z6wYTJA": {
   "codes": 2,
   "last_code": "2026-12-28",
@@ -12935,8 +13555,8 @@
  },
  "UCVCvzTWNKF8OYOnz5G0upAQ": {
   "name": "MyBestSim",
-  "last_code": "2027-01-01",
-  "codes": 15,
+  "last_code": "2026-12-31",
+  "codes": 14,
   "lang": "fr",
   "subs": 750,
   "country": "France",
@@ -12965,7 +13585,7 @@
  },
  "UCVHcCV8nfzEpdxGte5iNndg": {
   "codes": 2,
-  "last_code": "2026-12-03",
+  "last_code": "2026-12-31",
   "name": "Nostalgic Dave Dynasty | Wrestling & Horror",
   "lang": "en",
   "subs": 5880,
@@ -12984,8 +13604,8 @@
   "checked": "2026-12-31"
  },
  "UCVK5sOPiHl9dPd4QvFBkm9Q": {
-  "codes": 5,
-  "last_code": "2027-01-01",
+  "codes": 4,
+  "last_code": "2027-01-02",
   "name": "Comparic Global Markets ",
   "lang": "pl",
   "subs": 39800,
@@ -13084,9 +13704,19 @@
   "avatar": "https://yt3.googleusercontent.com/QFCvwHpmgOaHWIKlnbBgXUuajZXi3f5FQ-eUeM7i903cpRDSWo8ysTlYQMWyC3ruuwFn5X8P",
   "checked": "2026-12-29"
  },
+ "UCVUWx_JSsglCpzinJ9UVMkA": {
+  "codes": 1,
+  "last_code": "2027-01-02",
+  "name": "Quentin fitlife",
+  "lang": "fr",
+  "subs": 1060,
+  "country": "France",
+  "avatar": "https://yt3.googleusercontent.com/eMGNxYtRoldd-HQnIUeGq2ZFB_S7HS-Wn2LV2eV2y1BUaPGeUdz5lFNT5XkiOfolgPHLXcYdr1A",
+  "checked": "2027-01-02"
+ },
  "UCVXxhhmqa51GtveM8X6lp9w": {
   "codes": 1,
-  "last_code": "2026-12-29",
+  "last_code": "2027-01-02",
   "name": "Marlongamingnation",
   "lang": "en",
   "subs": 58800,
@@ -13125,6 +13755,15 @@
   "avatar": "https://yt3.googleusercontent.com/BYOosJGVL0evrYvdCAFCbHpKyNcH0EBt_PeQP_RahxWY5nHW7EZoYDc5mZFImrDEhEeyVgsEbQ",
   "checked": "2026-12-29"
  },
+ "UCVaN1Cw5i6Rsb60ATaJeHOA": {
+  "name": "By Celine",
+  "lang": "xx",
+  "offers": 1,
+  "subs": 67500,
+  "country": "Denmark",
+  "avatar": "https://yt3.googleusercontent.com/Go-hy5kTdqTJ6bPiMsxPy_rKuvFLx0zeYEk46VKo1JLi3JGHhBBZCzNKmlruDqaFS9LKIOAZ",
+  "checked": "2027-01-02"
+ },
  "UCVgPs0As0pzp6zsYJLB7zNA": {
   "name": "Locked On Raiders",
   "lang": "en",
@@ -13157,13 +13796,23 @@
  },
  "UCVl2jWBH3ksLLJfjliXmomg": {
   "codes": 4,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "Marfoogle News",
   "lang": "en",
   "subs": 236000,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_n7SZ1YBo6hY6YPGlJbAvUf0PvDLY42F29EvJvDNSxJxw",
   "checked": "2026-12-29"
+ },
+ "UCVl9F_a0502MHWojj445QsA": {
+  "codes": 5,
+  "last_code": "2027-01-01",
+  "name": "MOTOBOB",
+  "lang": "en",
+  "subs": 421000,
+  "country": "United Kingdom",
+  "avatar": "https://yt3.googleusercontent.com/4ucQ-AR1YddsTcEZ0fLGr-ECRPkWpOZAlg5gEk5qmlZTAwZ4hj7Op_CNk0PLpq1kuCYGpXKI",
+  "checked": "2027-01-02"
  },
  "UCVmStw-YWiuSxJig-XzYmwA": {
   "codes": 2,
@@ -13225,7 +13874,7 @@
  },
  "UCVttJS9LLVAN6cdApvXJnZQ": {
   "codes": 3,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-02",
   "name": "AI ProgBr",
   "lang": "pt",
   "subs": 31900,
@@ -13334,7 +13983,7 @@
   "checked": "2026-12-29"
  },
  "UCW4gXUEypFeI3xgoQ27LFBA": {
-  "codes": 5,
+  "codes": 6,
   "last_code": "2027-01-01",
   "name": "QVC",
   "lang": "en",
@@ -13342,6 +13991,26 @@
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/E7e_wwSF3gg-yXsS32588SAxPi1Tx0jjeWakNFkYvVmfSrJJjNuQYBCtVeAIEt8RnettfXNcPA",
   "checked": "2026-12-30"
+ },
+ "UCW5C4ogniCUGzeOhnvA3mDg": {
+  "codes": 1,
+  "last_code": "2027-01-02",
+  "name": "Tutorly",
+  "lang": "en",
+  "subs": 2870,
+  "country": null,
+  "avatar": "https://yt3.googleusercontent.com/6q0QX4puchl7bRfUB5SkT3rj7vBCrPileepCdb-7aviExr-UajRSGe7jKgVLItYDaUKFBKrh2ws",
+  "checked": "2027-01-02"
+ },
+ "UCW5eDBA7qNpd-kM8Gy25SCA": {
+  "codes": 1,
+  "last_code": "2026-12-29",
+  "name": "AVOR 2",
+  "lang": "xx",
+  "subs": 82000,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/0KgKReLJ_YaIf1lMMwHmhZz1QzhmQcL0fqNhLdZD1VCmtGvj2mW0Y_GTwR_dkCOvfSRggak85ig",
+  "checked": "2027-01-02"
  },
  "UCWAPtpGWLYvXux61iMOiXIQ": {
   "codes": 3,
@@ -13375,8 +14044,8 @@
  },
  "UCWB7SkekcX1nBcnimO_L47w": {
   "name": "ActualiteBarca",
-  "last_code": "2026-12-31",
-  "codes": 2,
+  "last_code": "2027-01-02",
+  "codes": 3,
   "lang": "fr",
   "subs": 161000,
   "country": "France",
@@ -13422,6 +14091,17 @@
   "country": "Brazil",
   "avatar": "https://yt3.googleusercontent.com/-FOrkNVlLjcieR8giuSphH63S7mFs8s7qa7Its1VAMr_bcFLhYar3Bk8LMX5e_vNisGiHcB49g",
   "checked": "2026-12-29"
+ },
+ "UCWHbjxsagMAzetWQ4TcoBOw": {
+  "codes": 1,
+  "last_code": "2026-12-15",
+  "name": "COLETHEMAN",
+  "lang": "en",
+  "offers": 1,
+  "subs": 969000,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/0AdsPSnAtu2dwK9m0zZ4U1SCI2cwXrlAQ1WcSBfZBslC8u5j-GwUN_1dM-cHd08PO1gFkjSCoPs",
+  "checked": "2027-01-02"
  },
  "UCWKODoiwSuLNSXIKuKnuQTQ": {
   "codes": 5,
@@ -13647,9 +14327,19 @@
   "checked": "2026-12-29",
   "offers": 1
  },
+ "UCWqHIsEfnraYwgNhyV-RGvQ": {
+  "codes": 1,
+  "last_code": "2027-01-02",
+  "name": "I-401",
+  "lang": "en",
+  "subs": 6670,
+  "country": "Germany",
+  "avatar": "https://yt3.googleusercontent.com/y_MCtWADEUOaRswR6mtTuEPgA_BBRBsVifEtECumoZAnRSqjDf5cMYBoTXbZ12hOOCejzWdpWyk",
+  "checked": "2027-01-02"
+ },
  "UCWqlAk2AsB_g80-_wyRqZpA": {
   "codes": 4,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-02",
   "name": "Sheffield Made Plants",
   "lang": "en",
   "subs": 696000,
@@ -13900,7 +14590,7 @@
  },
  "UCXT39we0zwYOpUhGmPQtJ7w": {
   "name": "Vero, Hopla au quotidien 🥨",
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "codes": 4,
   "lang": "fr",
   "subs": 9350,
@@ -14197,6 +14887,16 @@
   "avatar": "https://yt3.googleusercontent.com/KmCSbV9ZHVqtHjvqb34zamGleC1F2TTuR33YPQc59TDGbGcexWV4TlJQzgb7UBJPVnqe_HbA",
   "checked": "2026-12-29"
  },
+ "UCY8M-5WO0JiwF82YEovCc6g": {
+  "codes": 2,
+  "last_code": "2027-01-02",
+  "name": "MikesWorld",
+  "lang": "de",
+  "subs": 2860,
+  "country": "Austria",
+  "avatar": "https://yt3.googleusercontent.com/g9wsQKXegoVM3ehpehNDsiLapifr3Qf72I1QyASZlRPMtJsEFnXZ6gBK-93e7jzX58Wii0qROA",
+  "checked": "2027-01-02"
+ },
  "UCYC8meDRkWCMiJ8N1FvmBMg": {
   "codes": 3,
   "last_code": "2026-12-09",
@@ -14218,8 +14918,8 @@
   "checked": "2026-12-29"
  },
  "UCYEvxSa4jeYyEH7GcVPSMzw": {
-  "codes": 4,
-  "last_code": "2026-12-30",
+  "codes": 2,
+  "last_code": "2026-12-28",
   "name": "De Checklist",
   "lang": "nl"
  },
@@ -14305,7 +15005,7 @@
  },
  "UCYPN1GjuQO090tIYbE7F3yA": {
   "codes": 7,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "rashi rajak",
   "lang": "en",
   "subs": 3,
@@ -14412,7 +15112,7 @@
  },
  "UCYdop03CtRIi_0GUXSm2c9w": {
   "name": "FitzAdri",
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "codes": 3,
   "lang": "fr",
   "subs": 168000,
@@ -14442,7 +15142,7 @@
  },
  "UCYhcXzgTL4AYPYk-9bdlI1g": {
   "codes": 4,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Edson Castro [Oficial]",
   "lang": "pt",
   "subs": 494000,
@@ -14493,13 +15193,23 @@
  },
  "UCYlKheRU6RsQtLzLxfoJOrA": {
   "name": "TheFishou",
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "codes": 1,
   "lang": "fr",
   "subs": 88600,
   "country": "France",
   "avatar": "https://yt3.googleusercontent.com/hgIhFpQhBXEn_cdLEWDWLjETHD228YPrAeRXwaQ9Aq7lPUcU8t3KiNpBQ339Xx4TyIo641Zb8A",
   "checked": "2026-12-29"
+ },
+ "UCYnJdpfXOtVmlgVOmhCt3hQ": {
+  "codes": 2,
+  "last_code": "2026-12-31",
+  "name": "Klockovskyy",
+  "lang": "pl",
+  "subs": 71200,
+  "country": null,
+  "avatar": "https://yt3.googleusercontent.com/9j4yr4uFbyFuP5YMbYQNirN7ika9ZgXJ80JJHwSpJlZMAzocKisa9Tg-x3eAoncyg6oWuPWzgnQ",
+  "checked": "2027-01-02"
  },
  "UCYnmfuPqOPKdxtbgrciA4Ig": {
   "name": "Vidéo Scale Modeling",
@@ -14531,6 +15241,36 @@
   "avatar": "https://yt3.googleusercontent.com/inSkUJ8uaVMybZAG6iFopspJ6JxX-_CI0rw50kcJ4QwCZgRYUdk0CXrul8Rv-l6frGGv3ZBz",
   "checked": "2026-12-29"
  },
+ "UCYoUuK_uXILQmvip-6jDZ-A": {
+  "codes": 1,
+  "last_code": "2027-01-01",
+  "name": "Vaibhav Kadnar",
+  "lang": "en",
+  "subs": 7000000,
+  "country": "India",
+  "avatar": "https://yt3.googleusercontent.com/zNplExp1_p5WtJ38qwGFhbY5iBHfSpGb9nIVrcnbhNFLD6fk1w4tmMkC3QlJ0zAxBf9nw6o_EQ",
+  "checked": "2027-01-02"
+ },
+ "UCYrFiWTpYiJFFwTT7EIbwdw": {
+  "codes": 7,
+  "last_code": "2027-01-01",
+  "name": "QEEQ Noleggio Auto Italia",
+  "lang": "it",
+  "subs": 55,
+  "country": "Italy",
+  "avatar": "https://yt3.googleusercontent.com/wIS238_M49tCpRILPLo90MqvGYz-jvq5Z7mpo8drcZKawS_e3OCK_6A87wdLMQ8EClUBPZVM94M",
+  "checked": "2027-01-02"
+ },
+ "UCYtb6DikDDAFn5iD494bYnw": {
+  "codes": 3,
+  "last_code": "2026-12-31",
+  "name": "Adventure Bandits",
+  "lang": "en",
+  "subs": 78700,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_k2LcAHCRkzLcamqJnxAr5dL7bYv8JoyuKEcVr4rP7268dy",
+  "checked": "2027-01-02"
+ },
  "UCYvv92gQmVITiHIg1W39T_Q": {
   "codes": 2,
   "last_code": "2026-12-29",
@@ -14552,8 +15292,8 @@
   "checked": "2026-12-31"
  },
  "UCYwthgFnBARBo0sP9MsukQA": {
-  "codes": 12,
-  "last_code": "2027-01-01",
+  "codes": 13,
+  "last_code": "2027-01-02",
   "name": "Schikitas Place",
   "lang": "de",
   "subs": 76200,
@@ -14613,7 +15353,7 @@
  },
  "UCZLruqw8oU3OA90ebHMMq3w": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "ZLANER",
   "lang": "en",
   "subs": 576000,
@@ -14694,7 +15434,7 @@
  },
  "UCZZwilU9bYdS-phW3M7lv6g": {
   "codes": 4,
-  "last_code": "2026-12-29",
+  "last_code": "2027-01-01",
   "name": "Sun Kissed Bucket List",
   "lang": "en",
   "subs": 225000,
@@ -14724,7 +15464,7 @@
  },
  "UCZblNdFGEoSx9qW9V96t39w": {
   "codes": 2,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "PrettyNflawed",
   "lang": "en",
   "subs": 412000,
@@ -14935,7 +15675,7 @@
  },
  "UC_1nZUpPS6jFv5Pn3f85CaA": {
   "codes": 2,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "Lumnah Acres",
   "lang": "en",
   "subs": 378000,
@@ -15309,7 +16049,7 @@
  },
  "UCaAza-amDVt1yQpuwQ55sBg": {
   "codes": 5,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "Ogrodnictwo Intuicyjne - Permakultura TV",
   "lang": "pl",
   "subs": 161000,
@@ -15397,6 +16137,26 @@
   "avatar": "https://yt3.googleusercontent.com/-iOgBWJJlFsScXWpLB9FLBPV43JAjLXGN4qFDxVoZollyV4FvCr1LgCO3iX8IxcQDk3x2lh1BA",
   "checked": "2026-12-29"
  },
+ "UCaJfNxzRSooDSPaTPSHISSg": {
+  "codes": 5,
+  "last_code": "2027-01-01",
+  "name": "Six Feet Under Fab",
+  "lang": "en",
+  "subs": 65500,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/4vYBVKzIhbvd69MAJuofhPJ-a2n1U26Ux4Vgl7HZ2REimu_cKEwrCHeaG9vMJE8jJyCmVI0c",
+  "checked": "2027-01-02"
+ },
+ "UCaL8K8g8y8K4_CvNuN0BDtg": {
+  "codes": 2,
+  "last_code": "2027-01-02",
+  "name": "BudgetWithAmanda",
+  "lang": "en",
+  "subs": 29000,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/XwMufDIdxkRMKsmFTg4JR-ggouvHW-_SCajhQq4ussCGpAggKLFdybhR0TMH36QACQDxWB2dCg",
+  "checked": "2027-01-02"
+ },
  "UCaMxyCwSi3wedY_kDYYDlxA": {
   "codes": 1,
   "last_code": "2026-12-30",
@@ -15409,7 +16169,7 @@
  },
  "UCaNtyRZv2ujfkkHPR1jMUSw": {
   "codes": 3,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "MILAN HELLO - ANDREA LONGONI",
   "lang": "it",
   "subs": 127000,
@@ -15497,6 +16257,16 @@
   "avatar": "https://yt3.googleusercontent.com/SMEfX0Yz1sKdmPZ9EXbq5Z_wSJlV4NHpa-uUAT3t4eMbNQRvSNxzL70V-J5tTfbTAGHG5jOECg",
   "checked": "2026-12-29"
  },
+ "UCaUApaBwPBM3KRxP58YNE8Q": {
+  "codes": 2,
+  "last_code": "2026-12-30",
+  "name": "SimFans",
+  "lang": "de",
+  "subs": 161000,
+  "country": "Germany",
+  "avatar": "https://yt3.googleusercontent.com/NW4fKiqlfw-QkJDOySPeSyN0JIn0iBUwO7V5mB6Hl2cFhmNcWNEC1pXHhCYdC2mvT2s9cf20uQ",
+  "checked": "2027-01-02"
+ },
  "UCaUaHrXRaW03wA08doLYqDg": {
   "codes": 2,
   "last_code": "2026-12-08",
@@ -15540,7 +16310,7 @@
  },
  "UCai-PmK8xOBOunwi6MoBgwQ": {
   "codes": 2,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "Temporarily Offline",
   "lang": "en",
   "subs": 79200,
@@ -15649,6 +16419,16 @@
   "checked": "2026-12-29",
   "offers": 1
  },
+ "UCayjYTfu_Z5bn-jF1Sbd8dw": {
+  "codes": 4,
+  "last_code": "2027-01-01",
+  "name": "Lampi di Tesla",
+  "lang": "it",
+  "subs": 24900,
+  "country": "Italy",
+  "avatar": "https://yt3.googleusercontent.com/DaEgHQga0ZBHEWc1VKLgSYsNkqq7QmKayPNF1Ff6ElgjlV2p0H1wN_u4uLJlNxr-0ifIvFsTDA",
+  "checked": "2027-01-02"
+ },
  "UCb-saGHQN77kuwaQvVfGKbg": {
   "codes": 3,
   "last_code": "2026-12-11",
@@ -15688,6 +16468,16 @@
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/Hnj9yH5BUIZAyh4Ta2tq8l8Y9Jgaieki0XfH_s8W89kF2JXe-EujDqpCT6gqZqIyK9VGAVCl",
   "checked": "2026-12-31"
+ },
+ "UCb5Ts5Ex0asqNY477_onHBA": {
+  "codes": 1,
+  "last_code": "2027-01-02",
+  "name": "Geeks + Gamers 2",
+  "lang": "en",
+  "subs": 67900,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/FnDDlw3cr84v5gkQQLYfYNMpPpjr2qZLPskzFi9Wp1z8hw04YgoAPkwdJjh8b5icD2fJdv2Y_g",
+  "checked": "2027-01-02"
  },
  "UCb7YyOV8zUQlbKgoILhWuTg": {
   "codes": 5,
@@ -15794,7 +16584,7 @@
  },
  "UCbQomm3RIEDHjwWC4-6piMA": {
   "codes": 11,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "SILLAGE SCENTS",
   "lang": "en",
   "subs": 22800,
@@ -15875,7 +16665,7 @@
  },
  "UCbd6oeyqTJnjf0lvjXv2w1Q": {
   "codes": 1,
-  "last_code": "2026-12-28",
+  "last_code": "2027-01-01",
   "name": "Emmathecarnivore",
   "lang": "en",
   "subs": 61600,
@@ -15883,9 +16673,19 @@
   "avatar": "https://yt3.googleusercontent.com/wl8SMs4C4WTP--aekF7Yzb7GeeleYx33pOmiap5hRdaOGkgsRjRLef5Hdd6ICuZxNMV0I4DZ8A",
   "checked": "2026-12-29"
  },
+ "UCbeYCXSpVgbYUxaRQ3lbG2A": {
+  "codes": 4,
+  "last_code": "2027-01-01",
+  "name": "Linda",
+  "lang": "de",
+  "subs": 1340,
+  "country": "Germany",
+  "avatar": "https://yt3.googleusercontent.com/dF_TuTfVbsDXyx7x6ciIGPh0vBtv1q2mHQ573fJnlPf-WN0z24JDBnMSncTdibhucEYEiQuD",
+  "checked": "2027-01-02"
+ },
  "UCbhw0eIr3FMdOq6xlBsqZsw": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "PIGOR",
   "lang": "xx",
   "subs": 222000,
@@ -15905,7 +16705,7 @@
  },
  "UCblkObUQJJL8jWqhdDyvLzA": {
   "name": "Crafty Alex",
-  "last_code": "2026-12-29",
+  "last_code": "2027-01-02",
   "codes": 3,
   "lang": "fr",
   "subs": 5190,
@@ -15955,7 +16755,7 @@
  },
  "UCbtV5L8TVB0zQ9khThGApLw": {
   "codes": 4,
-  "last_code": "2026-12-28",
+  "last_code": "2027-01-01",
   "name": "Danny Jones",
   "lang": "en",
   "subs": 1360000,
@@ -15983,6 +16783,16 @@
   "avatar": "https://yt3.googleusercontent.com/9CHp5_8x9-7zSu50K6SDYXyz5fz9ok2OlP63Lzitc1V9wALb-T3ytjDMVouoa3NWS0IGmoBVdw",
   "checked": "2026-12-29"
  },
+ "UCc-6B3K1naVWZpCwF0Lm5Ag": {
+  "codes": 2,
+  "last_code": "2027-01-01",
+  "name": "Andrew Vikuk",
+  "lang": "en",
+  "subs": 5220,
+  "country": "Ukraine",
+  "avatar": "https://yt3.googleusercontent.com/fGvBLwh0hRCCCSWtyj3EVsILR8EG83eT-Ss0M1pFy72ZyKgfbr8ker9JqukRBS0q4zv3mKoo",
+  "checked": "2027-01-02"
+ },
  "UCc02-5sbYoHwEGEwol7ZJAA": {
   "codes": 1,
   "last_code": "2026-12-29",
@@ -15995,7 +16805,7 @@
  },
  "UCc0cU92Tf7rvd2gr-CpVO4Q": {
   "codes": 2,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Opinião Sincera",
   "lang": "pt",
   "subs": 2210000,
@@ -16056,7 +16866,7 @@
  },
  "UCc773ho2SeruW3ImIfH-2xw": {
   "codes": 3,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-02",
   "name": "Spring, The Fiber Enthusiast",
   "lang": "en",
   "subs": 28400,
@@ -16204,6 +17014,16 @@
   "avatar": "https://yt3.googleusercontent.com/lMYkM7u2Y24HjF_YfJND4-rnqs6-4yhVQ6nXF0r1XLdtXpIzRKw1taV1c5SDB2fQxldpRkU1LQ",
   "checked": "2026-12-29"
  },
+ "UCcUuKua6Y9lEmss5Lb4aERw": {
+  "codes": 1,
+  "last_code": "2027-01-01",
+  "name": "NASPELTZ",
+  "lang": "en",
+  "subs": 207000,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/by7LEOh_OSkMNw9DhiZBI_OM-hBpZs3xM1jqGnWlVkSXCgMUxEVqBtxvaP2WOfOCN0J4k1NJVg",
+  "checked": "2027-01-02"
+ },
  "UCcVE-tRBTmRZdFFOAb9w-lA": {
   "codes": 3,
   "last_code": "2026-12-31",
@@ -16235,8 +17055,8 @@
   "checked": "2026-12-31"
  },
  "UCcY1kkSTmEreWGDTVSfjhxQ": {
-  "codes": 2,
-  "last_code": "2026-12-15",
+  "codes": 3,
+  "last_code": "2027-01-01",
   "name": "Savings Lab",
   "lang": "en",
   "subs": 23,
@@ -16254,6 +17074,16 @@
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/i9F7lGiHd23KCxojC9lRkSYml_zuVoqG3ixMiBEYtxd4mhRPIOqGwRQ8OR6gcnhoGYR8x06VJuo",
   "checked": "2026-12-29"
+ },
+ "UCcbRJw2fiNubnR7JPSjGRoQ": {
+  "codes": 1,
+  "last_code": "2027-01-02",
+  "name": "MrTalalaa",
+  "lang": "en",
+  "subs": 11500000,
+  "country": "United Kingdom",
+  "avatar": "https://yt3.googleusercontent.com/CecLShB3LF7mVO5sTyFDDjkQwSZarmQTjhVMx9BnRrl8aR28RbKWKFhs0fpXche2QI0N8kv40g",
+  "checked": "2027-01-02"
  },
  "UCcbnyP2HEYjftAlxYwNB2sg": {
   "codes": 1,
@@ -16330,21 +17160,31 @@
   "last_code": "2026-12-15",
   "name": "Joe Santagato",
   "lang": "en",
-  "offers": 1,
   "subs": 2510000,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/AYurgiPFutWeykJjnPCJb9X5akAyz6t11UJ-DqpsS089nfigttSJRAvVfGGpegO7jAATlXrNuDo",
-  "checked": "2027-01-01"
+  "checked": "2027-01-01",
+  "offers": 1
  },
  "UCckzynTmpg1xq97GDPQKrgA": {
   "codes": 11,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "karmananda ganzheitlich",
   "lang": "de",
   "subs": 91100,
   "country": "Germany",
   "avatar": "https://yt3.googleusercontent.com/y8I6a4rp7i3lmg-XIkE6b4m46U99WX7xPCvc6tZFYhyV0O6HA2VBlHz9TXtC3deT20Iv0_2-HA",
   "checked": "2026-12-29"
+ },
+ "UCco0uWsoGRhq9ADj2R6S9aQ": {
+  "codes": 2,
+  "last_code": "2027-01-02",
+  "name": "PAPU NTE",
+  "lang": "es",
+  "subs": 3400,
+  "country": "Mexico",
+  "avatar": "https://yt3.googleusercontent.com/fStNn3FwoOxtax2tY_AT4u3OW-ASa_E-B4DZgmIhK2YtGnXYn5LIhvhpsaDwGovGlFyyx6Td",
+  "checked": "2027-01-02"
  },
  "UCcoNI0yde8vsclei3m-bkGw": {
   "codes": 1,
@@ -16365,6 +17205,16 @@
   "country": "New Zealand",
   "avatar": "https://yt3.googleusercontent.com/c-z8rnUpCc0-2_rqApnmp13Qy6qPtaq_7Bc4GlrX9JPuYWU_FFLTyAZJFMHhE9jxSy_v7GV6rg",
   "checked": "2026-12-31"
+ },
+ "UCcpo9SJdogqmyEt4ZKtqWuw": {
+  "codes": 1,
+  "last_code": "2026-12-22",
+  "name": "TechHelpline",
+  "lang": "en",
+  "subs": 14,
+  "country": "India",
+  "avatar": "https://yt3.googleusercontent.com/ALgenIxnP3FRP65Czd8zU4ApCAroCxsHNlpYWXJfJDmu0JahI7vs4-k1xxmJ25vFr3jrNxgQ",
+  "checked": "2027-01-02"
  },
  "UCcq2PzCMoYvSfky3FGTas8A": {
   "codes": 3,
@@ -16387,8 +17237,8 @@
   "checked": "2026-12-29"
  },
  "UCcw1nUk7ZvEoz-mK0CepbVQ": {
-  "codes": 2,
-  "last_code": "2026-12-30",
+  "codes": 6,
+  "last_code": "2027-01-02",
   "name": "Top10reviewzoneGlobal",
   "lang": "en",
   "subs": 2660,
@@ -16418,7 +17268,7 @@
  },
  "UCczE7reEbupEwHbpO89jqFA": {
   "name": "eSIMrat",
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "codes": 7,
   "lang": "fr",
   "subs": 18,
@@ -16428,7 +17278,7 @@
  },
  "UCczhs-ofGL_rM-Pzzp3oJRw": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "Hectic",
   "lang": "en",
   "subs": 29100,
@@ -16470,15 +17320,16 @@
  "UCd2gHGiOBWEYXHbuApXM9-w": {
   "name": "Cupomzeiros",
   "lang": "pt",
-  "offers": 1,
   "subs": 14700,
   "country": "Brazil",
   "avatar": "https://yt3.googleusercontent.com/iBOCH84vrqMzN49V-Cv_aJmi1U9SKoJpEWq_arKqpfH1BkSXCuH9Pw2OgHxBxQ0pRf-ftwl-Qg",
-  "checked": "2027-01-01"
+  "checked": "2027-01-01",
+  "codes": 0,
+  "offers": 1
  },
  "UCd3wxl_XtKB8yWV1lx78jRA": {
-  "codes": 3,
-  "last_code": "2026-12-27",
+  "codes": 5,
+  "last_code": "2026-12-31",
   "name": "La Lista de Control",
   "lang": "es",
   "subs": 20,
@@ -16558,7 +17409,7 @@
  },
  "UCdG5p24FH9cmpjQZeFsLpBg": {
   "codes": 7,
-  "last_code": "2026-12-29",
+  "last_code": "2027-01-01",
   "name": "Good News",
   "lang": "en",
   "subs": 573000,
@@ -16638,8 +17489,8 @@
   "checked": "2026-12-31"
  },
  "UCdLXnYUFD9gycJvz_ZkL4bQ": {
-  "codes": 2,
-  "last_code": "2026-12-30",
+  "codes": 4,
+  "last_code": "2027-01-01",
   "name": "Sparsamer Käufer",
   "lang": "de",
   "subs": 23,
@@ -16680,7 +17531,7 @@
  },
  "UCdP5Vv_2y7qKzJ2ZgQ9KazQ": {
   "codes": 1,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-02",
   "name": "Guía IA Barata LATAM",
   "lang": "it",
   "subs": 5,
@@ -16700,7 +17551,7 @@
  },
  "UCdWe_xTGW0FLgiOGBZsQO6g": {
   "codes": 1,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "Aquino Canal",
   "lang": "pt",
   "subs": 5120,
@@ -16821,7 +17672,7 @@
  },
  "UCdq_igxiYacfnbG8u0dmAIw": {
   "codes": 2,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "Alexis Schlueter",
   "lang": "en",
   "subs": 14300,
@@ -16849,6 +17700,16 @@
   "avatar": "https://yt3.googleusercontent.com/ueMfnQdmmG2KVJNfTc9Hs3fFOTpWg_6gJfThCtidew0OnD6-Fre2mHqgCKYoSlUJf3g6uein90A",
   "checked": "2026-12-29",
   "offers": 1
+ },
+ "UCdwgyRtMm28R0pFObN-q_Ow": {
+  "codes": 5,
+  "last_code": "2027-01-01",
+  "name": "Joanna Pilatowicz",
+  "lang": "pl",
+  "subs": 25800,
+  "country": "Germany",
+  "avatar": "https://yt3.googleusercontent.com/pxo6vc6LHBSaQMOVvdDSK3CqblBmnBPITh4kcmesjz8C3e6RUvodjqL6hAWuGR2-OKA-1ng_oQ",
+  "checked": "2027-01-02"
  },
  "UCdwpaz5k2hmvdy_OPhtHM-Q": {
   "codes": 1,
@@ -16963,8 +17824,8 @@
   "checked": "2026-12-31"
  },
  "UCeAYkCjgHSMDA5VzSPLq9Cg": {
-  "codes": 5,
-  "last_code": "2026-12-30",
+  "codes": 7,
+  "last_code": "2027-01-01",
   "name": "MyBestSim",
   "lang": "en",
   "subs": 10,
@@ -17045,8 +17906,8 @@
   "checked": "2026-12-31"
  },
  "UCeP0CPa1jALrVR7lGGNRuxA": {
-  "codes": 2,
-  "last_code": "2026-12-30",
+  "codes": 1,
+  "last_code": "2026-12-29",
   "name": "Aurora Blake",
   "lang": "en",
   "subs": 6,
@@ -17117,7 +17978,7 @@
  },
  "UCeePGrzBN3B2GurSkd_bwPQ": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "BlackPanthaa",
   "lang": "en",
   "subs": 1750000,
@@ -17147,8 +18008,8 @@
   "checked": "2026-12-31"
  },
  "UCelOnoH_P-vJgAHSAcMKQiw": {
-  "codes": 3,
-  "last_code": "2027-01-01",
+  "codes": 5,
+  "last_code": "2027-01-02",
   "name": "Comparic Rynki",
   "lang": "pl",
   "subs": 117000,
@@ -17208,7 +18069,7 @@
  },
  "UCewlCPlopXG2dvb0WD0vkuA": {
   "codes": 2,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "Radha Krishna Prem 🌸",
   "lang": "en",
   "subs": 3,
@@ -17278,7 +18139,7 @@
  },
  "UCf9BXjH8czK4t8hzYI-1Pmg": {
   "codes": 9,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "My Cluttered Garage - Outdoors and DIY",
   "lang": "en",
   "subs": 71900,
@@ -17318,7 +18179,7 @@
  },
  "UCfAc9LkMfi5t2zQneTObYTg": {
   "codes": 1,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "vThorben",
   "lang": "nl",
   "subs": 450000,
@@ -17348,7 +18209,7 @@
  },
  "UCfBPWfhDYjj437Lof6Ymq-w": {
   "codes": 6,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Elineleonieaudrey",
   "lang": "nl",
   "subs": 11400,
@@ -17415,7 +18276,7 @@
  },
  "UCfRgGnXCVERUurmaMV6vaVA": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Lombard Trzebnica ",
   "lang": "pl",
   "subs": 101000,
@@ -17465,7 +18326,7 @@
  },
  "UCfUaZ8Ra7m7BqUEACv2jySw": {
   "codes": 4,
-  "last_code": "2026-12-27",
+  "last_code": "2027-01-01",
   "name": "Sam Hyde",
   "lang": "en",
   "subs": 611000,
@@ -17485,7 +18346,7 @@
  },
  "UCfZUWFEJBaHannhllpUIarw": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "summer22",
   "lang": "xx",
   "subs": 36100,
@@ -17525,7 +18386,7 @@
  },
  "UCfgtuaUadGgOA-91geQ8Qog": {
   "codes": 4,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "Canadian Prepper",
   "lang": "en",
   "subs": 1360000,
@@ -17635,8 +18496,8 @@
   "checked": "2026-12-30"
  },
  "UCfxZcbtYwFlI2jxAdWlP9-Q": {
-  "codes": 3,
-  "last_code": "2026-12-29",
+  "codes": 4,
+  "last_code": "2027-01-02",
   "name": "Total Tesla",
   "lang": "en",
   "subs": 1770,
@@ -17666,10 +18527,10 @@
   "checked": "2026-12-30"
  },
  "UCg0Rp4JWIew6Em0WGTlqXCA": {
-  "codes": 3,
-  "last_code": "2026-12-31",
+  "codes": 4,
+  "last_code": "2027-01-01",
   "name": "Autospekt",
-  "lang": "fr"
+  "lang": "en"
  },
  "UCg9zokrGZRlfXWHtk0sCc8w": {
   "codes": 3,
@@ -17771,6 +18632,16 @@
   "avatar": "https://yt3.googleusercontent.com/Et5XQ7xdUuisCm_tdibswV3XQXquqlFBKBOP-mVka1-9C4v-gnhq-JWLuojB1rBCJGsIL-csTtA",
   "checked": "2026-12-29",
   "offers": 1
+ },
+ "UCgUueMmSpcl-aCTt5CuCKQw": {
+  "codes": 4,
+  "last_code": "2026-12-28",
+  "name": "Grant Horvat Golf",
+  "lang": "en",
+  "subs": 1870000,
+  "country": null,
+  "avatar": "https://yt3.googleusercontent.com/PTyFdO40IOBjTgPmTSc0xZVBLCCeEl_zzgmJ7POkip2Gyil3wvXtu2_nM7YHI0QO_isKlr7cSQ",
+  "checked": "2027-01-02"
  },
  "UCgVJ5u30bPWCfPPYTDCFZow": {
   "name": "Gracia M",
@@ -17905,7 +18776,7 @@
  },
  "UCgkv0AbPCae1V-4dD-_34WQ": {
   "name": "Mon Cheval Safir",
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-02",
   "codes": 5,
   "lang": "fr",
   "subs": 131000,
@@ -17924,9 +18795,29 @@
   "checked": "2026-12-29",
   "offers": 2
  },
+ "UCgmPZ3vVeNUFdqudJ-oH6Pg": {
+  "codes": 1,
+  "last_code": "2027-01-02",
+  "name": "OlliJolly",
+  "lang": "de",
+  "subs": 21400,
+  "country": "Germany",
+  "avatar": "https://yt3.googleusercontent.com/_u-1Q2q_fHRCth9haVciyh-jM7fMkvZxTl4AZOg5BddVDJB4MnRimlzMPieuUKfaFKNxTgAKxg",
+  "checked": "2027-01-02"
+ },
+ "UCgniz1OUURJnK0PWAwhdUBw": {
+  "codes": 2,
+  "last_code": "2027-01-01",
+  "name": "Korting Alert",
+  "lang": "nl",
+  "subs": 8,
+  "country": "Netherlands",
+  "avatar": "https://yt3.googleusercontent.com/TN2HSkAlRnvDH_rF4nxU1Z7h1qAXZmUBtTq2Sd8slXF_8EIn2BxmkO7kXmb4Mat0tcBZki-ywvg",
+  "checked": "2027-01-02"
+ },
  "UCgqQzVp5YsE0rFysyl4yT6Q": {
   "codes": 1,
-  "last_code": "2026-12-28",
+  "last_code": "2027-01-02",
   "name": "Road to A",
   "lang": "en",
   "subs": 9740,
@@ -17996,7 +18887,7 @@
  },
  "UCh1_oYUPkIC2uU8C_mZPOgw": {
   "codes": 6,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Carlos Rojo Running",
   "lang": "es",
   "subs": 223000,
@@ -18064,6 +18955,16 @@
   "avatar": "https://yt3.googleusercontent.com/KsiMgWx72rX242hG5UIPVMwlIc5i8LUXMDRLLfa8bJvtJmwiMNU4LDveGqQZBx1g8VI-8OGKmD4",
   "checked": "2026-12-29"
  },
+ "UChAu6Cof9KlfFxSbL9ytosQ": {
+  "codes": 5,
+  "last_code": "2027-01-02",
+  "name": "Ham Radio Crash Course",
+  "lang": "en",
+  "subs": 442000,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/ob2NSFkQ84xGC5QbdXbyDY6R8ORmveqjjJN0hfqmFKW3s2lrGz1G9aWo_fD0U7JZLAEqGMnWpQ",
+  "checked": "2027-01-02"
+ },
  "UChD0f9hEfDrWwuj2MmiEXIQ": {
   "codes": 1,
   "last_code": "2026-12-31",
@@ -18094,6 +18995,16 @@
   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mGbCL0jl5WMvNKTtVAIfgvO4qwhvQVNnkAZ_SGWN6GHKM",
   "checked": "2026-12-29"
  },
+ "UChEVicxql_RrIqBjvPVAbHQ": {
+  "codes": 2,
+  "last_code": "2027-01-01",
+  "name": "J. Williams",
+  "lang": "en",
+  "subs": 153000,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/kzi7DXUxhN6NPxymKtMLunvdR-TJGsjyG7C46TsOIOtF-s8Y1s901RHvcFqJw3ns_9ctOFow5ts",
+  "checked": "2027-01-02"
+ },
  "UChF1NTvJ7ZEMzxTbOjyrEgA": {
   "codes": 9,
   "last_code": "2026-12-31",
@@ -18113,6 +19024,16 @@
   "country": "Italy",
   "avatar": "https://yt3.googleusercontent.com/Uf6gNRweOaxSqozpBeXz6Gc_zSRCdQH4REKxp6ZX-XDYffMKXoEnc7zephv38bHbHqpaFsQFxQ",
   "checked": "2026-12-31"
+ },
+ "UChIJhKzJN5CWPRbZDaHxc3A": {
+  "codes": 7,
+  "last_code": "2026-12-19",
+  "name": "Theory of Simple - Travel Prepared For Anything!",
+  "lang": "en",
+  "subs": 83200,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/J_1EmmPuDpKuPe6u0mX7G78t2PYyso-l1BGTDaLlj4l3YMG9bSi4iwJ7-MElzlE84T1mmm_-bnU",
+  "checked": "2027-01-02"
  },
  "UChKxV8Ak8729MwJ5F7Er0Eg": {
   "codes": 1,
@@ -18286,7 +19207,7 @@
  },
  "UChzFLoyxaX_dBuhT31CezEA": {
   "codes": 12,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "BestInTESLA",
   "lang": "en",
   "subs": 117000,
@@ -18316,7 +19237,7 @@
  },
  "UCi4bGMXRNqaGufQPQPN-uXg": {
   "codes": 3,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "Toke",
   "lang": "en",
   "subs": 720000,
@@ -18345,7 +19266,7 @@
   "checked": "2026-12-29"
  },
  "UCi5QXc3r47VjIeU9zbwZ1Rg": {
-  "codes": 2,
+  "codes": 1,
   "last_code": "2026-12-09",
   "name": "Halfyane",
   "lang": "fr",
@@ -18526,7 +19447,7 @@
  },
  "UCiUBozU6N_JAmQOEab8itTg": {
   "codes": 5,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-02",
   "name": "Ricky Resells",
   "lang": "en",
   "subs": 28200,
@@ -18576,7 +19497,7 @@
  },
  "UCifFQ9zs_bu7PvDEBxaQ5wA": {
   "codes": 1,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "John Joodan",
   "lang": "fr",
   "subs": 95100,
@@ -18617,7 +19538,7 @@
  },
  "UCinj4zNefzg2Tp86bTXn0fA": {
   "codes": 16,
-  "last_code": "2026-12-26",
+  "last_code": "2027-01-01",
   "name": "Amanda Z",
   "lang": "en",
   "subs": 139000,
@@ -18635,6 +19556,16 @@
   "country": null,
   "avatar": "https://yt3.googleusercontent.com/EVNLkFYp1qaE93FCs_ETFqTyjPPdZyD_7S9XVEPbBH8--7BuaiOZL2rwo_DpPlRjnuJ2GQDK",
   "checked": "2026-12-29"
+ },
+ "UCirAGdthza68M9JkpkFC-9g": {
+  "codes": 1,
+  "last_code": "2026-12-27",
+  "name": "PopcornHack",
+  "lang": "de",
+  "subs": 3120,
+  "country": "Germany",
+  "avatar": "https://yt3.googleusercontent.com/Vreo0PAlkSCsrfPEY7TBhvCi03TGqV0KbqfnvUN9GNW7qY2ThrTXeznIJ1JIZUR2IrrL_kWq",
+  "checked": "2027-01-02"
  },
  "UCiuz8Aa0Qw8X4f0c1V5aaHg": {
   "codes": 1,
@@ -18725,7 +19656,7 @@
  },
  "UCjApWsq8D2TVnbDrKcBVU8w": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Kasix",
   "lang": "pl",
   "subs": 387000,
@@ -18745,7 +19676,7 @@
  },
  "UCjCJ2LaOIsPzOoXUTMDI3wg": {
   "codes": 1,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "Pitch Side",
   "lang": "en",
   "subs": 396000,
@@ -18773,6 +19704,16 @@
   "avatar": "https://yt3.googleusercontent.com/-7o0NC-NRkIrAUkEBrNlaBcTCmOvcQehoRE79MNXgS3_4KxMWbwIw6kp7aAAE2738TaEtk9MQg",
   "checked": "2026-12-29"
  },
+ "UCjETc3psT6i7B5z6S1Y3ojQ": {
+  "codes": 9,
+  "last_code": "2027-01-02",
+  "name": "Ham Radio Tube",
+  "lang": "en",
+  "subs": 81000,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/RRPKWZxHBnmOme7mETEKMDQCe7nbJ-5mpYkP4DIp1vJuC6IzVjODaT4Uqurw6VXIq3Vi0OOkwl4",
+  "checked": "2027-01-02"
+ },
  "UCjFrMtfk39rIQC-aH7Px8vQ": {
   "name": "FlowPoint",
   "lang": "en",
@@ -18791,7 +19732,7 @@
  },
  "UCjIXH24_Jv7USMjA-2EaV-A": {
   "name": "Blastz",
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "codes": 2,
   "lang": "fr",
   "subs": 70400,
@@ -18821,7 +19762,7 @@
  },
  "UCjLRXe92rRpXfbU--hIf1hA": {
   "codes": 6,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Henrique Negrão - Viagens",
   "lang": "pt",
   "subs": 6290,
@@ -18871,13 +19812,23 @@
  },
  "UCjR-qXtJ5JB2Kju_HPyl6qA": {
   "name": "Pêcheur De Trésors",
-  "last_code": "2026-12-25",
+  "last_code": "2027-01-01",
   "codes": 2,
   "lang": "fr",
   "subs": 711000,
   "country": "France",
   "avatar": "https://yt3.googleusercontent.com/qV_LjleNnGIbc9LBtUHsUBpUghjNpv43pYrXxWJazv6Mr_Rpq6vj1SaorZ-wkC6MSkATc2_L",
   "checked": "2026-12-29"
+ },
+ "UCjR9Z4t1kkqG9ErVfj_v6Ow": {
+  "codes": 6,
+  "last_code": "2027-01-02",
+  "name": "Alec Aagaard",
+  "lang": "en",
+  "subs": 6520,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/fCIxd6qmfe-r4mhx--rzJbcOieh2yR-0C-KLQjA45LGRkRitDihykB9-p4ZkBoJtAdLzBsWlLQ",
+  "checked": "2027-01-02"
  },
  "UCjXoUwUxjMjTN8DltztOfQA": {
   "name": "Le collectionneur",
@@ -18961,7 +19912,7 @@
  },
  "UCjeBgXnnfhKntCNMIfWqroQ": {
   "codes": 3,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "RidgeLife Ramblings",
   "lang": "en",
   "subs": 13000,
@@ -19105,7 +20056,7 @@
  },
  "UCjyEKx-H2e6O6kbe02Ne3bA": {
   "codes": 4,
-  "last_code": "2026-12-30",
+  "last_code": "2026-12-31",
   "name": "GLPWithOlivia",
   "lang": "en",
   "subs": 2490,
@@ -19138,6 +20089,16 @@
   "country": "India",
   "avatar": "https://yt3.googleusercontent.com/yGedknySw3Jso7jrL2JZ1kpGPhdXOSuoRn-mUPwRPz3Pto4HJ2K82EHlojHpgV2GFkuE3phf",
   "checked": "2027-01-01"
+ },
+ "UCk5_6BMG88yWc3YARv5uTbA": {
+  "codes": 7,
+  "last_code": "2027-01-01",
+  "name": "Amanda Kai",
+  "lang": "en",
+  "subs": 6880,
+  "country": "Canada",
+  "avatar": "https://yt3.googleusercontent.com/1WDbz0vNKdy9DUsYWxajMwBILS2tONAzQG1gwFWdiwJiLR5YOMz2DSCc4Cjt2K_NqISz28_LNg",
+  "checked": "2027-01-02"
  },
  "UCk5fFxZePtpX1QLM7edDsNA": {
   "codes": 2,
@@ -19238,6 +20199,16 @@
   "name": "CouponHerd",
   "lang": "en"
  },
+ "UCkQmObN7tBXzPQTQhlT704Q": {
+  "codes": 4,
+  "last_code": "2027-01-02",
+  "name": "Massimo Pietrobon gobbi",
+  "lang": "it",
+  "subs": 32200,
+  "country": "Italy",
+  "avatar": "https://yt3.googleusercontent.com/4Ov_aluCyWTbwTQmaftCFTtx2ORVY0XzawAUG-wknC3_dieHPgDtKehGQJJKv06gyKw3bwQH",
+  "checked": "2027-01-02"
+ },
  "UCkXfBtQwtVy8tHhdbIPOHFg": {
   "name": "LWS - Hébergement et Noms de domaine en France",
   "last_code": "2026-12-18",
@@ -19280,7 +20251,7 @@
  },
  "UCkiBIfFgUNep013zfmlbl_A": {
   "codes": 3,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Biley",
   "lang": "en",
   "subs": 58300,
@@ -19307,6 +20278,16 @@
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/h-JR3QzJ8wvitADDm9NzaZBT3inbx4GsZQTUWBe-96Uf9_Q6hl3f8kn5o2itUo9lao1aNoCK",
   "checked": "2026-12-29"
+ },
+ "UCkpD3gROusZrheHBDEfeS2Q": {
+  "codes": 5,
+  "last_code": "2026-12-26",
+  "name": "CAPO's Test Labor",
+  "lang": "xx",
+  "subs": 306,
+  "country": "Germany",
+  "avatar": "https://yt3.googleusercontent.com/Z45tBss1XdP3zBqtj4ETpQxmr3T7A0OItpaCHIVtoeMGDwdFc1LI1nH7Shp36mD1ORN_U9pawtk",
+  "checked": "2027-01-02"
  },
  "UCkry0N3iMPzDLUBr24i4fcQ": {
   "codes": 2,
@@ -19366,7 +20347,7 @@
  },
  "UCl4CMVPc-t1124lntAV760g": {
   "codes": 4,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "CORTES do CASTRINHO",
   "lang": "pt",
   "subs": 149000,
@@ -19386,7 +20367,7 @@
  },
  "UCl4dBTexl7wQLe421dJPTqw": {
   "name": "Julien le gone",
-  "last_code": "2026-12-28",
+  "last_code": "2027-01-01",
   "codes": 2,
   "lang": "fr",
   "subs": 24900,
@@ -19467,8 +20448,8 @@
   "checked": "2026-12-29"
  },
  "UClNsJrQDigVmy_JniakBPbg": {
-  "codes": 2,
-  "last_code": "2026-12-22",
+  "codes": 3,
+  "last_code": "2027-01-01",
   "name": "Calendario de descuentos / España",
   "lang": "es",
   "subs": 53,
@@ -19582,7 +20563,7 @@
  },
  "UClhEl4bMD8_escGCCTmRAYg": {
   "codes": 3,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "Kanał Zero",
   "lang": "pl",
   "subs": 2440000,
@@ -19592,7 +20573,7 @@
  },
  "UClj2hzTR0gl9VfZ9V6CM3kw": {
   "codes": 4,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Staiy",
   "lang": "de",
   "subs": 286000,
@@ -19712,7 +20693,7 @@
  },
  "UClwDILvML56GK5aS-ZxLAeA": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "ANTONIODESATADO",
   "lang": "es",
   "subs": 117000,
@@ -19767,6 +20748,16 @@
   "checked": "2026-12-29",
   "offers": 2
  },
+ "UCmAkU81iZ_wBgEOav_trpUg": {
+  "codes": 1,
+  "last_code": "2027-01-02",
+  "name": "HansumFella",
+  "lang": "en",
+  "subs": 577000,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/T1XSPR5M9bp0Fa5CGQ5Og8VH2nRyQaLaeus8gFu48afEWvH3NX5H8npivSA99cC9e1O3SdGsG_4",
+  "checked": "2027-01-02"
+ },
  "UCmC8TDTb8vvOQ3omnI7Qo8A": {
   "codes": 4,
   "last_code": "2026-12-07",
@@ -19779,7 +20770,7 @@
  },
  "UCmDo-abIkL9ZtgqyqF68mBA": {
   "codes": 4,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "The Sports Card Dad",
   "lang": "en",
   "subs": 26500,
@@ -19799,7 +20790,7 @@
  },
  "UCmHHd2w9YDxUBZf4545Sl0w": {
   "codes": 2,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Tateova15",
   "lang": "en",
   "subs": 30000,
@@ -19891,7 +20882,7 @@
  },
  "UCmPiIWAiyHXrg0hZHVG-QCQ": {
   "codes": 1,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-02",
   "name": "West Ham Network",
   "lang": "en",
   "subs": 31100,
@@ -19981,7 +20972,7 @@
  },
  "UCmZeLn_SjbvXrnl1Qx2nMAg": {
   "codes": 9,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "Henry's-Poke-Corner",
   "lang": "en",
   "subs": 6580,
@@ -20041,9 +21032,19 @@
   "avatar": "https://yt3.googleusercontent.com/rvfgQwI9PxzAuhFFYeZ_Uf970SVym0stzx8nKwtETXfvRKjIVayiYfXWl8izAk1rC5QsDTZraA",
   "checked": "2026-12-31"
  },
+ "UCmknr82dH88omFK3oew3AKQ": {
+  "codes": 3,
+  "last_code": "2026-12-31",
+  "name": "John Clarke Therapy",
+  "lang": "en",
+  "subs": 18500,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/yyRtutHb_DH1Bvc9psBeQCCMAl7oaNtIRbToY9SBdf_ecaqHg3PWrfpHby6EK11L3q7YFLqW1Q",
+  "checked": "2027-01-02"
+ },
  "UCmmVcfTOpnpyhep32H3wtig": {
   "codes": 9,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Andreia Keri",
   "lang": "pt",
   "subs": 19800,
@@ -20102,8 +21103,8 @@
   "checked": "2026-12-29"
  },
  "UCmxPnvGLzRVCMI_ZKDsrLnA": {
-  "codes": 1,
-  "last_code": "2026-12-22",
+  "codes": 5,
+  "last_code": "2027-01-01",
   "name": "Sconti su tutto! Italia",
   "lang": "it",
   "subs": 29,
@@ -20113,8 +21114,8 @@
   "offers": 1
  },
  "UCmzv6HEjiRiJGZVJ9IEgRNg": {
-  "codes": 1,
-  "last_code": "2026-12-06",
+  "codes": 2,
+  "last_code": "2027-01-02",
   "name": "Rabatowo PL",
   "lang": "pl",
   "subs": 3,
@@ -20142,6 +21143,16 @@
   "avatar": "https://yt3.googleusercontent.com/QskZMoCiQlnSn7vrNV0Y23DBpGpsQWFHdTfqC_2bwqmuSA7aXmprPYnphDgUNspZV-69_TG-Pw",
   "checked": "2026-12-29"
  },
+ "UCn1gJk4JxLLNWDVAewKQRJw": {
+  "codes": 2,
+  "last_code": "2027-01-01",
+  "name": "gattalunakimonoblu",
+  "lang": "it",
+  "subs": 17400,
+  "country": null,
+  "avatar": "https://yt3.googleusercontent.com/5Spp07GdF6VfkalVYE-0az96_1nAfbGJQvltP5aMUOxWbnkk5CG3JuuMKbLIcc6Mc2iI_SqIZA",
+  "checked": "2027-01-02"
+ },
  "UCn2EdmeaFMS67tBNP069rew": {
   "codes": 1,
   "last_code": "2026-12-31",
@@ -20154,7 +21165,7 @@
  },
  "UCn4dfcINwD3_z41IDFPsFcA": {
   "codes": 10,
-  "last_code": "2026-12-29",
+  "last_code": "2027-01-02",
   "name": "Chris Koerner on The Koerner Office Podcast",
   "lang": "en",
   "subs": 772000,
@@ -20214,7 +21225,7 @@
  },
  "UCn8P7r_O7j5Y8q__MExybMg": {
   "codes": 3,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Adventures with Lauren",
   "lang": "en",
   "subs": 6290,
@@ -20271,6 +21282,16 @@
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/oVjVP498JQ9lJJAJ4t4L-eMKOqHJGUNUSR8HgB05Fp6KCCCCGSPjDMkNQXIz8ibrbwDXFHUT1Q",
   "checked": "2026-12-31"
+ },
+ "UCnE2vJd4J7Ntbp5b-54VROw": {
+  "codes": 6,
+  "last_code": "2026-12-28",
+  "name": "Conversão Sem Limites",
+  "lang": "pt",
+  "subs": 29000,
+  "country": "Brazil",
+  "avatar": "https://yt3.googleusercontent.com/I5HX1ray_cXNzHEvQNhujryZBOCIGRAMInc76AkMDcffEP6ZOml61ueSxOdwAzb3kOng3WoLdbA",
+  "checked": "2027-01-02"
  },
  "UCnE3a_I070HMfpF4faqmIbQ": {
   "codes": 1,
@@ -20494,7 +21515,7 @@
  },
  "UCnetiRHPnIMBCm-yY4m69qA": {
   "codes": 2,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Dashcam Lessons",
   "lang": "en",
   "subs": 1010000,
@@ -20534,7 +21555,7 @@
  },
  "UCnkY14phCoqgqTuuUb3poCw": {
   "codes": 7,
-  "last_code": "2026-12-28",
+  "last_code": "2027-01-01",
   "name": "Viajero Poco Frecuente",
   "lang": "es",
   "subs": 123000,
@@ -20594,7 +21615,7 @@
  },
  "UCnwafXeJvjNzMttB1ptFPnQ": {
   "codes": 3,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Dave Cam",
   "lang": "en",
   "subs": 123000,
@@ -20604,9 +21625,9 @@
  },
  "UCnxubBCPlg0hHdZw_UehrTw": {
   "codes": 2,
-  "last_code": "2026-12-26",
+  "last_code": "2027-01-01",
   "name": "Rincón de Varo - Hardware & PC Gaming",
-  "lang": "nl",
+  "lang": "es",
   "subs": 512000,
   "country": "Spain",
   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kIs2owMY86gIEVSwzUvDM3XpuzfVAe1K_P3acR9fwlyN6_",
@@ -20664,7 +21685,7 @@
  },
  "UCo3n8Se4qvtw1gcoGD3oTPA": {
   "codes": 2,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Sate Fragrances",
   "lang": "pt",
   "subs": 181000,
@@ -20752,6 +21773,16 @@
   "avatar": "https://yt3.googleusercontent.com/ud42-3u0v1kziwTWbsdvbJsKnsCyl4oJ4QrsFEti7uVY1_j3MoCVCHKfP4jmsSHGyNkr8MRCxlQ",
   "checked": "2026-12-29"
  },
+ "UCoDm1e-XbIYvzmB4o5ilqkg": {
+  "codes": 3,
+  "last_code": "2026-12-30",
+  "name": "LikeADaisyInSpring",
+  "lang": "de",
+  "subs": 42300,
+  "country": "Germany",
+  "avatar": "https://yt3.googleusercontent.com/xWDrp-lAi-3CCIWVxxfn211iW4r55nWuwNT0NvneVFle1itbTsPMvbT9oIgYSLRBksGapfps",
+  "checked": "2027-01-02"
+ },
  "UCoEmV39pZ11KylB17ZwIxuA": {
   "codes": 1,
   "last_code": "2026-12-24",
@@ -20814,13 +21845,23 @@
  },
  "UCoSkzr1pXpt3d0jIxsc6ufw": {
   "codes": 1,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Skratch Gaming",
   "lang": "en",
   "subs": 16000,
   "country": "United Kingdom",
   "avatar": "https://yt3.googleusercontent.com/kC-hlRM4WxZ9nU_WKVGkpo2llZzpaKNMZ-silLAR9JYEYmXSt--sCvzH9nB8S3VfvaPxnxIF9w",
   "checked": "2026-12-29"
+ },
+ "UCoXGvAAGe6BcoyHThPqrdZw": {
+  "codes": 2,
+  "last_code": "2026-12-31",
+  "name": "Firewood In The Field",
+  "lang": "en",
+  "subs": 3790,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/ZydWnhuTNS_u-VrPLNslXanOnkwp5jqfFZ2RnfDZwIaGAlfD9EW22Gds64nZw0VLrAjsBWblIE0",
+  "checked": "2027-01-02"
  },
  "UCoXO6rUErNokkZt_BYCO2TA": {
   "codes": 2,
@@ -20843,9 +21884,19 @@
   "checked": "2026-12-31",
   "offers": 1
  },
+ "UCoaL2syOmXWxI6zUBt7YdRg": {
+  "codes": 1,
+  "last_code": "2027-01-02",
+  "name": "Vova Even",
+  "lang": "en",
+  "subs": 11400,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/mipHmX5zF3RLqMvILj2zOMpxDOmb6TgSJhUBgG747VyOh9K-PRKVb7K_DXriE_fLk49ZB8DYDm8",
+  "checked": "2027-01-02"
+ },
  "UCocZb0xawRZuE1CKpUvOM8A": {
   "codes": 3,
-  "last_code": "2026-12-28",
+  "last_code": "2027-01-01",
   "name": "Bronze To Mythic",
   "lang": "en",
   "subs": 20700,
@@ -20895,7 +21946,7 @@
  },
  "UCojcYttIeMKKZrYNzmY4WYw": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Murilo Moraes",
   "lang": "pt",
   "subs": 228000,
@@ -21016,7 +22067,7 @@
  },
  "UCou_foVGi73d9ieCelFUSUQ": {
   "codes": 6,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Megan Fox Unlocked",
   "lang": "en",
   "subs": 175000,
@@ -21127,8 +22178,8 @@
   "checked": "2026-12-31"
  },
  "UCp8bSLce5AG0SlJhfXeikHw": {
-  "codes": 6,
-  "last_code": "2026-12-30",
+  "codes": 7,
+  "last_code": "2027-01-01",
   "name": "Ms MuffinIsMyLovers",
   "lang": "en",
   "subs": 336000,
@@ -21178,7 +22229,7 @@
  },
  "UCpKbYKSW6peUUAN5KUtEhmw": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "BaleGG",
   "lang": "es",
   "subs": 345000,
@@ -21300,7 +22351,7 @@
  },
  "UCp_jSukjhHr7kDrasj5K8dA": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "DUDE",
   "lang": "en",
   "subs": 156000,
@@ -21489,8 +22540,8 @@
   "checked": "2026-12-29"
  },
  "UCq3SkLY1rWai3K9Wk8VHd9A": {
-  "codes": 1,
-  "last_code": "2026-12-30",
+  "codes": 2,
+  "last_code": "2027-01-01",
   "name": "WhatsTheDeal | Codici sconto",
   "lang": "it",
   "subs": 1,
@@ -21500,8 +22551,8 @@
  },
  "UCq4CB1Vxa-tcGmvEjEyOQwg": {
   "name": "Le Meilleur de la Santé",
-  "last_code": "2026-12-09",
-  "codes": 4,
+  "last_code": "2027-01-01",
+  "codes": 5,
   "lang": "fr",
   "subs": 42,
   "country": null,
@@ -21520,7 +22571,7 @@
  },
  "UCq6VFHwMzcMXbuKyG7SQYIg": {
   "codes": 1,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "penguinz0",
   "lang": "en",
   "subs": 18300000,
@@ -21580,7 +22631,7 @@
  },
  "UCqF2Ybjv79d5rjUVlOEhuYQ": {
   "name": "FAMILY FOREVER",
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "codes": 7,
   "lang": "fr",
   "subs": 101000,
@@ -21679,6 +22730,16 @@
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/8VEW31kR3Q0EC4zzGdgB8s07QLAnYI9Q6-KLIf_9Jifoz0WjvShiaNLv6Nn88b2UAL-cPod79P4",
   "checked": "2026-12-30"
+ },
+ "UCqNWIjadyWtPAG_68Bx5qdw": {
+  "codes": 3,
+  "last_code": "2027-01-02",
+  "name": "DigitPharm",
+  "lang": "fr",
+  "subs": 116,
+  "country": "France",
+  "avatar": "https://yt3.googleusercontent.com/ab4lQkN8OY5PVPlalugeziVo3-Oq2byQG6X7ID1fTyH8hp2_x98DRBnjLv38lKxHUUZ2Ver5gvs",
+  "checked": "2027-01-02"
  },
  "UCqPNuJUqqn9QBZiq1QEW_UA": {
   "codes": 7,
@@ -21804,7 +22865,7 @@
  },
  "UCqfANd8RDXTcQddXMwwgUmA": {
   "codes": 3,
-  "last_code": "2026-12-29",
+  "last_code": "2027-01-02",
   "name": "Louis-San",
   "lang": "fr",
   "subs": 1590000,
@@ -21815,7 +22876,7 @@
  },
  "UCqfDWDo5eBlOg0RB7UX-YHQ": {
   "codes": 5,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Clark HELLSCREAM",
   "lang": "en",
   "subs": 32800,
@@ -21835,7 +22896,7 @@
  },
  "UCqi_-IGx8rbugVXEdZY5jog": {
   "codes": 10,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Luis Jordao",
   "lang": "pt",
   "subs": 754000,
@@ -21852,6 +22913,16 @@
   "country": "Italy",
   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_lFfDEfx4k69arwox2Bvsfbqmbtu3LDCg_yEego7dE9mQ",
   "checked": "2026-12-29"
+ },
+ "UCqmLZjKRqttIhZrImRuOwaw": {
+  "codes": 9,
+  "last_code": "2026-12-31",
+  "name": "영캠핑 Young Camping",
+  "lang": "en",
+  "subs": 138000,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/-aa7nfXV3PUHDJbRyQy0uBOt7SZhxPsuMgmrmWhYGhDxY4roiAOC6PDnpILFNrs2jatK7l_euxg",
+  "checked": "2027-01-02"
  },
  "UCqqB7D8kbV0JmzduwRWNSDA": {
   "name": "Club Reduc",
@@ -22051,7 +23122,7 @@
  },
  "UCrIbkyKOnr5mvohTS5ZuB5w": {
   "codes": 3,
-  "last_code": "2026-12-29",
+  "last_code": "2027-01-02",
   "name": "kliperek FUT",
   "lang": "pl",
   "subs": 29900,
@@ -22161,8 +23232,8 @@
   "checked": "2026-12-29"
  },
  "UCraWwYHvHYimjg3V8D1Xajg": {
-  "codes": 11,
-  "last_code": "2026-12-28",
+  "codes": 12,
+  "last_code": "2027-01-01",
   "name": "Glitter Fallout",
   "lang": "en",
   "subs": 17400,
@@ -22172,7 +23243,7 @@
  },
  "UCrgGz4gZxWu77Nw5RXcxlRg": {
   "codes": 3,
-  "last_code": "2026-12-05",
+  "last_code": "2027-01-01",
   "name": "Josh Mayer ",
   "lang": "en",
   "subs": 364000,
@@ -22192,7 +23263,7 @@
   "offers": 1
  },
  "UCrklARFd_stLNsycvWyTtSg": {
-  "codes": 5,
+  "codes": 4,
   "last_code": "2026-12-23",
   "name": "Jhonier Gomez",
   "lang": "es",
@@ -22364,6 +23435,15 @@
   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mx7O2YwAI5fG5xBEVMCm70GYQGvNoeCza5EpmNjPU7IcA",
   "checked": "2026-12-29"
  },
+ "UCs816z55vb2QJyT7lAoxDDw": {
+  "name": "Watch & Learn Tutorials",
+  "lang": "en",
+  "offers": 1,
+  "subs": 13100,
+  "country": null,
+  "avatar": "https://yt3.googleusercontent.com/J_4pGb5ACpzt94a8k0Yye6Iath1QJIhN0dPCIYTASEuGviNMG3oKq1o1YbjUkKFeLg_baPy0RQ",
+  "checked": "2027-01-02"
+ },
  "UCs8VL5tQ3SV9V-8bJFLFpLQ": {
   "codes": 1,
   "last_code": "2026-12-28",
@@ -22417,8 +23497,8 @@
   "offers": 1
  },
  "UCsAfSZVt2INygMjzftOoHrA": {
-  "codes": 3,
-  "last_code": "2026-12-19",
+  "codes": 4,
+  "last_code": "2027-01-02",
   "name": "ColorMePynk",
   "lang": "en",
   "subs": 112000,
@@ -22428,7 +23508,7 @@
  },
  "UCsE77OSgNoyszM7a2UxUbcA": {
   "codes": 6,
-  "last_code": "2026-12-29",
+  "last_code": "2027-01-01",
   "name": "Rosati",
   "lang": "es",
   "subs": 31600,
@@ -22559,7 +23639,7 @@
  },
  "UCsiBPI5gBens9nhs8K6CJFw": {
   "name": "Franconen",
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "codes": 3,
   "lang": "fr",
   "subs": 29000,
@@ -22579,7 +23659,7 @@
  },
  "UCsm6EOn4Qdbk6lchMolxS7A": {
   "codes": 2,
-  "last_code": "2026-12-23",
+  "last_code": "2026-12-31",
   "name": "Marketing Island",
   "lang": "en",
   "subs": 45000,
@@ -22596,6 +23676,16 @@
   "avatar": "https://yt3.googleusercontent.com/A3BpGqL6TLtFs_bInd2JYC8lcrWO8ICblsSkrS2yLkpkgpTNRUv-SgWJQVYGu2GAj46rVvuQ2os",
   "checked": "2026-12-30",
   "offers": 1
+ },
+ "UCso6iZqfrZN5uLxv-Hw4QnA": {
+  "codes": 1,
+  "last_code": "2027-01-01",
+  "name": "Wild Touring",
+  "lang": "en",
+  "subs": 139000,
+  "country": "Australia",
+  "avatar": "https://yt3.googleusercontent.com/vsnV62CjZw9mwYb-Y92YEVWA49DYyFZ9dWJsUyQq4tqUeMuqDsM4FdPbjSlpyCNU_TPrLeeC",
+  "checked": "2027-01-02"
  },
  "UCspQO_jFflIo-GCdsx75TQQ": {
   "codes": 2,
@@ -22626,6 +23716,16 @@
   "country": null,
   "avatar": "https://yt3.googleusercontent.com/pJQyn-C4wSTcYqXUmB2c2upkaj0dwYtj53aCYFy6YZT4Zjbv9aKTStD7eUXtdbu7kUkRAJpXCA",
   "checked": "2026-12-29"
+ },
+ "UCt-GYWLmD36bwYFVnuf3ALw": {
+  "codes": 2,
+  "last_code": "2027-01-01",
+  "name": "Filipe Teixeira",
+  "lang": "en",
+  "subs": 67800,
+  "country": null,
+  "avatar": "https://yt3.googleusercontent.com/dAu9MPt6JVEEVZApAeV0g1iHV5YVpNQn-Fgdu71mm9Qq8nfJ5VTA1wWVIaCxXJunzSrNfPrW",
+  "checked": "2027-01-02"
  },
  "UCt0lQA1WEr8WfqS3I32e8eA": {
   "codes": 2,
@@ -22709,7 +23809,7 @@
  },
  "UCt8ZeGlv3VM8jLYO_EoDMPw": {
   "codes": 3,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Jake Asman",
   "lang": "en",
   "subs": 126000,
@@ -22811,7 +23911,7 @@
  },
  "UCtJTqwX2h8MiuFWd6dsyzbw": {
   "codes": 1,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "CSYON",
   "lang": "de",
   "subs": 1110000,
@@ -23068,8 +24168,8 @@
   "checked": "2026-12-31"
  },
  "UCtwRZW7MPTPiqz5NhwbNZdg": {
-  "codes": 4,
-  "last_code": "2026-12-31",
+  "codes": 6,
+  "last_code": "2027-01-01",
   "name": "MyBestSim",
   "lang": "pl",
   "subs": 6,
@@ -23079,7 +24179,7 @@
  },
  "UCtzJ6l6pgniBj_GDDhN-BYw": {
   "codes": 2,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Crazy Sock Lady",
   "lang": "en",
   "subs": 93200,
@@ -23106,6 +24206,26 @@
   "country": "United Kingdom",
   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mALu0BGETli3owG-z2UWv70OoqjKruDR69pZUxHmmg4g",
   "checked": "2026-12-29"
+ },
+ "UCu19SfaX6l8Nlev6FQsToSg": {
+  "codes": 14,
+  "last_code": "2027-01-01",
+  "name": "Majin Cyril",
+  "lang": "fr",
+  "subs": 22000,
+  "country": "France",
+  "avatar": "https://yt3.googleusercontent.com/XplVl1ymYGNf0CVGXZfGJsD8NndRShSvTkoFc085YuczAS9p6TNHeNTEInI4X1xPiFscYybaYA",
+  "checked": "2027-01-02"
+ },
+ "UCu3Wc2GlCpyxGmX7N0EO5NQ": {
+  "codes": 15,
+  "last_code": "2027-01-02",
+  "name": "SYD and MACKY",
+  "lang": "en",
+  "subs": 134000,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_l5TJS0omAXWY-GlZJzTFwvnfwGuZROEKpbSR1--bm4iwI",
+  "checked": "2027-01-02"
  },
  "UCu3XzDgOzgSkTh5p_awZZeA": {
   "codes": 4,
@@ -23136,16 +24256,6 @@
   "country": "United Kingdom",
   "avatar": "https://yt3.googleusercontent.com/KmYTk4wG2kYZUdxO7_uzxUKIJvCTdghNz_3Dm8wT0N_d7XKFAmooMnuP-4p_0Kfwo2v6xSAGzg",
   "checked": "2026-12-30"
- },
- "UCu92LZX6jvstG5x9augYoHQ": {
-  "codes": 1,
-  "last_code": "2026-12-30",
-  "name": "Luxodancer",
-  "lang": "es",
-  "subs": 5,
-  "country": "France",
-  "avatar": "https://yt3.googleusercontent.com/ttRqNo5D1N9V6i3T2_EQGy2beQqZ9LL32R8x5y3RByKYq7VNtf0OybjXFYJzxwLFQ-vKzMJRQg",
-  "checked": "2027-01-01"
  },
  "UCu9MINYS18qM1WOc7Qm3uXg": {
   "codes": 7,
@@ -23219,7 +24329,7 @@
  },
  "UCuKqz5bQKjn3QO4SszBkfvA": {
   "codes": 4,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-02",
   "name": "PokeChuck",
   "lang": "en",
   "subs": 9650,
@@ -23236,6 +24346,17 @@
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/b4X9RKeGGhvJOG2UQXB166MI_5mEbsfODg2g__00Cf451IctZbGRfURZLlwpNDu_ll5gGGQHhQ",
   "checked": "2027-01-01"
+ },
+ "UCuOq53m53mLJ7IABXTKVo9g": {
+  "codes": 1,
+  "last_code": "2026-12-17",
+  "name": "Gentiluomo Digitale",
+  "lang": "it",
+  "offers": 1,
+  "subs": 119000,
+  "country": "Italy",
+  "avatar": "https://yt3.googleusercontent.com/n9SqcxTNMyNYaxkPAYyvpNK1CN9z0ElNvIX5dquv0uZjpgGt0b-YDPs_HsxUhbXPj3MfveVKs7A",
+  "checked": "2027-01-02"
  },
  "UCuPZo8W3KuLtzV_5SsAymVA": {
   "codes": 3,
@@ -23409,7 +24530,7 @@
  },
  "UCulle1dnTSh1pzhLUXfYO1g": {
   "codes": 3,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "SANDCAST Media",
   "lang": "en",
   "subs": 9800,
@@ -23418,8 +24539,8 @@
   "checked": "2026-12-29"
  },
  "UCunRm2KdisrQOeVTMORJQCw": {
-  "codes": 4,
-  "last_code": "2026-12-29",
+  "codes": 5,
+  "last_code": "2027-01-01",
   "name": "Joshua And Brenda",
   "lang": "en",
   "subs": 3230,
@@ -23457,6 +24578,16 @@
   "country": "Philippines",
   "avatar": "https://yt3.googleusercontent.com/Kh2mgy8NqycyhrUX3pEpYazQw_7DvPyTTwS8YoPZOxrTQJGLK8dGVm5snEzbOBPDf8CR-Vzq",
   "checked": "2026-12-31"
+ },
+ "UCura5JPb8QkzXrMfAxq4Ssw": {
+  "codes": 5,
+  "last_code": "2026-12-31",
+  "name": "Niekryty Krytyk",
+  "lang": "pl",
+  "subs": 1610000,
+  "country": null,
+  "avatar": "https://yt3.googleusercontent.com/2FS83nr4Wz9hMtudsb0rou15z7RRXwcMOIpyHRxRBVE86xBjlGX8qsR36TDe11bl9TkVDxiqKQ",
+  "checked": "2027-01-02"
  },
  "UCuuI8dGxxxm7TIVLWJvkUzA": {
   "codes": 1,
@@ -23539,8 +24670,8 @@
   "checked": "2026-12-29"
  },
  "UCv6mTV4iQMOeixAWz47bP4Q": {
-  "codes": 5,
-  "last_code": "2026-12-30",
+  "codes": 7,
+  "last_code": "2027-01-02",
   "name": "Comparic Giełda",
   "lang": "pl",
   "subs": 24600,
@@ -23558,6 +24689,16 @@
   "avatar": "https://yt3.googleusercontent.com/gu4SAG5aTP3ycYn0IJg_EVnnnMbMMjVJS-I1csg7pk2t9cb3NiVld_fv79DmRR88jUjL3Hgzbw",
   "checked": "2026-12-31"
  },
+ "UCvAKYkiGBfPyYdfStKhT1AQ": {
+  "codes": 1,
+  "last_code": "2027-01-01",
+  "name": "Inside Texas Football",
+  "lang": "en",
+  "subs": 35200,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/JL5xjnjM6gkvpHKVmpb471JsCkvmDqKQdOf9K5jIjfElxTCIWdQJqWLhSnw_sBM9qwBr6KLlhQ",
+  "checked": "2027-01-02"
+ },
  "UCvDMcoAyjVmfUAUSQxvgSvw": {
   "codes": 1,
   "last_code": "2026-12-31",
@@ -23570,7 +24711,7 @@
  },
  "UCvEOWe12jSpkBBUjPqBIVNQ": {
   "codes": 11,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "A Girl With Planz",
   "lang": "en",
   "subs": 6150,
@@ -23728,7 +24869,7 @@
  },
  "UCvQcgQDoEP8gN1q5fTl-USA": {
   "codes": 2,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Exponiendo la verdad",
   "lang": "es",
   "subs": 548000,
@@ -23757,8 +24898,8 @@
   "checked": "2026-12-29"
  },
  "UCvVLbpsshZKH32Yb-5ndcUw": {
-  "codes": 4,
-  "last_code": "2026-12-30",
+  "codes": 2,
+  "last_code": "2026-12-28",
   "name": "La Lista di Controllo",
   "lang": "it",
   "subs": 7,
@@ -23768,7 +24909,7 @@
  },
  "UCvWMB_Xmh30isBAdV_gJP4A": {
   "codes": 5,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "Henrique Cardoso",
   "lang": "pt",
   "subs": 143000,
@@ -23824,7 +24965,7 @@
  },
  "UCvb_3WrGri7dqKP2j-EvcDA": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Mateusz Krawczyk",
   "lang": "pl",
   "subs": 452000,
@@ -23834,7 +24975,7 @@
  },
  "UCvcih5eDY0BUvybDA1NillA": {
   "codes": 2,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "The Sarah Klassen Channel",
   "lang": "en",
   "subs": 62900,
@@ -23864,9 +25005,9 @@
  },
  "UCvkj7njYfEqLqd37Sqt7lqQ": {
   "codes": 1,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "MONICA JIMENEZ LIFE",
-  "lang": "xx",
+  "lang": "es",
   "subs": 43200,
   "country": "Spain",
   "avatar": "https://yt3.googleusercontent.com/ikHRH-4awEjvsMJYMxXtH0HlCBZ5j2ncX5MLytvaK_spB_LlYMzHqqsCtdCJpvgMNSuJdmaj-YY",
@@ -23898,11 +25039,11 @@
   "last_code": "2026-12-23",
   "name": "Some More News",
   "lang": "en",
-  "offers": 1,
   "subs": 943000,
   "country": "United States",
   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_m_Cu96UUP-JF3NEL0jxvAUnnhXDplEEQr7IWO8NKG3-g",
-  "checked": "2027-01-01"
+  "checked": "2027-01-01",
+  "offers": 1
  },
  "UCvlyYrxDaz5sPwhJJy_WSTQ": {
   "name": "Hugo Boué 李果",
@@ -23916,7 +25057,7 @@
  },
  "UCvmHvwM47f_iXwN1KMtG-ig": {
   "name": "Digitiz Business",
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "codes": 10,
   "lang": "fr",
   "subs": 221,
@@ -24188,11 +25329,15 @@
   "codes": 1,
   "last_code": "2026-12-14",
   "name": "Tiwari ji ",
-  "lang": "en"
+  "lang": "en",
+  "subs": 1,
+  "country": null,
+  "avatar": "https://yt3.googleusercontent.com/84Uvr5_-8kBMQEGKir3p7u8N2CvsXpuSx_mafu0HKWbdPGbEjLJFbZeowGAZkC7PV6Hgaa14",
+  "checked": "2027-01-02"
  },
  "UCwUiOTf26Vn0TK51IqQeBrA": {
   "codes": 4,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Jedediah Bila",
   "lang": "en",
   "subs": 202000,
@@ -24221,8 +25366,8 @@
   "checked": "2026-12-31"
  },
  "UCwVTdnehf1xXZ-dZjD_MdQg": {
-  "codes": 1,
-  "last_code": "2026-12-18",
+  "codes": 3,
+  "last_code": "2027-01-01",
   "name": "Rafa l Cupom de desconto",
   "lang": "pt",
   "subs": 81,
@@ -24312,8 +25457,8 @@
   "checked": "2026-12-29"
  },
  "UCwlWOJlp9jN2xNwFVajxhvw": {
-  "codes": 1,
-  "last_code": "2026-12-28",
+  "codes": 2,
+  "last_code": "2027-01-02",
   "name": "Pop the Coupon",
   "lang": "en",
   "subs": 238,
@@ -24342,6 +25487,16 @@
   "avatar": "https://yt3.googleusercontent.com/U7walCSETCsHF4NEcq-yez6qtb0Wnb7TJUiqjCBLLDZ8kKl7rdzy2RoLYfT2AvxpUrTwri72qVA",
   "checked": "2026-12-29"
  },
+ "UCwo3E2gEpnmmrGM2oeBi-dg": {
+  "codes": 2,
+  "last_code": "2027-01-02",
+  "name": "Sylwia Yoga",
+  "lang": "pl",
+  "subs": 35400,
+  "country": "Poland",
+  "avatar": "https://yt3.googleusercontent.com/VwSD8Nrd4EnnoHSFZZwxGgwSy0omPcHl87lShd0w_dmdZ1H92G_1gbwUigatWuCQPJmwl986u5U",
+  "checked": "2027-01-02"
+ },
  "UCwoIgZfV1OiLGOABWAO6y0A": {
   "codes": 4,
   "last_code": "2026-12-28",
@@ -24362,9 +25517,19 @@
   "avatar": "https://yt3.googleusercontent.com/kkyZa5z3ANtdGRnQooL0Q5PReZZ8xM6xQB_96e1k-rgdbiZwxLCfUXct0SXqRlVQ_4Thl9qW",
   "checked": "2026-12-29"
  },
+ "UCwqffkG2hE09XcrAchf8gGA": {
+  "codes": 1,
+  "last_code": "2026-12-31",
+  "name": "NProvince",
+  "lang": "en",
+  "subs": 23900,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/MPBaVx-q4o6JrHyOxT47ZHSd9LlohMAxrdCk4u1yN8WKX_LfSPEltlcQH7RFnLdft7YXoL5D",
+  "checked": "2027-01-02"
+ },
  "UCwqq-9bXiDQTVhDlqpOHwfQ": {
-  "codes": 6,
-  "last_code": "2026-12-29",
+  "codes": 17,
+  "last_code": "2027-01-02",
   "name": "Best Discount Code",
   "lang": "en",
   "subs": 5,
@@ -24394,7 +25559,7 @@
  },
  "UCx0KybPrTm5UdM-ACh2jTzw": {
   "name": "lebonflavio",
-  "last_code": "2026-12-20",
+  "last_code": "2027-01-01",
   "codes": 1,
   "lang": "fr",
   "subs": 152000,
@@ -24424,7 +25589,7 @@
  },
  "UCx3mFBffakJXaxeIlSONANg": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Kordian Borowiak",
   "lang": "pl",
   "subs": 50400,
@@ -24434,7 +25599,7 @@
  },
  "UCx3xk1SOPqlwzfYHqDMyXgg": {
   "codes": 1,
-  "last_code": "2026-12-29",
+  "last_code": "2027-01-01",
   "name": "Fixed Formulas",
   "lang": "en",
   "subs": 34400,
@@ -24459,14 +25624,24 @@
   "lang": "en"
  },
  "UCx4ZNnlh5Jl4vrI_gHxTs1g": {
-  "codes": 2,
-  "last_code": "2026-12-22",
+  "codes": 5,
+  "last_code": "2027-01-01",
   "name": "Rabattix",
   "lang": "de",
   "subs": 12,
   "country": "Germany",
   "avatar": "https://yt3.googleusercontent.com/RW570or78nroMVAc_h3Lxjh1997vB3KIIlpNllZqLHgzqZ4pjeQZtikbx4a92Sh3nSq0AfBZEA",
   "checked": "2026-12-29"
+ },
+ "UCx9juojfUZ25i5d0159tqkA": {
+  "codes": 1,
+  "last_code": "2027-01-01",
+  "name": "Jen Legg Sews",
+  "lang": "en",
+  "subs": 2630,
+  "country": "United Kingdom",
+  "avatar": "https://yt3.googleusercontent.com/4Ns-YDkbKnb_oijvoBEVDT5Esbii-v0nxTAOiSyxveMta-yymJggrs8PeHiIHcoijDniWl9cDQ",
+  "checked": "2027-01-02"
  },
  "UCxArPyCfU2XKt14y7yzU3_w": {
   "codes": 3,
@@ -24541,7 +25716,7 @@
  },
  "UCxIcXSu10PDY8JBNfbYqjsg": {
   "codes": 8,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-02",
   "name": "MimikBrew",
   "lang": "en",
   "subs": 15000,
@@ -24578,6 +25753,16 @@
   "country": "Brazil",
   "avatar": "https://yt3.googleusercontent.com/86xMinLnUanNC4hZWJiJr5VEPLZchz_tjT_na98fzYnMi6X5MFELWiQEL33Fn3Fd8EeHG0LEtA",
   "checked": "2026-12-29"
+ },
+ "UCxOwiRkms9atuVFiYORU9SA": {
+  "codes": 1,
+  "last_code": "2026-12-31",
+  "name": "Lois & Morgaine Davidson Art",
+  "lang": "en",
+  "subs": 139000,
+  "country": null,
+  "avatar": "https://yt3.googleusercontent.com/ai7R2PpMJAiUQ2XElrRz37DBz26AwxL0A0WcwOLbKXwrwmAkDsUhheGjgEbVX9r5DM35tFsG5-w",
+  "checked": "2027-01-02"
  },
  "UCxQCv15A2Sx3s3begveQf7w": {
   "codes": 17,
@@ -24656,14 +25841,15 @@
   "checked": "2026-12-31"
  },
  "UCxZZCfJohaloPldKKwVObeg": {
-  "codes": 16,
-  "last_code": "2026-12-28",
+  "codes": 17,
+  "last_code": "2027-01-01",
   "name": "Ciara O Doherty",
   "lang": "en",
   "subs": 259000,
   "country": "Ireland",
   "avatar": "https://yt3.googleusercontent.com/T1C5bqAsDbj7XA2piprNI-s46wraYw0abgQuakmOdwE6U1fZBbjAqyDJ49X5pjgEu-kpOXsJYA",
-  "checked": "2026-12-29"
+  "checked": "2026-12-29",
+  "offers": 2
  },
  "UCxaW7zwRupQmHvRTVpi10PA": {
   "codes": 1,
@@ -24677,7 +25863,7 @@
  },
  "UCxbltZV6j0uv78MGdudCwzA": {
   "codes": 2,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Nancy Badillo",
   "lang": "en",
   "subs": 265000,
@@ -24697,7 +25883,7 @@
  },
  "UCxfr3b8IuHSzu22UHnAvHWg": {
   "codes": 1,
-  "last_code": "2027-01-01",
+  "last_code": "2027-01-02",
   "name": "MoistCr1TiKaL Gaming",
   "lang": "en",
   "subs": 1170000,
@@ -24737,7 +25923,7 @@
  },
  "UCxkIzPnPzWLz4IeuxIROflg": {
   "codes": 6,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Travis Marziani",
   "lang": "en",
   "subs": 505000,
@@ -24754,6 +25940,16 @@
   "country": "Brazil",
   "avatar": "https://yt3.googleusercontent.com/JTgRVP3AUq10nPTvOVUYEfXOktLy3HNEo2FL_7X7nGY7lcmtOL0kYrZC5AgeivXyK7TBK3wC",
   "checked": "2026-12-29"
+ },
+ "UCxqvpId-PC6OrhJk13r1Fjw": {
+  "codes": 1,
+  "last_code": "2027-01-01",
+  "name": "Jayhuahua",
+  "lang": "en",
+  "subs": 13800,
+  "country": "United Kingdom",
+  "avatar": "https://yt3.googleusercontent.com/yHM5tF3_ZeA0NjNnWvILpQdmjuyilhI6WZxaGr0MSu5HllVncgPBLbEBwWdLhw_eFY4xCQtf",
+  "checked": "2027-01-02"
  },
  "UCxvlDPkWRZ7b6C6JDZwx7xA": {
   "codes": 2,
@@ -24785,6 +25981,26 @@
   "avatar": "https://yt3.googleusercontent.com/lKCZCijKE0rLicOOW7NafnDKQNGZWe_V-GmXARyQLmo4qcqe-ZIuNmBmr4amfZCdAH3XRbouag",
   "checked": "2026-12-30",
   "offers": 2
+ },
+ "UCxzJ2E_G47TYSlkmrVYBXuQ": {
+  "codes": 1,
+  "last_code": "2027-01-02",
+  "name": "John opina ",
+  "lang": "es",
+  "subs": 40700,
+  "country": "Spain",
+  "avatar": "https://yt3.googleusercontent.com/mBqcW7_i2-ccoIfVqednvvY-DK586ZPP-Nl9BTZXLE56aVu7ZAomIcviL5Y8mu5WcAd-XJEE",
+  "checked": "2027-01-02"
+ },
+ "UCxzKBZ0NUegddjdUzi_TGOA": {
+  "codes": 3,
+  "last_code": "2027-01-01",
+  "name": "Ben Glasscock",
+  "lang": "en",
+  "subs": 3680,
+  "country": "United Kingdom",
+  "avatar": "https://yt3.googleusercontent.com/sbbudQRt2FbtRf2kcN9RXW6fS9oMOZc77xOn0Gj3epKPbnb8q4kg_TIj-0MHTnm9ninOpOU3",
+  "checked": "2027-01-02"
  },
  "UCy3pY1qePQwGrvbHwAn1gJA": {
   "name": "KRL STREAM - LIVE",
@@ -24838,7 +26054,7 @@
  },
  "UCy9adZwBbh1wg2O9IBWe1hQ": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "OLAVO É DO CARVALHO",
   "lang": "pt",
   "subs": 895000,
@@ -24858,7 +26074,7 @@
  },
  "UCyC66aMziLEPbAsxWyIZURw": {
   "codes": 2,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "ITS DOM",
   "lang": "en",
   "subs": 207000,
@@ -24989,7 +26205,7 @@
  },
  "UCyOJzQzyDGihKpTO3-zyhYg": {
   "codes": 2,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "WoolieVersus",
   "lang": "en",
   "subs": 210000,
@@ -25010,7 +26226,7 @@
  },
  "UCyRnVNtJYhAFZP1xOTPAL4Q": {
   "codes": 3,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "AKRAMJUNIOR DAILY",
   "lang": "fr",
   "subs": 1060000,
@@ -25030,7 +26246,7 @@
  },
  "UCyVRM0jauULVnkbccmrubuw": {
   "name": "Conjureuse",
-  "last_code": "2026-12-28",
+  "last_code": "2027-01-01",
   "codes": 4,
   "lang": "fr",
   "subs": 153000,
@@ -25091,7 +26307,7 @@
  },
  "UCycz9L31thir8VSrVbve5Mw": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "ANDREA LONGONI ⚽️ Calcio",
   "lang": "it",
   "subs": 36200,
@@ -25101,7 +26317,7 @@
  },
  "UCyd4cEy-XrFqCpkv2Wm59ig": {
   "name": "Splinter VOD - League of Legends",
-  "last_code": "2026-12-29",
+  "last_code": "2027-01-01",
   "codes": 1,
   "lang": "fr",
   "subs": 25900,
@@ -25118,6 +26334,16 @@
   "country": "France",
   "avatar": "https://yt3.googleusercontent.com/ymvBV57EFZEGm3h2i2ZrLjCTl9XyEIKJ0-fGWuO7K_WbipZCwkz6QBayash2roxNcWAt3YCM",
   "checked": "2026-12-29"
+ },
+ "UCyezWPTtOHeaeMrAZXeBkjw": {
+  "codes": 1,
+  "last_code": "2027-01-01",
+  "name": "JorgeMiota",
+  "lang": "es",
+  "subs": 2110,
+  "country": "Spain",
+  "avatar": "https://yt3.googleusercontent.com/m00NTPfeBuAGxtTGBFi3dAVEDPE8Y1fzswpqQAz0RTkx0bBOsQV68CH24n7tEUjbiMGM9hC4",
+  "checked": "2027-01-02"
  },
  "UCyf0SCaSGhKpvI_azfvidUw": {
   "codes": 2,
@@ -25203,7 +26429,7 @@
  },
  "UCynBnQfxQDioEKTGxk6g5rA": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Adrian Piedra en Clash Royale",
   "lang": "es",
   "subs": 307000,
@@ -25243,7 +26469,7 @@
  },
  "UCyvfQ7mtHGP14349D6WgXYg": {
   "codes": 41,
-  "last_code": "2026-12-29",
+  "last_code": "2027-01-01",
   "name": "Sharida M",
   "lang": "en",
   "subs": 84800,
@@ -25303,7 +26529,7 @@
  },
  "UCz7i3TMKGv_mrf-4eiorviQ": {
   "name": "Daphné Blt",
-  "last_code": "2026-12-26",
+  "last_code": "2027-01-02",
   "codes": 6,
   "lang": "fr",
   "subs": 107000,
@@ -25343,7 +26569,7 @@
  },
  "UCzDO_X1iGrKIOGtNuY5iEkA": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-01",
   "name": "Carlos Rubio",
   "lang": "es",
   "subs": 161000,
@@ -25383,7 +26609,7 @@
  },
  "UCzH60ksnMwDrMz3YmDHUJ0w": {
   "codes": 3,
-  "last_code": "2026-12-30",
+  "last_code": "2027-01-01",
   "name": "Nikki Gets Fit",
   "lang": "en",
   "subs": 179000,
@@ -25401,6 +26627,16 @@
   "avatar": "https://yt3.googleusercontent.com/Mz5nxql1rkdNQpYGKawNGOhSOB_etTA6tSz96QVjwe8AqTw3SZDk03gtRhI1jpXhFW8ddbdrpiI",
   "checked": "2026-12-29"
  },
+ "UCzJRMjpexzGsk-anW-fEoag": {
+  "codes": 2,
+  "last_code": "2027-01-01",
+  "name": "50k Points",
+  "lang": "en",
+  "subs": 1160,
+  "country": "United States",
+  "avatar": "https://yt3.googleusercontent.com/cR5iUWRs-vwsYa0KVgtx9-EZt43vPrBJ0XV0WbwqQVa_KyXvYTwcZqddb8TTljpclMjgaY5Q",
+  "checked": "2027-01-02"
+ },
  "UCzL2Zg3ac1V_5AqBPcNHfEw": {
   "codes": 3,
   "last_code": "2026-12-28",
@@ -25411,9 +26647,19 @@
   "avatar": "https://yt3.googleusercontent.com/edxzrJTiJpAxQ0KzgMa0acDZnvG25lHTGj4xumRSeMeZn7_O9Q6WQqMi_i8Fxg9opHQnmZlBGw",
   "checked": "2026-12-29"
  },
+ "UCzMq2HfkiG36vYOzA2mNUxg": {
+  "codes": 6,
+  "last_code": "2027-01-01",
+  "name": "ocram1993",
+  "lang": "it",
+  "subs": 4670,
+  "country": "Italy",
+  "avatar": "https://yt3.googleusercontent.com/Qc7Pqb38FtOnXD955yneZomM_UzdoUJcnHTn5SlRpukSJOQVrJ3Pqnxv_tot4ga3BZ-f6ioF",
+  "checked": "2027-01-02"
+ },
  "UCzNQun1Ee4ooGI2bUl4dTlA": {
   "codes": 4,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "Me Dá Cupom",
   "lang": "pt",
   "subs": 22600,
@@ -25456,7 +26702,7 @@
  },
  "UCzSn2NDLngzhEnLNI9yZZaQ": {
   "codes": 1,
-  "last_code": "2026-12-31",
+  "last_code": "2027-01-02",
   "name": "MariYumeReacts",
   "lang": "en",
   "subs": 528000,
@@ -25596,8 +26842,8 @@
   "checked": "2026-12-29"
  },
  "UCzpwkXk_GlfmWntZ9v4l3Tg": {
-  "codes": 2,
-  "last_code": "2026-12-31",
+  "codes": 3,
+  "last_code": "2027-01-01",
   "name": "The Ramsey Show",
   "lang": "en",
   "subs": 1210000,
